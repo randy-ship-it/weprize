@@ -32,6 +32,7 @@ export function JackpotCrank() {
   const [plan, setPlan] = useState<Plan>('free')
   const [err, setErr] = useState<string | null>(null)
   const [already, setAlready] = useState(false)
+  const [streak, setStreak] = useState(readStreak)
 
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
 
@@ -40,6 +41,8 @@ export function JackpotCrank() {
     const drawn = drawCrank(pool, FREE_COUNT)
     setPicks([])
     setPhase('spinning')
+    setStreak(bumpStreak())
+    buzz(30)
     setLever(true)
     setStopped([false, false, false])
     stopRef.current = [false, false, false]
@@ -52,6 +55,7 @@ export function JackpotCrank() {
       timers.current.push(
         window.setTimeout(() => {
           stopRef.current[i] = true
+          buzz(i === 2 ? [20, 40, 60] : 15)
           setStopped((s) => s.map((v, j) => (j === i ? true : v)))
           setReels((r) => r.map((v, j) => (j === i ? finals[i] || '🏆' : v)))
           if (i === 2) {
@@ -141,28 +145,54 @@ export function JackpotCrank() {
     window.location.href = paymentLinkWithRef(pack, ref)
   }
 
+  const step = phase === 'idle' ? 0 : phase === 'spinning' ? 1 : phase === 'done' ? 3 : 2
+  const ticker = useMemo(() => tickerItems(pool), [pool])
+
   return (
     <div className="w-full">
+      {/* Live ticker: real queued free prizes only */}
+      <div className="arena-ticker relative -mx-4 mb-6 overflow-hidden border-y border-white/10 bg-white/[0.03] py-2 sm:mx-0 sm:rounded-full sm:border">
+        <div className="arena-marquee flex w-max gap-6 whitespace-nowrap text-xs font-semibold text-white/80">
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i} className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-volt" aria-hidden />
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Streak + progress */}
+      <div className="mx-auto mb-4 flex max-w-md items-center justify-between gap-3 text-xs">
+        <span className={`rounded-full px-3 py-1 font-bold ${streak > 0 ? 'bg-volt/15 text-volt' : 'bg-white/5 text-white/60'}`}>
+          {streak > 0 ? `🔥 ${streak}-day streak` : '🔥 Start a streak today'}
+        </span>
+        <span className="font-semibold text-white/60">{['Step 1 · Pull', 'Step 1 · Matching…', 'Step 2 · Claim', 'Done · You\'re in'][step]}</span>
+      </div>
+      <div className="mx-auto mb-5 h-2 max-w-md overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuemin={0} aria-valuemax={3} aria-valuenow={step}>
+        <div className="arena-meter h-full rounded-full" style={{ width: `${[6, 38, 70, 100][step]}%` }} />
+      </div>
+
       {/* Machine */}
       <div className="mx-auto flex max-w-md items-center justify-center gap-3">
-        <div className="relative flex-1 rounded-[28px] bg-navy-950 p-4 pb-5 shadow-2xl shadow-navy-950/30 ring-4 ring-soft-gold/60">
+        <div className={`arena-machine relative flex-1 rounded-[28px] p-4 pb-5 ${phase === 'spinning' ? 'is-spinning' : ''} ${phase === 'won' ? 'is-won' : ''}`}>
           <div className="mb-3 flex items-center justify-between px-1">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-soft-gold">WePrize</span>
-            <span className="flex gap-1">
+            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-volt">WePrize</span>
+            <span className="flex gap-1.5">
               {[0, 1, 2, 3, 4].map((i) => (
                 <span
                   key={i}
-                  className={`h-2 w-2 rounded-full ${phase === 'spinning' || (phase === 'won' && picks.length) ? 'crank-bulb' : 'bg-amber-500/70'}`}
+                  className={`h-2 w-2 rounded-full ${phase === 'spinning' || (phase === 'won' && picks.length) ? 'crank-bulb' : 'bg-volt/40'}`}
                   style={{ animationDelay: `${i * 90}ms` }}
                 />
               ))}
             </span>
           </div>
-          <div className="grid grid-cols-3 gap-2 rounded-2xl bg-white p-2">
+          <div className="grid grid-cols-3 gap-2 rounded-2xl bg-black/50 p-2 ring-1 ring-white/10">
             {shown.map((s, i) => (
               <div
                 key={i}
-                className={`flex h-24 items-center justify-center overflow-hidden rounded-xl bg-ice-50 text-5xl sm:h-28 sm:text-6xl ${
+                className={`arena-reel flex h-24 items-center justify-center overflow-hidden rounded-xl text-5xl sm:h-28 sm:text-6xl ${
                   stopped[i] ? 'crank-land' : 'crank-blur'
                 }`}
                 aria-hidden
@@ -171,12 +201,12 @@ export function JackpotCrank() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-center text-sm font-semibold text-white" aria-live="polite">
+          <p className="mt-3 text-center text-sm font-bold text-white" aria-live="polite">
             {phase === 'spinning'
-              ? 'Spinning…'
+              ? 'Matching free contests…'
               : picks.length
-                ? `JACKPOT · ${picks.length} free contests`
-                : 'Pull the crank to match your free contests'}
+                ? `Matched · ${picks.length} free contests`
+                : 'Pull to match your free contests'}
           </p>
         </div>
 
@@ -188,48 +218,62 @@ export function JackpotCrank() {
           aria-label="Pull the crank"
           className="group relative h-48 w-10 shrink-0 cursor-pointer disabled:cursor-wait"
         >
-          <span className="absolute bottom-6 left-1/2 h-10 w-6 -translate-x-1/2 rounded-md bg-navy-800" />
+          <span className="absolute bottom-6 left-1/2 h-10 w-6 -translate-x-1/2 rounded-md bg-white/15" />
           <span
-            className={`absolute bottom-12 left-1/2 h-32 w-2.5 origin-bottom -translate-x-1/2 rounded-full bg-slate-300 transition-transform duration-300 ${
+            className={`absolute bottom-12 left-1/2 h-32 w-2.5 origin-bottom -translate-x-1/2 rounded-full bg-gradient-to-b from-white/70 to-white/20 transition-transform duration-300 ${
               lever ? 'rotate-[160deg]' : 'group-hover:-rotate-6'
             }`}
           >
-            <span className="absolute -top-5 left-1/2 h-9 w-9 -translate-x-1/2 rounded-full bg-rose-600 shadow-lg ring-2 ring-white/40" />
+            <span className="arena-knob absolute -top-5 left-1/2 h-9 w-9 -translate-x-1/2 rounded-full" />
           </span>
         </button>
       </div>
 
-      <div className="mt-6 text-center">
-        <button
-          type="button"
-          onClick={pull}
-          disabled={phase === 'spinning' || phase === 'saving'}
-          className="btn-primary px-8 py-4 text-lg font-bold disabled:opacity-60"
-        >
-          {picks.length ? 'Pull again' : 'Pull the crank'}
-        </button>
+      <div className="mx-auto mt-6 max-w-md text-center">
+        {picks.length === 0 || phase === 'done' ? (
+          <button
+            type="button"
+            onClick={pull}
+            disabled={phase === 'spinning' || phase === 'saving'}
+            className="arena-cta w-full rounded-2xl px-8 py-4 text-lg font-black uppercase tracking-wide disabled:opacity-60"
+          >
+            {phase === 'spinning' ? 'Spinning…' : 'Pull the crank · free'}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="arena-cta w-full rounded-2xl px-8 py-4 text-lg font-black uppercase tracking-wide"
+          >
+            Claim my {picks.length} free entries
+          </button>
+        )}
+        {picks.length > 0 && phase === 'won' ? (
+          <button type="button" onClick={pull} className="mt-3 text-sm font-semibold text-white/60 underline-offset-4 hover:text-white hover:underline">
+            Not feeling these? Pull again
+          </button>
+        ) : null}
+        <p className="mt-3 text-xs text-white/50">No purchase necessary. Free contests only.</p>
       </div>
 
       {/* Results */}
       {picks.length > 0 && phase !== 'done' ? (
         <div className="mx-auto mt-10 max-w-2xl">
-          <h2 id="crank-results" className="scroll-mt-4 text-center text-2xl font-bold text-navy-950">Your {picks.length} free contests</h2>
-          <p className="mt-1 text-center text-sm text-slate-600">
-            First time is free. We fill in the entry forms for you.
-          </p>
+          <h2 id="crank-results" className="scroll-mt-4 text-center text-2xl font-black text-white">Your {picks.length} free contests</h2>
+          <p className="mt-1 text-center text-sm text-white/60">First round is free. We fill in the entry forms for you.</p>
           <ul className="mt-5 grid gap-2 sm:grid-cols-2">
             {picks.map((p, i) => (
               <li
                 key={p.id}
-                className="crank-pop flex items-center gap-3 rounded-xl border border-navy-950/10 bg-white px-3 py-2.5"
+                className="crank-pop flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
                 <span className="text-2xl" aria-hidden>
                   {p.emoji}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-navy-950">{p.prize}</span>
-                  <span className="block truncate text-xs text-slate-500">
+                  <span className="block truncate text-sm font-semibold text-white">{p.prize}</span>
+                  <span className="block truncate text-xs text-white/50">
                     {p.host}
                     {p.closesInDays != null ? ` · closes in ${p.closesInDays}d` : ''}
                   </span>
@@ -239,33 +283,33 @@ export function JackpotCrank() {
           </ul>
 
           {/* Claim form + upgrade nudge */}
-          <div ref={formRef} className="mt-8 rounded-3xl border border-navy-950/10 bg-white p-5 shadow-sm sm:p-6">
-            <h3 className="text-lg font-bold text-navy-950">Claim your free entries</h3>
-            <p className="mb-4 text-sm text-slate-600">Just what the entry forms ask for.</p>
+          <div ref={formRef} className="mt-8 scroll-mt-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+            <h3 className="text-lg font-black text-white">Claim your free entries</h3>
+            <p className="mb-4 text-sm text-white/60">Just what the entry forms ask for.</p>
             <form onSubmit={claim} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Full name" value={form.name} onChange={(v) => set('name', v)} auto="name" />
                 <Field label="Email" type="email" value={form.email} onChange={(v) => set('email', v)} auto="email" />
                 <Field label="City" value={form.city} onChange={(v) => set('city', v)} auto="address-level2" />
                 <div className="grid grid-cols-2 gap-3">
-                  <label className="block text-xs font-medium text-navy-950">
+                  <label className="block text-xs font-medium text-white/80">
                     Province
                     <select
                       value={form.province}
                       onChange={(e) => set('province', e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"
+                      className="arena-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm"
                     >
                       {PROVINCES.map((p) => (
                         <option key={p}>{p}</option>
                       ))}
                     </select>
                   </label>
-                  <label className="block text-xs font-medium text-navy-950">
+                  <label className="block text-xs font-medium text-white/80">
                     Age
                     <select
                       value={form.age_band}
                       onChange={(e) => set('age_band', e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"
+                      className="arena-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm"
                     >
                       {['18-24', '25-34', '35-44', '45-54', '55+'].map((a) => (
                         <option key={a}>{a}</option>
@@ -276,7 +320,7 @@ export function JackpotCrank() {
               </div>
 
               <div className="pt-2">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Want more chances?</p>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-white/50">Want us to keep going?</p>
                 <div className="grid gap-2 sm:grid-cols-3">
                   <PlanCard
                     active={plan === 'free'}
@@ -291,7 +335,6 @@ export function JackpotCrank() {
                     title="All in"
                     price="$9"
                     body={`Every open contest we can enter, about ${allCount}.`}
-                    badge="Most picked"
                   />
                   <PlanCard
                     active={plan === 'year_round'}
@@ -303,12 +346,12 @@ export function JackpotCrank() {
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-slate-600">
+              <label className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-white/60">
                 <input
                   type="checkbox"
                   checked={agree}
                   onChange={(e) => setAgree(e.target.checked)}
-                  className="mt-0.5"
+                  className="mt-0.5 accent-[#C6FF3D]"
                 />
                 <span>
                   WePrize can enter these free contests in my name and email me about them. Contests stay free; paid
@@ -316,12 +359,12 @@ export function JackpotCrank() {
                 </span>
               </label>
 
-              {err ? <p className="text-sm text-rose-600">{err}</p> : null}
+              {err ? <p className="text-sm text-rose-400">{err}</p> : null}
 
               <button
                 type="submit"
                 disabled={phase === 'saving'}
-                className="btn-primary w-full py-4 text-base font-bold disabled:opacity-60"
+                className="arena-cta w-full rounded-2xl py-4 text-base font-black uppercase tracking-wide disabled:opacity-60"
               >
                 {phase === 'saving'
                   ? 'Saving…'
@@ -331,32 +374,33 @@ export function JackpotCrank() {
                       ? `Enter me in all ${allCount} · $9`
                       : 'Start year-round · $19.99/mo'}
               </button>
+              <p className="text-center text-[11px] text-white/40">No purchase necessary to enter any contest.</p>
             </form>
           </div>
         </div>
       ) : null}
 
       {phase === 'done' ? (
-        <div className="mx-auto mt-10 max-w-lg rounded-3xl border border-teal-600/30 bg-white p-6 text-center shadow-sm">
+        <div className="mx-auto mt-10 max-w-lg rounded-3xl border border-volt/30 bg-white/[0.04] p-6 text-center">
           <p className="text-4xl" aria-hidden>
             🎉
           </p>
-          <h2 className="mt-2 text-2xl font-bold text-navy-950">
+          <h2 className="mt-2 text-2xl font-black text-white">
             {already ? 'Your free round is already claimed' : "You're in"}
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-white/60">
             {already
               ? 'The free first round is one per person. Want us to keep going?'
               : `We'll enter you in your ${picks.length} free contests and email ${form.email} when they're done.`}
           </p>
           <div className="mt-5 grid gap-2">
-            <button type="button" onClick={() => upgrade('once')} className="btn-primary py-3 text-sm font-bold">
+            <button type="button" onClick={() => upgrade('once')} className="arena-cta rounded-2xl py-3 text-sm font-black">
               Add all {allCount} open contests · $9
             </button>
             <button
               type="button"
               onClick={() => upgrade('year_round')}
-              className="btn-ghost py-3 text-sm font-semibold text-navy-950"
+              className="rounded-2xl border border-white/15 py-3 text-sm font-semibold text-white hover:border-white/40"
             >
               Keep me entered all year · $19.99/mo
             </button>
@@ -367,6 +411,53 @@ export function JackpotCrank() {
   )
 }
 
+const CATEGORY_TICKER = ['🌿 Wellness & spa days', '🏋️ Fitness gear', '😴 Sleep & recovery', '🥗 Healthy food boxes', '✈️ Getaways', '🎁 Gift cards']
+
+/** Ticker = prize categories + real queued free prizes (no fake winners, no stats). */
+function tickerItems(pool: Parameters<typeof drawCrank>[0]): string[] {
+  const real = drawCrank(pool, 10).map((p) => `${p.emoji} ${p.prize}`)
+  const out: string[] = []
+  for (let i = 0; i < Math.max(real.length, CATEGORY_TICKER.length); i++) {
+    if (CATEGORY_TICKER[i]) out.push(CATEGORY_TICKER[i])
+    if (real[i]) out.push(real[i])
+  }
+  return out
+}
+
+function buzz(pattern: number | number[]) {
+  try {
+    navigator.vibrate?.(pattern)
+  } catch {
+    /* no haptics */
+  }
+}
+
+/** Personal daily streak, stored on this device only. */
+function bumpStreak(): number {
+  try {
+    const today = new Date().toLocaleDateString('en-CA')
+    const y = new Date(Date.now() - 864e5).toLocaleDateString('en-CA')
+    const raw = JSON.parse(localStorage.getItem('wp_streak') || '{}') as { last?: string; n?: number }
+    if (raw.last === today) return raw.n || 1
+    const n = raw.last === y ? (raw.n || 0) + 1 : 1
+    localStorage.setItem('wp_streak', JSON.stringify({ last: today, n }))
+    return n
+  } catch {
+    return 1
+  }
+}
+
+function readStreak(): number {
+  try {
+    const raw = JSON.parse(localStorage.getItem('wp_streak') || '{}') as { last?: string; n?: number }
+    const today = new Date().toLocaleDateString('en-CA')
+    const y = new Date(Date.now() - 864e5).toLocaleDateString('en-CA')
+    return raw.last === today || raw.last === y ? raw.n || 0 : 0
+  } catch {
+    return 0
+  }
+}
+
 function Field(props: {
   label: string
   value: string
@@ -375,14 +466,14 @@ function Field(props: {
   auto?: string
 }) {
   return (
-    <label className="block text-xs font-medium text-navy-950">
+    <label className="block text-xs font-medium text-white/80">
       {props.label}
       <input
         type={props.type || 'text'}
         value={props.value}
         autoComplete={props.auto}
         onChange={(e) => props.onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+        className="arena-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm"
       />
     </label>
   )
@@ -402,17 +493,17 @@ function PlanCard(props: {
       onClick={props.onClick}
       aria-pressed={props.active}
       className={`relative rounded-2xl border p-3 text-left transition ${
-        props.active ? 'border-teal-600 bg-teal-600/5 ring-2 ring-teal-600/30' : 'border-slate-200 hover:border-teal-500'
+        props.active ? 'border-volt bg-volt/10 ring-2 ring-volt/30' : 'border-white/10 hover:border-white/30'
       }`}
     >
       {props.badge ? (
-        <span className="absolute -top-2 right-2 rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-navy-950">
+        <span className="absolute -top-2 right-2 rounded-full bg-volt px-2 py-0.5 text-[10px] font-bold text-black">
           {props.badge}
         </span>
       ) : null}
-      <span className="block text-xs font-semibold text-slate-500">{props.title}</span>
-      <span className="block text-xl font-extrabold text-navy-950 tabular">{props.price}</span>
-      <span className="mt-1 block text-xs leading-snug text-slate-600">{props.body}</span>
+      <span className="block text-xs font-semibold text-white/50">{props.title}</span>
+      <span className="block text-xl font-extrabold text-white tabular">{props.price}</span>
+      <span className="mt-1 block text-xs leading-snug text-white/60">{props.body}</span>
     </button>
   )
 }

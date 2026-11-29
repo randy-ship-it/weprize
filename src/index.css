@@ -490,3 +490,43 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .crank-blur, .crank-land, .crank-bulb, .crank-pop { animation: none; opacity: 1; }
 }
+
+/* Crank arena (dark, volt accent) */
+@theme {
+  --color-volt: #C6FF3D;
+  --color-arena: #070B14;
+}
+.arena {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(124, 92, 255, .28), transparent 60%),
+    radial-gradient(80% 40% at 50% 100%, rgba(198, 255, 61, .10), transparent 70%),
+    #070B14;
+}
+@keyframes arena-marquee-kf { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.arena-marquee { animation: arena-marquee-kf 40s linear infinite; }
+.arena-ticker { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.arena-meter { background: linear-gradient(90deg, #7C5CFF, #C6FF3D); box-shadow: 0 0 12px rgba(198,255,61,.6); transition: width .6s cubic-bezier(.2,.9,.3,1.2); }
+.arena-machine {
+  background: linear-gradient(160deg, #141B2E, #0B1020);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 20px 60px -10px rgba(124,92,255,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: box-shadow .3s, transform .15s;
+}
+.arena-machine.is-spinning { box-shadow: 0 0 0 2px #7C5CFF, 0 0 50px rgba(124,92,255,.7); animation: arena-shake 120ms linear infinite; }
+.arena-machine.is-won { box-shadow: 0 0 0 2px #C6FF3D, 0 0 60px rgba(198,255,61,.45); }
+@keyframes arena-shake { 0%,100% { transform: translateX(0); } 50% { transform: translateX(.6px) translateY(-.4px); } }
+.arena-reel { background: linear-gradient(180deg, #1B2340, #0F1528 50%, #1B2340); box-shadow: inset 0 8px 14px -8px rgba(0,0,0,.8), inset 0 -8px 14px -8px rgba(0,0,0,.8); }
+.arena-knob { background: radial-gradient(circle at 35% 30%, #F2FFC8, #C6FF3D 45%, #7FB800); box-shadow: 0 0 18px rgba(198,255,61,.7); }
+.arena-cta {
+  background: linear-gradient(180deg, #D8FF6A, #B4F02A);
+  color: #070B14;
+  box-shadow: 0 6px 0 #6F9A12, 0 12px 30px -6px rgba(198,255,61,.55);
+  transition: transform .08s, box-shadow .08s, filter .2s;
+}
+.arena-cta:hover:not(:disabled) { filter: brightness(1.06); }
+.arena-cta:active:not(:disabled) { transform: translateY(4px) scale(.99); box-shadow: 0 2px 0 #6F9A12, 0 6px 16px -6px rgba(198,255,61,.5); }
+.arena-input { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #fff; outline: none; }
+.arena-input:focus { border-color: #C6FF3D; box-shadow: 0 0 0 3px rgba(198,255,61,.18); }
+.arena-input option { color: #070B14; }
+@media (prefers-reduced-motion: reduce) {
+  .arena-marquee, .arena-machine.is-spinning { animation: none; }
+}
