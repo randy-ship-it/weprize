@@ -88,3 +88,23 @@ test('paid checkout flag is off unless SR_PAID_CHECKOUT=1', () => {
   if (prev === undefined) delete process.env.SR_PAID_CHECKOUT
   else process.env.SR_PAID_CHECKOUT = prev
 })
+
+import { srPgEnabled, srPgPath } from '../server/sr-pg.js'
+
+test('sr pg paths cover customer, token, email, and referral indexes only', () => {
+  assert.equal(srPgPath('c/abc'), true)
+  assert.equal(srPgPath('k/tokhash'), true)
+  assert.equal(srPgPath('e/emhash'), true)
+  assert.equal(srPgPath('r/fea1ce75'), true)
+  assert.equal(srPgPath('t/team'), false)
+  assert.equal(srPgPath('payouts'), false)
+  assert.equal(srPgPath('ss/session'), false)
+  assert.equal(srPgPath(''), false)
+})
+
+test('sr pg is off when DATABASE_URL is missing', () => {
+  const prev = process.env.DATABASE_URL
+  delete process.env.DATABASE_URL
+  assert.equal(srPgEnabled(), false)
+  if (prev !== undefined) process.env.DATABASE_URL = prev
+})
