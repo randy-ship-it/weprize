@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { contactKey, decideSrCall, markSmartFromCheckout, sha256hex, SR_PLANS } from '../server/spamroast.js'
+import { blobGetFailure, contactKey, decideSrCall, markSmartFromCheckout, sha256hex, SR_PLANS, srPaidCheckoutOpen, tokenFromReq } from '../server/spamroast.js'
 
 function customer(overrides = {}) {
   return {
@@ -59,4 +59,32 @@ test('checkout completion marks Smart active once and ignores a replay', () => {
   const second = markSmartFromCheckout(c, session, 'evt_1')
   assert.equal(second.duplicate, true)
   assert.equal(c.events.filter((id) => id === 'evt_1').length, 1)
+})
+
+
+test('blob get: 404 is a miss, 429 and other errors are not treated as missing', () => {
+  assert.equal(blobGetFailure({ name: 'BlobNotFoundError', message: 'The requested blob does not exist' }), 'not_found')
+  assert.equal(blobGetFailure({ status: 404, message: '404' }), 'not_found')
+  assert.equal(blobGetFailure({ name: 'BlobServiceRateLimited', message: 'Vercel Blob: Failed to fetch blob: 429 Too Many Requests' }), 'rate_limited')
+  assert.equal(blobGetFailure(new Error('Vercel Blob: Failed to fetch blob: 429 Too Many Requests')), 'rate_limited')
+  assert.equal(blobGetFailure(new Error('fetch failed')), 'error')
+})
+
+test('tokenFromReq reads k from query or the raw URL', () => {
+  assert.equal(tokenFromReq({ query: { k: 'abc' } }), 'abc')
+  assert.equal(tokenFromReq({ query: { k: ['abc', 'other'] } }), 'abc')
+  assert.equal(tokenFromReq({ url: '/api/sr/me?k=fromurl' }), 'fromurl')
+  assert.equal(tokenFromReq({ query: {}, url: '/api/sr/me' }), '')
+})
+
+test('paid checkout flag is off unless SR_PAID_CHECKOUT=1', () => {
+  const prev = process.env.SR_PAID_CHECKOUT
+  delete process.env.SR_PAID_CHECKOUT
+  assert.equal(srPaidCheckoutOpen(), false)
+  process.env.SR_PAID_CHECKOUT = '1'
+  assert.equal(srPaidCheckoutOpen(), true)
+  process.env.SR_PAID_CHECKOUT = '0'
+  assert.equal(srPaidCheckoutOpen(), false)
+  if (prev === undefined) delete process.env.SR_PAID_CHECKOUT
+  else process.env.SR_PAID_CHECKOUT = prev
 })
