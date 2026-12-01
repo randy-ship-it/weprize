@@ -16,6 +16,7 @@
 import crypto from 'node:crypto'
 import express from 'express'
 import { normPhone } from './fsc-core.js'
+import { srPgEnabled, srPgGet, srPgPath, srPgPut, srPgReady } from './sr-pg.js'
 
 const env = (n) => { const v = process.env[n]; return v && v.trim() ? v.trim() : null }
 const SITE = 'https://spamroast.com'
@@ -46,7 +47,20 @@ function clean(t) { if (NO_LINKS.test(t)) throw new Error('message failed the no
 // ---------- blob ----------
 let blobMod = null
 const blob = async () => (blobMod ||= await import('@vercel/blob'))
-async function bput(path, obj) { const { put } = await blob(); await put('sr/' + path + '.json', JSON.stringify(obj), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }) }
+async function bput(path, obj) {
+  let pgOk = false
+  if (srPgPath(path) && srPgEnabled()) {
+    await srPgPut(path, obj)
+    pgOk = true
+  }
+  try {
+    const { put } = await blob()
+    await put('sr/' + path + '.json', JSON.stringify(obj), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' })
+  } catch (e) {
+    console.error('[sr] bput blob', path, String(e?.message || e).slice(0, 300))
+    if (!pgOk) throw e
+  }
+}
 /** Classify a @vercel/blob get() failure. Not-found is a miss; everything else must be logged and not treated as missing. */
 export function blobGetFailure(e) {
   const name = String(e?.name || '')
@@ -68,13 +82,25 @@ async function readBlobJson(r) {
   return JSON.parse(await new Response(r.stream).text())
 }
 async function bget(path) {
+  if (srPgPath(path) && srPgEnabled()) {
+    try {
+      const row = await srPgGet(path)
+      if (row) return row
+    } catch (e) {
+      console.error('[sr] pg get', path, String(e?.message || e).slice(0, 300))
+      throw e
+    }
+  }
   const pathname = 'sr/' + path + '.json'
   let last
   for (let i = 0; i < 4; i++) {
     try {
       const { get } = await blob()
       if (typeof get !== 'function') throw new Error('blob get() is not available')
-      return await readBlobJson(await get(pathname, { access: 'private', useCache: false }))
+      // Do not force cache=0; private origin downloads have been 429ing under quota.
+      const row = await readBlobJson(await get(pathname, { access: 'private' }))
+      if (row && srPgPath(path) && srPgEnabled()) srPgPut(path, row).catch((e) => console.error('[sr] pg backfill', path, String(e?.message || e).slice(0, 200)))
+      return row
     } catch (e) {
       const kind = blobGetFailure(e)
       last = e
@@ -402,7 +428,7 @@ export function createSpamRoastRouter({ stripe }) {
     const p = await stripe.billingPortal.sessions.create({ customer: c.stripe_customer, return_url: SITE + '/' })
     res.json({ ok: true, url: p.url })
   }))
-  r.get('/health', (_req, res) => res.json({ ok: true, service: 'spamroast', stripe: !!stripe, blob: !!env('BLOB_READ_WRITE_TOKEN'), friday: !!env('FRIDAY_INTAKE_SECRET'), price: !!env('SR_PRICE_SMART'), link: !!env('SR_PAYMENT_LINK'), paid: srPaidCheckoutOpen() }))
+  r.get('/health', async (_req, res) => { let pg = false; try { pg = await srPgReady() } catch (e) { console.error('[sr] health pg', String(e?.message || e).slice(0, 200)) } res.json({ ok: true, service: 'spamroast', stripe: !!stripe, blob: !!env('BLOB_READ_WRITE_TOKEN'), friday: !!env('FRIDAY_INTAKE_SECRET'), price: !!env('SR_PRICE_SMART'), link: !!env('SR_PAYMENT_LINK'), paid: srPaidCheckoutOpen(), pg }) })
   r.post('/admin', wrap(async (req, res) => {
     if (!env('FSC_ADMIN_KEY') || !safeEq(req.headers['x-fsc-admin'], env('FSC_ADMIN_KEY'))) return res.status(403).json({ error: 'forbidden' })
     const a = req.query.a
