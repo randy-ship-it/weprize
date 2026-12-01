@@ -35,3 +35,4 @@ data/*.tmp
 public/spamfun/og-free.png
 .vercel
 .env*
+__pycache__/
