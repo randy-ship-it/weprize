@@ -1,36 +1,68 @@
 import { JackpotCrank } from '../components/JackpotCrank'
+import { SpinSim } from '../components/SpinSim'
 import ShareBar from '../components/ShareBar'
 
-/** Public home: dark crank arena, real free contests, one CTA, one upgrade nudge. */
+/** Public home: reel-backed hero, "spin a pack" simulator, free crank, share. */
 export function Home() {
   return (
     <div className="-mx-4 -my-8 sm:mx-0 sm:my-0">
-      <section className="arena overflow-hidden px-4 pb-10 pt-8 text-white sm:rounded-[32px] sm:px-8 sm:pt-10">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-6 text-center">
-            <p className="mb-3 inline-block rounded-full border border-volt/30 bg-volt/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-volt">
-              Free contests · No purchase necessary
-            </p>
-            <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-              Pull the crank.
-              <br />
-              <span className="bg-gradient-to-r from-volt to-[#7C5CFF] bg-clip-text text-transparent">Win free stuff.</span>
-            </h1>
-            <p className="mx-auto mt-3 max-w-md text-base text-white/70 sm:text-lg">
-              We match you with legit free Canadian contests and fill in the entry forms. Your first round is on us.
-            </p>
-            <p className="mt-2 text-sm font-semibold text-white/90">All the thrill, none of the bet.</p>
+      <section className="arena relative overflow-hidden px-4 pb-10 pt-8 text-white sm:rounded-[32px] sm:px-8 sm:pt-12">
+        <video
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 lg:opacity-25 lg:blur-sm"
+          src="/home/reel-bg.mp4"
+          poster="/home/reel-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          data-testid="hero-video"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-arena/70 via-arena/80 to-arena" aria-hidden="true" />
+        <div className="relative mx-auto max-w-5xl">
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_260px]">
+            <div className="text-center lg:text-left">
+              <p className="mb-3 inline-block rounded-full border border-volt/30 bg-volt/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-volt">
+                Free contests · No purchase · Zero bets
+              </p>
+              <h1 className="text-5xl font-black tracking-tight sm:text-7xl">
+                Don&apos;t play the odds.
+                <br />
+                <span className="bg-gradient-to-r from-volt to-[#7C5CFF] bg-clip-text text-transparent">Be the house.</span>
+              </h1>
+              <p className="mx-auto mt-4 max-w-lg text-lg text-white/80 lg:mx-0">
+                Our bots enter free contests for you by the dozen. Spa days, fitness gear, trips and cash.
+              </p>
+            </div>
+            <div className="mx-auto hidden w-[240px] overflow-hidden rounded-[36px] border-4 border-white/15 shadow-2xl shadow-[#7C5CFF]/40 lg:block">
+              <video
+                className="block aspect-[9/16] w-full object-cover"
+                src="/home/reel-bg.mp4"
+                poster="/home/reel-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label="Our bots entering real contests"
+              />
+            </div>
           </div>
+          <div className="mx-auto mt-8 max-w-3xl">
+            <SpinSim />
+          </div>
+        </div>
+      </section>
+
+      <section id="free" className="arena mt-6 overflow-hidden px-4 pb-10 pt-8 text-white sm:rounded-[32px] sm:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-4 text-center text-3xl font-black tracking-tight">Start free. Pull the crank.</h2>
           <JackpotCrank />
         </div>
       </section>
+
       <div className="mx-auto max-w-3xl px-4 sm:px-0">
         <ShareBar />
-        <a href="/spamfun" className="mt-8 block rounded-2xl border border-navy-950/10 bg-white p-5 text-left hover:border-teal-600">
-          <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Community project · We take spam seriously</p>
-          <p className="mt-1 text-lg font-bold text-navy-950">Spam Fun: help our members beat spam calls</p>
-          <p className="mt-1 text-sm text-slate-600">WePrize helps you enter legit free contests, with no robocalls and no mass texts. So we built an automated assistant that wastes spam callers&apos; time instead of yours.</p>
-        </a>
       </div>
     </div>
   )
