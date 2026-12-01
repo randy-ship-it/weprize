@@ -47,7 +47,45 @@ function clean(t) { if (NO_LINKS.test(t)) throw new Error('message failed the no
 let blobMod = null
 const blob = async () => (blobMod ||= await import('@vercel/blob'))
 async function bput(path, obj) { const { put } = await blob(); await put('sr/' + path + '.json', JSON.stringify(obj), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' }) }
-async function bget(path) { try { const { get } = await blob(); const r = await get('sr/' + path + '.json', { access: 'private', useCache: false }); if (!r || !r.stream) return null; return JSON.parse(await new Response(r.stream).text()) } catch { return null } }
+/** Classify a @vercel/blob get() failure. Not-found is a miss; everything else must be logged and not treated as missing. */
+export function blobGetFailure(e) {
+  const name = String(e?.name || '')
+  const msg = String(e?.message || e)
+  const status = Number(e?.status || e?.statusCode || e?.status_code) || 0
+  if (name === 'BlobNotFoundError' || status === 404 || /\b404\b|not found/i.test(msg)) return 'not_found'
+  if (name === 'BlobServiceRateLimited' || status === 429 || /429|too many requests|rate limited/i.test(msg)) return 'rate_limited'
+  return 'error'
+}
+export function tokenFromReq(req) {
+  const q = req?.query?.k
+  const fromQuery = Array.isArray(q) ? q[0] : q
+  if (fromQuery != null && String(fromQuery)) return String(fromQuery)
+  try { return new URL(String(req?.url || ''), 'http://local').searchParams.get('k') || '' } catch { return '' }
+}
+async function readBlobJson(r) {
+  if (!r) return null
+  if (r.statusCode === 304 || !r.stream) throw new Error('blob get returned no stream')
+  return JSON.parse(await new Response(r.stream).text())
+}
+async function bget(path) {
+  const pathname = 'sr/' + path + '.json'
+  let last
+  for (let i = 0; i < 4; i++) {
+    try {
+      const { get } = await blob()
+      if (typeof get !== 'function') throw new Error('blob get() is not available')
+      return await readBlobJson(await get(pathname, { access: 'private', useCache: false }))
+    } catch (e) {
+      const kind = blobGetFailure(e)
+      last = e
+      if (kind === 'not_found') return null
+      console.error('[sr] bget', path, kind, String(e?.message || e).slice(0, 300))
+      if (kind === 'rate_limited' && i < 3) { await new Promise((r) => setTimeout(r, 250 * 2 ** i)); continue }
+      throw e
+    }
+  }
+  throw last
+}
 const getCust = (key) => (key ? bget('c/' + key) : null)
 async function saveCust(c) { c.updated_at = new Date().toISOString(); await bput('c/' + c.key, c); return c }
 async function custByToken(k) { if (!/^[A-Za-z0-9_-]{20,64}$/.test(String(k || ''))) return null; const i = await bget('k/' + hk('tok:' + k, 40)); return i ? getCust(i.key) : null }
@@ -345,7 +383,7 @@ export function createSpamRoastRouter({ stripe }) {
     res.json({ ok: true })
   }))
   r.get('/me', wrap(async (req, res) => {
-    const c = await custByToken(req.query.k)
+    const c = await custByToken(tokenFromReq(req))
     if (!c) return res.status(404).json({ ok: false })
     res.json({ ok: true, first_name: String(c.name || '').split(' ')[0], plan: c.plan, intent: c.intent, status: c.status, phone: mask(c.phone), texted: !!c.welcomed_at, contacts: (c.contacts || []).length, smart: c.plan === 'smart' && c.status === 'active', calls_this_month: c.usage?.[month()] || 0, calls_included: (SR_PLANS[c.plan] || SR_PLANS.free).callsPerMonth, ref_code: c.ref_code || await ensureRef(c).then(() => saveCust(c)).then(() => c.ref_code), ref_billed_cents: c.ref_stats?.billed_cents || 0, ref_goal_cents: REF_GOAL_CENTS, mug_goal_cents: MUG_GOAL_CENTS })
   }))
@@ -364,7 +402,7 @@ export function createSpamRoastRouter({ stripe }) {
     const p = await stripe.billingPortal.sessions.create({ customer: c.stripe_customer, return_url: SITE + '/' })
     res.json({ ok: true, url: p.url })
   }))
-  r.get('/health', (_req, res) => res.json({ ok: true, service: 'spamroast', stripe: !!stripe, blob: !!env('BLOB_READ_WRITE_TOKEN'), friday: !!env('FRIDAY_INTAKE_SECRET'), price: !!env('SR_PRICE_SMART'), link: !!env('SR_PAYMENT_LINK') }))
+  r.get('/health', (_req, res) => res.json({ ok: true, service: 'spamroast', stripe: !!stripe, blob: !!env('BLOB_READ_WRITE_TOKEN'), friday: !!env('FRIDAY_INTAKE_SECRET'), price: !!env('SR_PRICE_SMART'), link: !!env('SR_PAYMENT_LINK'), paid: srPaidCheckoutOpen() }))
   r.post('/admin', wrap(async (req, res) => {
     if (!env('FSC_ADMIN_KEY') || !safeEq(req.headers['x-fsc-admin'], env('FSC_ADMIN_KEY'))) return res.status(403).json({ error: 'forbidden' })
     const a = req.query.a
