@@ -1,29 +1,32 @@
+import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
-import { Contests } from './pages/Contests'
-import { ContestDetail } from './pages/ContestDetail'
-import { Exclusives } from './pages/Exclusives'
-import { HowItWorks } from './pages/HowItWorks'
-import { Pricing } from './pages/Pricing'
-import { Waitlist } from './pages/Waitlist'
-import { Submit } from './pages/Submit'
-import { Methodology } from './pages/Methodology'
-import { Advertise } from './pages/Advertise'
-import { Terms, Privacy, Disclaimer } from './pages/Legal'
-import { Profiles } from './pages/Profiles'
-import { Agents } from './pages/Agents'
-import { Prizes } from './pages/Prizes'
-import { Success } from './pages/Success'
-import { Onboarding } from './pages/Onboarding'
-import { Dashboard } from './pages/Dashboard'
-import { Order } from './pages/Order'
-import { QrStickers } from './pages/QrStickers'
-import { QrB2b } from './pages/QrB2b'
-import { RefLanding } from './pages/RefLanding'
-import { Jackpot } from './pages/Jackpot'
-import { Partners } from './pages/Partners'
-import { Featured } from './pages/Featured'
+const Contests = lazy(() => import('./pages/Contests').then((m) => ({ default: m.Contests })))
+const ContestDetail = lazy(() => import('./pages/ContestDetail').then((m) => ({ default: m.ContestDetail })))
+const Exclusives = lazy(() => import('./pages/Exclusives').then((m) => ({ default: m.Exclusives })))
+const HowItWorks = lazy(() => import('./pages/HowItWorks').then((m) => ({ default: m.HowItWorks })))
+const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })))
+const Waitlist = lazy(() => import('./pages/Waitlist').then((m) => ({ default: m.Waitlist })))
+const Submit = lazy(() => import('./pages/Submit').then((m) => ({ default: m.Submit })))
+const Methodology = lazy(() => import('./pages/Methodology').then((m) => ({ default: m.Methodology })))
+const Advertise = lazy(() => import('./pages/Advertise').then((m) => ({ default: m.Advertise })))
+const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })))
+const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })))
+const Disclaimer = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Disclaimer })))
+const Profiles = lazy(() => import('./pages/Profiles').then((m) => ({ default: m.Profiles })))
+const Agents = lazy(() => import('./pages/Agents').then((m) => ({ default: m.Agents })))
+const Prizes = lazy(() => import('./pages/Prizes').then((m) => ({ default: m.Prizes })))
+const Success = lazy(() => import('./pages/Success').then((m) => ({ default: m.Success })))
+const Onboarding = lazy(() => import('./pages/Onboarding').then((m) => ({ default: m.Onboarding })))
+const Dashboard = lazy(() => import('./pages/Dashboard').then((m) => ({ default: m.Dashboard })))
+const Order = lazy(() => import('./pages/Order').then((m) => ({ default: m.Order })))
+const QrStickers = lazy(() => import('./pages/QrStickers').then((m) => ({ default: m.QrStickers })))
+const QrB2b = lazy(() => import('./pages/QrB2b').then((m) => ({ default: m.QrB2b })))
+const RefLanding = lazy(() => import('./pages/RefLanding').then((m) => ({ default: m.RefLanding })))
+const Jackpot = lazy(() => import('./pages/Jackpot').then((m) => ({ default: m.Jackpot })))
+const Partners = lazy(() => import('./pages/Partners').then((m) => ({ default: m.Partners })))
+const Featured = lazy(() => import('./pages/Featured').then((m) => ({ default: m.Featured })))
 
 export default function App() {
   return (

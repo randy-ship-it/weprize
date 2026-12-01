@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, Link } from 'react-router-dom'
 import { captureInboundRef } from '../lib/shareRef'
 import { DisclaimerStrip } from './DisclaimerStrip'
@@ -23,7 +23,9 @@ export function Layout() {
         </div>
       </header>
       <main className="flex-1 mx-auto w-full max-w-[1200px] px-4 py-8">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[50vh]" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="border-t border-navy-950/10 bg-ice-50 text-slate-600">
         <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 text-sm sm:grid-cols-2 md:grid-cols-4">

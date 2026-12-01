@@ -6,8 +6,10 @@ import { paymentLinkWithRef } from '../data/stripe'
 import { getInboundRef } from '../lib/shareRef'
 import { savePrepayIdentity } from '../lib/prepayIdentity'
 import type { PackId } from '../types/assist'
+import { CircleCheck, Flame } from 'lucide-react'
+import { PrizeIcon, REEL_KINDS, type PrizeKind } from './PrizeIcon'
 
-const SYMBOLS = ['💵', '🎁', '✈️', '🎟️', '🌿', '🚗', '🏆', '🍳', '🛠️']
+const SYMBOLS: PrizeKind[] = REEL_KINDS
 const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT']
 const FREE_COUNT = 12
 
@@ -20,7 +22,7 @@ export function JackpotCrank() {
   const allCount = Math.max(autoOkCount, pool.length)
   const [phase, setPhase] = useState<Phase>('idle')
   const [picks, setPicks] = useState<CrankPick[]>([])
-  const [reels, setReels] = useState(['🏆', '🎁', '💵'])
+  const [reels, setReels] = useState<PrizeKind[]>(['top', 'gear', 'cash'])
   const [stopped, setStopped] = useState([true, true, true])
   const [lever, setLever] = useState(false)
   const timers = useRef<number[]>([])
@@ -47,7 +49,7 @@ export function JackpotCrank() {
     setStopped([false, false, false])
     stopRef.current = [false, false, false]
     timers.current.push(window.setTimeout(() => setLever(false), 450))
-    const finals = drawn.slice(0, 3).map((p) => p.emoji)
+    const finals = drawn.slice(0, 3).map((p) => p.kind)
     const spin = window.setInterval(() => {
       setReels((r) => r.map((v, j) => (stopRef.current[j] ? v : SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)])))
     }, 70)
@@ -57,10 +59,10 @@ export function JackpotCrank() {
           stopRef.current[i] = true
           buzz(i === 2 ? [20, 40, 60] : 15)
           setStopped((s) => s.map((v, j) => (j === i ? true : v)))
-          setReels((r) => r.map((v, j) => (j === i ? finals[i] || '🏆' : v)))
+          setReels((r) => r.map((v, j) => (j === i ? finals[i] || 'top' : v)))
           if (i === 2) {
             window.clearInterval(spin)
-            setReels(finals.length === 3 ? finals : ['🏆', '🏆', '🏆'])
+            setReels(finals.length === 3 ? finals : (['top', 'top', 'top'] as PrizeKind[]))
             setPicks(drawn)
             setPhase('won')
             timers.current.push(
@@ -151,7 +153,7 @@ export function JackpotCrank() {
   return (
     <div className="w-full">
       {/* Live ticker: real queued free prizes only */}
-      <div className="arena-ticker relative -mx-4 mb-6 overflow-hidden border-y border-white/10 bg-white/[0.03] py-2 sm:mx-0 sm:rounded-full sm:border">
+      <div className="arena-ticker relative mb-6 overflow-hidden rounded-full border border-white/10 bg-white/[0.03] py-2">
         <div className="arena-marquee flex w-max gap-6 whitespace-nowrap text-xs font-semibold text-white/80">
           {[...ticker, ...ticker].map((t, i) => (
             <span key={i} className="flex items-center gap-2">
@@ -164,8 +166,9 @@ export function JackpotCrank() {
 
       {/* Streak + progress */}
       <div className="mx-auto mb-4 flex max-w-md items-center justify-between gap-3 text-xs">
-        <span className={`rounded-full px-3 py-1 font-bold ${streak > 0 ? 'bg-volt/15 text-volt' : 'bg-white/5 text-white/60'}`}>
-          {streak > 0 ? `🔥 ${streak}-day streak` : '🔥 Start a streak today'}
+        <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-bold ${streak > 0 ? 'bg-volt/15 text-volt' : 'bg-white/5 text-white/60'}`}>
+          <Flame className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          {streak > 0 ? `${streak}-day streak` : 'Start a streak today'}
         </span>
         <span className="font-semibold text-white/60">{['Step 1 · Pull', 'Step 1 · Matching…', 'Step 2 · Claim', 'Done · You\'re in'][step]}</span>
       </div>
@@ -192,12 +195,12 @@ export function JackpotCrank() {
             {shown.map((s, i) => (
               <div
                 key={i}
-                className={`arena-reel flex h-24 items-center justify-center overflow-hidden rounded-xl text-5xl sm:h-28 sm:text-6xl ${
+                className={`arena-reel flex h-24 items-center justify-center overflow-hidden rounded-xl text-volt sm:h-28 ${
                   stopped[i] ? 'crank-land' : 'crank-blur'
                 }`}
                 aria-hidden
               >
-                {s}
+                <PrizeIcon kind={s} className="h-10 w-10 sm:h-12 sm:w-12" />
               </div>
             ))}
           </div>
@@ -261,17 +264,17 @@ export function JackpotCrank() {
         <div className="mx-auto mt-10 max-w-2xl">
           <h2 id="crank-results" className="scroll-mt-4 text-center text-2xl font-black text-white">Your {picks.length} free contests</h2>
           <p className="mt-1 text-center text-sm text-white/60">First round is free. We fill in the entry forms for you.</p>
-          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
             {picks.map((p, i) => (
               <li
                 key={p.id}
-                className="crank-pop flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5"
+                className="crank-pop flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <span className="text-2xl" aria-hidden>
-                  {p.emoji}
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-volt" aria-hidden>
+                  <PrizeIcon kind={p.kind} className="h-[18px] w-[18px]" />
                 </span>
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-white">{p.prize}</span>
                   <span className="block truncate text-xs text-white/50">
                     {p.host}
@@ -382,9 +385,7 @@ export function JackpotCrank() {
 
       {phase === 'done' ? (
         <div className="mx-auto mt-10 max-w-lg rounded-3xl border border-volt/30 bg-white/[0.04] p-6 text-center">
-          <p className="text-4xl" aria-hidden>
-            🎉
-          </p>
+          <CircleCheck className="mx-auto h-10 w-10 text-volt" strokeWidth={1.75} aria-hidden="true" />
           <h2 className="mt-2 text-2xl font-black text-white">
             {already ? 'Your free round is already claimed' : "You're in"}
           </h2>
@@ -411,11 +412,11 @@ export function JackpotCrank() {
   )
 }
 
-const CATEGORY_TICKER = ['🌿 Wellness & spa days', '🏋️ Fitness gear', '😴 Sleep & recovery', '🥗 Healthy food boxes', '✈️ Getaways', '🎁 Gift cards']
+const CATEGORY_TICKER = ['Wellness & spa days', 'Fitness gear', 'Sleep & recovery', 'Healthy food boxes', 'Getaways', 'Gift cards']
 
 /** Ticker = prize categories + real queued free prizes (no fake winners, no stats). */
 function tickerItems(pool: Parameters<typeof drawCrank>[0]): string[] {
-  const real = drawCrank(pool, 10).map((p) => `${p.emoji} ${p.prize}`)
+  const real = drawCrank(pool, 10).map((p) => p.prize)
   const out: string[] = []
   for (let i = 0; i < Math.max(real.length, CATEGORY_TICKER.length); i++) {
     if (CATEGORY_TICKER[i]) out.push(CATEGORY_TICKER[i])

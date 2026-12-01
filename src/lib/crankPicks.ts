@@ -1,11 +1,12 @@
 import type { Contest } from '../types/contest'
 import { daysLeft } from './filters'
+import type { PrizeKind } from '../components/PrizeIcon'
 
 export type CrankPick = {
   id: string
   prize: string
   host: string
-  emoji: string
+  kind: PrizeKind
   closesInDays: number | null
 }
 
@@ -23,17 +24,18 @@ export function crankPool(contests: Contest[], now = new Date()): Contest[] {
   })
 }
 
-function emojiFor(text: string): string {
+function kindFor(text: string): PrizeKind {
   const t = text.toLowerCase()
-  if (/cash|\$[0-9].*(cash)|visa|mastercard/.test(t)) return '💵'
-  if (/gift card|voucher|to spend|credit/.test(t)) return '🎁'
-  if (/cruise|trip|getaway|escape|nights|hotel|flight|vacation|yacht/.test(t)) return '✈️'
-  if (/gmc|car|vehicle|truck|suv/.test(t)) return '🚗'
-  if (/ticket|concert|backstage|show|game/.test(t)) return '🎟️'
-  if (/wellness|vitamin|spa|massage|laser|skincare|fitness|yoga/.test(t)) return '🌿'
-  if (/cook|smoker|bbq|kitchen|food|beef|diaper/.test(t)) return '🍳'
-  if (/tool|ryobi|sewing|furniture|patio/.test(t)) return '🛠️'
-  return '🏆'
+  if (/wellness|vitamin|spa\b|massage|laser|skincare|sauna|sleep/.test(t)) return 'wellness'
+  if (/fitness|yoga|gym|bike|ski\b|golf|peloton/.test(t)) return 'fitness'
+  if (/cash|\$[0-9].*(cash)|visa|mastercard/.test(t)) return 'cash'
+  if (/gift card|voucher|to spend|credit/.test(t)) return 'gear'
+  if (/cruise|trip|getaway|escape|night|hotel|flight|vacation|yacht|resort/.test(t)) return 'trip'
+  if (/gmc|\bcar\b|vehicle|truck|suv/.test(t)) return 'car'
+  if (/ticket|concert|backstage|show|game/.test(t)) return 'tickets'
+  if (/cook|smoker|bbq|kitchen|food|beef/.test(t)) return 'food'
+  if (/tool|ryobi|sewing|furniture|patio/.test(t)) return 'tools'
+  return 'top'
 }
 
 function hostOf(c: Contest): string {
@@ -70,7 +72,7 @@ export function drawCrank(pool: Contest[], count = 12, now = new Date()): CrankP
       id: c.id,
       prize: prizeOf(c),
       host,
-      emoji: emojiFor(`${c.name} ${c.prize_text}`),
+      kind: kindFor(`${c.name} ${c.prize_text}`),
       closesInDays: daysLeft(c.close_at_et, now),
     })
   }

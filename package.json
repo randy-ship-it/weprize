@@ -15,6 +15,7 @@
   "dependencies": {
     "@vercel/blob": "^2.8.2",
     "express": "^5.2.1",
+    "lucide-react": "^1.84.0",
     "pdfkit": "^0.20.2",
     "pg": "^8.23.0",
     "qrcode": "^1.5.4",

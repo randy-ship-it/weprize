@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import data from '../data/spinPool.json'
+import { PrizeIcon, REEL_KINDS, asKind, type PrizeKind } from './PrizeIcon'
 
 type Entry = { l: string; v: number; n: number; e: number; p: number; c: string }
 type Pack = { id: string; name: string; price: string; entries: number; note: string; ev: number; pAny: number; pBig: number }
@@ -9,8 +10,7 @@ type Result = { total: number; wins: Win[]; batch?: number }
 
 const POOL = data.pool as Entry[]
 const PACKS = data.packs as Pack[]
-const EMOJI: Record<string, string> = { wellness: '🌿', trip: '✈️', car: '🚗', cash: '💵', tickets: '🎟️', gear: '🎁' }
-const SYMBOLS = ['🌿', '✈️', '💵', '🎁', '🚗', '🎟️', '🏆', '💪', '🧘']
+const SYMBOLS: PrizeKind[] = REEL_KINDS
 
 const money = (n: number) => '$' + Math.round(n).toLocaleString('en-CA')
 const oneIn = (p: number) => (p > 0 ? `1 in ${Math.max(1, Math.round(1 / p)).toLocaleString('en-CA')}` : '-')
@@ -41,7 +41,7 @@ export function SpinSim() {
   const [packId, setPackId] = useState('once')
   const pack = PACKS.find((p) => p.id === packId) || PACKS[0]
   const [spinning, setSpinning] = useState(false)
-  const [reels, setReels] = useState(['🌿', '🏆', '✈️'])
+  const [reels, setReels] = useState<PrizeKind[]>(['wellness', 'top', 'trip'])
   const [result, setResult] = useState<Result | null>(null)
   const [shown, setShown] = useState(0)
   const [tally, setTally] = useState({ spins: 0, winners: 0, total: 0, best: 0 })
@@ -93,7 +93,7 @@ export function SpinSim() {
     setShown(0)
     buzz(25)
     const stopped = [false, false, false]
-    const finals = res.total > 0 ? Array(3).fill(EMOJI[res.wins[0].c] || '🏆') : pickMiss()
+    const finals = res.total > 0 ? Array<PrizeKind>(3).fill(asKind(res.wins[0].c)) : pickMiss()
     const iv = window.setInterval(() => {
       setReels((r) => r.map((v, j) => (stopped[j] ? v : SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)])))
     }, 65)
@@ -122,7 +122,7 @@ export function SpinSim() {
     record(results)
     const winners = results.filter((r) => r.total > 0).length
     setResult({ total: best.total, wins: best.wins, batch: winners })
-    setReels(best.total > 0 ? Array(3).fill(EMOJI[best.wins[0].c] || '🏆') : pickMiss())
+    setReels(best.total > 0 ? Array<PrizeKind>(3).fill(asKind(best.wins[0].c)) : pickMiss())
     countUp(best.total)
     buzz(20)
   }
@@ -130,13 +130,13 @@ export function SpinSim() {
   const batch = result?.batch
 
   return (
-    <div className={`arena-machine relative rounded-3xl p-4 sm:p-6 ${spinning ? 'is-spinning' : result && result.total > 0 ? 'is-won' : ''}`}>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-volt">Spin a pack · simulation</p>
-        <p className="text-[11px] text-white/50">estimated odds</p>
+    <div data-testid="spin-machine" className={`arena-machine relative min-w-0 rounded-3xl p-4 sm:p-6 ${spinning ? 'is-spinning' : result && result.total > 0 ? 'is-won' : ''}`}>
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+        <p className="min-w-0 text-xs font-bold uppercase tracking-widest text-volt">Spin a pack · simulation</p>
+        <p className="shrink-0 text-[11px] text-white/50">estimated odds</p>
       </div>
 
-      <div role="tablist" aria-label="Choose a pack" className="grid grid-cols-3 gap-2">
+      <div role="tablist" aria-label="Choose a pack" className="grid grid-cols-3 gap-1.5 sm:gap-2">
         {PACKS.map((p) => (
           <button
             key={p.id}
@@ -148,12 +148,12 @@ export function SpinSim() {
               setResult(null)
               setShown(0)
             }}
-            className={`rounded-2xl border px-2 py-2.5 text-left transition ${
+            className={`min-w-0 rounded-2xl border px-2 py-2.5 text-left sm:px-2.5 transition ${
               p.id === packId ? 'border-volt bg-volt/10 text-white' : 'border-white/10 bg-white/5 text-white/70 hover:border-white/30'
             }`}
           >
-            <span className="block text-sm font-bold">{p.name}</span>
-            <span className="block text-lg font-black tabular-nums">{p.price}</span>
+            <span className="block truncate text-[13px] font-bold sm:text-sm">{p.name}</span>
+            <PriceTag price={p.price} />
             <span className="block text-[11px] leading-tight text-white/60">{p.entries} free contests</span>
           </button>
         ))}
@@ -161,22 +161,25 @@ export function SpinSim() {
 
       <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3" aria-hidden="true">
         {reels.map((s, i) => (
-          <div key={i} className="arena-reel flex h-20 items-center justify-center rounded-2xl text-5xl sm:h-24 sm:text-6xl">
-            <span className={spinning ? 'blur-[1px]' : ''}>{s}</span>
+          <div key={i} className="arena-reel flex h-20 items-center justify-center rounded-2xl text-volt sm:h-24">
+            <span className={spinning ? 'opacity-70 blur-[1px]' : ''}>
+              <PrizeIcon kind={s} className="h-10 w-10 sm:h-12 sm:w-12" />
+            </span>
           </div>
         ))}
       </div>
 
-      <div className="mt-4 min-h-[88px] text-center" aria-live="polite" data-testid="spin-result">
+      <div className="mt-4 flex min-h-[124px] min-w-0 flex-col items-center justify-start text-center" aria-live="polite" data-testid="spin-result">
         {result ? (
           result.total > 0 ? (
             <>
               <p className="text-xs font-bold uppercase tracking-widest text-volt">
                 {batch !== undefined ? `Best of 100 packs · ${batch} won something` : 'This pack would have won'}
               </p>
-              <p className="text-5xl font-black tabular-nums text-white sm:text-6xl">{money(shown)}</p>
-              <p className="mt-1 text-sm text-white/80">
-                {result.wins.slice(0, 2).map((w) => `${EMOJI[w.c] || '🏆'} ${w.l}`).join(' + ')}
+              <p className={BIG + ' text-white'}>{money(shown)}</p>
+              <p className="mt-1 flex max-w-full min-w-0 items-start justify-center gap-1.5 px-2 text-sm text-white/80">
+                <PrizeIcon kind={result.wins[0].c} className="mt-0.5 h-4 w-4 shrink-0 text-volt" />
+                <span className="line-clamp-2 min-w-0 break-words">{result.wins.slice(0, 2).map((w) => w.l).join(' + ')}</span>
               </p>
             </>
           ) : (
@@ -184,28 +187,28 @@ export function SpinSim() {
               <p className="text-xs font-bold uppercase tracking-widest text-white/50">
                 {batch !== undefined ? '100 packs · no wins this time' : 'No win this pack'}
               </p>
-              <p className="text-5xl font-black tabular-nums text-white/90 sm:text-6xl">$0</p>
-              <p className="mt-1 text-sm text-white/60">That&apos;s most spins. Volume is the game. Spin again.</p>
+              <p className={BIG + ' text-white/90'}>$0</p>
+              <p className="mt-1 max-w-full px-2 text-sm text-white/60">That&apos;s most spins. Volume is the game. Spin again.</p>
             </>
           )
         ) : (
           <>
             <p className="text-xs font-bold uppercase tracking-widest text-white/50">What would {pack.entries} entries have won?</p>
-            <p className="text-5xl font-black tabular-nums text-white/90 sm:text-6xl">{spinning ? '…' : '?'}</p>
-            <p className="mt-1 text-sm text-white/60">Biggest prize in the mix: {biggest ? `${biggest.l} (${money(biggest.v)})` : ''}</p>
+            <p className={BIG + ' text-white/90'}>{spinning ? '…' : '?'}</p>
+            <p className="mt-1 line-clamp-2 max-w-full break-words px-2 text-sm text-white/60">Biggest prize in the mix: {biggest ? `${biggest.l} (${money(biggest.v)})` : ''}</p>
           </>
         )}
       </div>
 
       <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-        <button type="button" onClick={spin} disabled={spinning} className="arena-cta rounded-2xl py-4 text-2xl font-black tracking-wide disabled:opacity-70">
+        <button type="button" onClick={spin} disabled={spinning} className="arena-cta min-w-0 rounded-2xl py-4 text-2xl font-black tracking-wide disabled:opacity-70">
           {spinning ? 'SPINNING…' : 'SPIN'}
         </button>
         <button
           type="button"
           onClick={spin100}
           disabled={spinning}
-          className="rounded-2xl border border-white/15 bg-white/5 px-4 text-sm font-bold text-white hover:border-volt disabled:opacity-60"
+          className="whitespace-nowrap rounded-2xl border border-white/15 bg-white/5 px-3 text-sm font-bold text-white hover:border-volt disabled:opacity-60 sm:px-4"
         >
           Spin ×100
         </button>
@@ -218,22 +221,22 @@ export function SpinSim() {
         <Stat k="Best pack" v={money(tally.best)} />
       </dl>
       {history.length ? (
-        <div className="mt-2 flex flex-wrap justify-center gap-1" aria-label="Recent spins">
+        <div className="mt-2 flex max-h-[22px] flex-wrap justify-center gap-1 overflow-hidden" aria-label="Recent spins">
           {history.map((h, i) => (
-            <span key={i} className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${h > 0 ? 'bg-volt text-arena' : 'bg-white/10 text-white/50'}`}>
+            <span key={i} className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${h > 0 ? 'bg-volt text-arena' : 'bg-white/10 text-white/50'}`}>
               {h > 0 ? money(h) : '$0'}
             </span>
           ))}
         </div>
       ) : null}
 
-      <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-3 text-sm text-white/80">
+      <div className="mt-4 min-w-0 break-words rounded-2xl border border-white/10 bg-white/5 p-3 text-sm text-white/80">
         <p>
           <b className="text-white">{pack.name} by the numbers:</b> expected prize value <b className="text-volt">${pack.ev.toFixed(2)}</b> per pack ·
           chance of winning something <b className="text-volt">{(pack.pAny * 100).toFixed(1)}%</b> ({oneIn(pack.pAny)}) · {pack.note}. All estimated.
         </p>
         {topWellness.length ? (
-          <p className="mt-1 text-xs text-white/60">Wellness prizes in the mix: {topWellness.map((w) => w.l).join(' · ')}</p>
+          <p className="mt-1 line-clamp-2 text-xs text-white/60">Wellness prizes in the mix: {topWellness.map((w) => w.l).join(' · ')}</p>
         ) : null}
       </div>
 
@@ -253,7 +256,7 @@ export function SpinSim() {
         </a>
       </div>
 
-      <p className="mt-3 text-[11px] leading-snug text-white/50">
+      <p className="mt-3 break-words text-[11px] leading-snug text-white/50">
         Simulation only, based on estimated odds. Not a guarantee or prediction of any result. Prize values come from official rules of {POOL.length} free
         contests our bots entered (Sep to Nov 2026). Brands don&apos;t publish entrant counts, so we assume a conservative 5,000 to 300,000 entrants per
         contest. Contests are free, no purchase necessary. You pay WePrize for the entry service, not for a chance to win. Skill-testing question may
@@ -265,14 +268,27 @@ export function SpinSim() {
 
 function Stat({ k, v, hi }: { k: string; v: string; hi?: boolean }) {
   return (
-    <div className="rounded-xl bg-white/5 px-2 py-2">
-      <dt className="text-[10px] font-bold uppercase tracking-wider text-white/50">{k}</dt>
-      <dd className={`text-base font-black tabular-nums ${hi ? 'text-volt' : 'text-white'}`}>{v}</dd>
+    <div className="min-w-0 rounded-xl bg-white/5 px-2 py-2">
+      <dt className="truncate text-[10px] font-bold uppercase tracking-wider text-white/50">{k}</dt>
+      <dd className={`truncate text-[15px] font-black tabular-nums sm:text-base ${hi ? 'text-volt' : 'text-white'}`}>{v}</dd>
     </div>
   )
 }
 
-function pickMiss(): string[] {
+const BIG = 'max-w-full truncate text-[clamp(2.5rem,13vw,3.75rem)] font-black leading-tight tabular-nums'
+
+/** "$19.99/mo" -> big amount + small period so it never spills its tile. */
+function PriceTag({ price }: { price: string }) {
+  const m = price.match(/^(.*?)(\/\w+)?$/)
+  return (
+    <span className="block whitespace-nowrap font-black tabular-nums">
+      <span className="text-[clamp(0.95rem,4.2vw,1.125rem)]">{m?.[1] || price}</span>
+      {m?.[2] ? <span className="text-[11px] font-bold text-white/60">{m[2]}</span> : null}
+    </span>
+  )
+}
+
+function pickMiss(): PrizeKind[] {
   const s = [...SYMBOLS].sort(() => Math.random() - 0.5)
   return [s[0], s[1], s[2]]
 }
