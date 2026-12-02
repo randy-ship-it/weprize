@@ -4,6 +4,7 @@ import {
   CAT_TANGENTS, PLUGS, WEPRIZE_PLUG, SPAMROAST_PLUG, BRIDGET_PLUG, BRIDGET_NUMBER_ASK,
   plugForPitchIdx, tangentForIdx, bridgetSmsReply, normalizeIg, LINE_PLANS,
   TRACK_EVENTS, sponsorHref, WEPRIZE_LEGAL_BLURB,
+  DEFAULT_LINEUP, normalizeLineup, personaLabel, lineupPhrase, nextPersona, PERSONAS, MULTI_SHILL_TAGLINE,
 } from '../server/sr-shill-copy.js'
 import { signAudioToken, readAudioToken, testStripeKey, liveChargesBlocked, applyLineCheckout } from '../server/sr-extra.js'
 
@@ -103,4 +104,34 @@ test('sponsor UTMs match the Birch-congruent scheme', () => {
   assert.equal(u.searchParams.get('utm_content'), 'lead_weprize')
   assert.equal(TRACK_EVENTS.impression, 'placement_impression')
   assert.equal(TRACK_EVENTS.click, 'placement_click')
+})
+
+
+test('default lineup is cat derail plus WePrize', () => {
+  assert.deepEqual(DEFAULT_LINEUP, ['cat', 'weprize'])
+  assert.deepEqual(normalizeLineup([]), ['cat', 'weprize'])
+  assert.deepEqual(normalizeLineup(null), ['cat', 'weprize'])
+})
+
+test('lineup drops Bridget until IG is on, keeps approved biz plugs, and dedupes', () => {
+  const got = normalizeLineup(['cat', 'bridget', 'weprize', 'cat', 'spamroast', 'biz:abc'], { bridgetOn: false, approvedIds: ['abc'] })
+  assert.deepEqual(got, ['cat', 'weprize', 'spamroast', 'biz:abc'])
+  const on = normalizeLineup(['bridget', 'cat'], { bridgetOn: true })
+  assert.deepEqual(on, ['bridget', 'cat'])
+  assert.equal(personaLabel('weprize'), 'WePrize hype')
+  assert.equal(lineupPhrase(['cat', 'weprize', 'spamroast']), 'Cat-joke derail → WePrize hype → SpamRoast plug')
+})
+
+test('rotation never repeats the same persona twice in a row when 2+ are selected', () => {
+  const ids = ['cat', 'weprize', 'spamroast']
+  const seq = [0, 1, 2, 3, 4].map((i) => nextPersona(ids, i))
+  assert.deepEqual(seq, ['cat', 'weprize', 'spamroast', 'cat', 'weprize'])
+  for (let i = 1; i < seq.length; i++) assert.notEqual(seq[i], seq[i - 1])
+})
+
+test('Multi-shill tagline is the grinding-your-gears line, and personas have no slurs', () => {
+  assert.match(MULTI_SHILL_TAGLINE, /grinding your gears/i)
+  assert.match(MULTI_SHILL_TAGLINE, /Multi-shill/)
+  const all = PERSONAS.map((p) => p.name + ' ' + p.blurb).join(' ')
+  assert.equal(/nigg|faggot|retard|cunt|tranny/i.test(all), false)
 })

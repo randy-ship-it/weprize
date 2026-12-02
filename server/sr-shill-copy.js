@@ -93,3 +93,47 @@ export function sponsorHref(url, slot, campaign) {
   u.searchParams.set('utm_content', slot)
   return u.toString()
 }
+
+export const DEFAULT_LINEUP = ['cat', 'weprize']
+
+export const PERSONAS = [
+  { id: 'cat', name: 'Cat-joke derail', blurb: 'Credit-score cat in the dryer, MEOW coin, Professor Mittens. The chaos engine.' },
+  { id: 'weprize', name: 'WePrize hype', blurb: 'Free contests in one place. No win promises. Legal and loud.' },
+  { id: 'spamroast', name: 'SpamRoast plug', blurb: 'Shamelessly plugs this very bot mid-roast.' },
+  { id: 'bridget', name: 'Bridget', blurb: 'Best travel agent I ever met — like a friend, not a sales call.', needs: 'ig' },
+]
+
+export const MULTI_SHILL_TAGLINE = 'Someone really grinding your gears? Multi-shill.'
+
+/** Keep unique allowed ids, default to cat + WePrize, cap at 8. Bridget only when IG is live. */
+export function normalizeLineup(ids, { bridgetOn = false, approvedIds = [] } = {}) {
+  const allow = new Set(['cat', 'weprize', 'spamroast', ...approvedIds.map((id) => 'biz:' + String(id))])
+  if (bridgetOn) allow.add('bridget')
+  const out = []
+  for (const raw of Array.isArray(ids) ? ids : String(ids || '').split(',')) {
+    const id = String(raw || '').trim().slice(0, 40)
+    if (!allow.has(id) || out.includes(id)) continue
+    out.push(id)
+  }
+  return out.length ? out.slice(0, 8) : DEFAULT_LINEUP.slice()
+}
+
+export function personaLabel(id, approved = []) {
+  const base = PERSONAS.find((p) => p.id === id)
+  if (base) return base.name
+  if (String(id).startsWith('biz:')) {
+    const hit = approved.find((p) => ('biz:' + p.id) === id)
+    return hit ? hit.business : 'Approved plug'
+  }
+  return id
+}
+
+export function lineupPhrase(ids, approved = []) {
+  return (ids || []).map((id) => personaLabel(id, approved)).join(' → ')
+}
+
+/** Cycle unique personas; with 2+ items the next one is never the same as the last. */
+export function nextPersona(ids, index) {
+  const list = ids && ids.length ? ids : DEFAULT_LINEUP
+  return list[((Number(index) || 0) % list.length + list.length) % list.length]
+}

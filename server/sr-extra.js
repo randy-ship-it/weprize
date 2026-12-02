@@ -6,7 +6,7 @@
  */
 import crypto from 'node:crypto'
 import { srPgGet, srPgPut, srPgQuery, srPgEnabled } from './sr-pg.js'
-import { bridgetSmsReply, normalizeIg, LINE_PLANS, SHILL_CATEGORIES, SHILL_VIBES, SHILL_LENGTHS, TRACK_EVENTS, plugForPitchIdx } from './sr-shill-copy.js'
+import { bridgetSmsReply, normalizeIg, LINE_PLANS, SHILL_CATEGORIES, SHILL_VIBES, SHILL_LENGTHS, TRACK_EVENTS, plugForPitchIdx, DEFAULT_LINEUP, PERSONAS, normalizeLineup, personaLabel, lineupPhrase, MULTI_SHILL_TAGLINE } from './sr-shill-copy.js'
 import { normPhone } from './fsc-core.js'
 
 const env = (n) => { const v = process.env[n]; return v && v.trim() ? v.trim() : null }
@@ -138,6 +138,29 @@ export async function applyLineCheckout(session, eventId) {
   return { ok: true, key: c.key, lines: c.lines, plan }
 }
 
+
+export function callerHash(phone) { return phone ? hk('from:' + phone) : '' }
+
+function bridgetOn() { return !!normalizeIg(env('BRIDGET_IG')) }
+
+async function approvedPlugRows() {
+  const rows = await srPgQuery("select data from sr_kv where path like 'shill/%' and data->>'status' = 'approved' order by updated_at desc limit 20")
+  return rows.map((r) => r.data).filter((d) => d && d.id && d.business)
+}
+
+export function lineupOptions(approved = []) {
+  return [
+    ...PERSONAS.map((p) => ({
+      id: p.id,
+      name: p.name,
+      blurb: p.blurb,
+      enabled: p.needs === 'ig' ? bridgetOn() : true,
+      coming_soon: p.needs === 'ig' && !bridgetOn(),
+    })),
+    ...approved.map((p) => ({ id: 'biz:' + p.id, name: p.business, blurb: 'Approved shop plug. Joins the pile-on once you tick it.', enabled: true, coming_soon: false })),
+  ]
+}
+
 export function mountSrExtras(r, { wrap, stripe }) {
   r.post('/shill-request', wrap(async (req, res) => {
     const b = req.body || {}
@@ -245,9 +268,21 @@ export function mountSrExtras(r, { wrap, stripe }) {
   r.get('/dash', wrap(async (req, res) => {
     const c = await sessionCust(req)
     if (!c) return res.status(401).json({ ok: false, error: 'Sign in first.' })
+    const approved = await approvedPlugRows()
+    const lineup = normalizeLineup(c.shill_lineup, { bridgetOn: bridgetOn(), approvedIds: approved.map((p) => p.id) })
     const calls = (await srPgQuery("select path, data, updated_at from sr_kv where path like $1 order by updated_at desc limit 50", ['call/' + c.key + '/%'])).map((row) => {
       const d = row.data || {}
-      return { id: d.id, at: d.at || row.updated_at, duration_secs: d.duration_secs || 0, summary: d.summary || d.transcript_preview || '', has_audio: !!(d.conversation_id || d.twilio_sid || d.audio), from_last4: d.from_last4 || '' }
+      const used = Array.isArray(d.lineup) ? d.lineup : []
+      return {
+        id: d.id, at: d.at || row.updated_at, duration_secs: d.duration_secs || 0,
+        summary: d.summary || d.transcript_preview || '',
+        has_audio: !!(d.conversation_id || d.twilio_sid || d.audio || d.twilio_recording_sid),
+        from_last4: d.from_last4 || '',
+        can_flame: !!(d.from_h || d.from),
+        flamed: !!d.flamed,
+        lineup: used,
+        lineup_label: used.length ? lineupPhrase(used, approved) : '',
+      }
     })
     const plugs = (await srPgQuery("select data from sr_kv where path like 'shill/%' and (data->>'email' = $1 or data->>'key' = $2) order by updated_at desc limit 20", [String(c.email || '').toLowerCase(), c.key])).map((r) => r.data)
     const lines = [c.phone, ...(c.lines || []).map((l) => l.phone || l)].filter(Boolean)
@@ -262,7 +297,43 @@ export function mountSrExtras(r, { wrap, stripe }) {
       ref_link: c.ref_code ? SITE + '/?ref=' + c.ref_code : '',
       calls, plugs,
       calls_this_month: (c.usage || {})[new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date()).slice(0, 7)] || 0,
+      tagline: MULTI_SHILL_TAGLINE,
+      lineup, lineup_options: lineupOptions(approved),
+      flamed: (c.flamed || []).slice(-40).map((f) => ({ last4: f.last4, at: f.at })),
     })
+  }))
+
+
+  r.post('/dash/lineup', wrap(async (req, res) => {
+    const c = await sessionCust(req)
+    if (!c) return res.status(401).json({ ok: false, error: 'Sign in first.' })
+    const approved = await approvedPlugRows()
+    const lineup = normalizeLineup(req.body?.lineup || req.body?.personas, { bridgetOn: bridgetOn(), approvedIds: approved.map((p) => p.id) })
+    c.shill_lineup = lineup
+    c.updated_at = new Date().toISOString()
+    await srPgPut('c/' + c.key, c)
+    res.json({ ok: true, lineup, lineup_label: lineupPhrase(lineup, approved) })
+  }))
+
+  r.post('/dash/flame', wrap(async (req, res) => {
+    const c = await sessionCust(req)
+    if (!c) return res.status(401).json({ ok: false, error: 'Sign in first.' })
+    const id = s(req.body?.id, 80)
+    const on = !(req.body?.on === false || req.body?.on === 'false' || req.body?.on === 0)
+    if (!id) return res.status(400).json({ ok: false, error: 'Pick a call from your log. We only flame numbers that have already called you.' })
+    const row = await srPgGet('call/' + c.key + '/' + id)
+    if (!row) return res.status(404).json({ ok: false, error: 'We do not have that call.' })
+    const h = row.from_h || (row.from ? callerHash(row.from) : '')
+    if (!h) return res.status(400).json({ ok: false, error: 'That older call is missing caller ID, so we cannot flame it. The next time they ring, you can.' })
+    const last4 = row.from_last4 || String(row.from || '').slice(-4)
+    const cur = Array.isArray(c.flamed) ? c.flamed : []
+    const next = on
+      ? [...cur.filter((f) => f.h !== h), { h, last4, at: new Date().toISOString(), call_id: id }].slice(-100)
+      : cur.filter((f) => f.h !== h)
+    c.flamed = next
+    c.updated_at = new Date().toISOString()
+    await srPgPut('c/' + c.key, c)
+    res.json({ ok: true, on, last4, flamed_count: next.length })
   }))
 
   r.post('/dash/audio-link', wrap(async (req, res) => {
