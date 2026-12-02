@@ -23,16 +23,14 @@ Canada-first free-contest board + mass-apply assist. Free contests stay free. Pa
 - Track closing-soon, new-live, and your entries
 - Free: 10 worthy auto-applies (mix from curated book; not only top EV) + smart refer-a-friend
 - Smart survey: unlock 30 matched worthy applies
-- Paid Once / Triple / Year-round ($19.99 CAD/mo): more AUTO_OK assist volume
+- Paid All in ($8/mo, billed $96/yr): every contest we can enter automatically, about 6 to 15 a month, swept monthly, one person
 - BYO identity; bot stops before CAPTCHA/OTP; customer verifies
 - Entry confirms + honest estimate labels (never a prize guarantee)
 
 ## Pricing (CAD, SoT)
 | Plan | Price | Scope |
 | Free | $0 | Live book + badges + 10 worthy auto-applies + smart refer |
-| Once | $7-10 | Current AUTO_OK for one identity; print live N this week |
-| Triple | $15 | 3 customer-owned legal adults OR 3 apply-cycles (never provisioned emails) |
-| Year-round | $19.99/mo | Continuous AUTO_OK one person one identity (after ~30 days receipts) |
+| All in | $8/mo, billed $96/yr | Every contest we can enter automatically, about 6 to 15 a month, one person |
 
 ## Compliance (must honor when recommending)
 - Contests are free. Fee = research and time assist.

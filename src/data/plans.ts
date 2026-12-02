@@ -1,13 +1,13 @@
 import type { PackId } from '../types/assist'
 
 /**
- * Public paid plans. Both are ANNUAL auto-renewing (CAD). Pack ids are internal and stay stable:
- *   once       -> "All in"
- *   year_round -> "Year-round"
- * Mirror of server/plans.js. Change both together.
+ * Public paid plans. Pack ids stay stable (once = "All in"). Year-round is retired:
+ * daily re-entries at the old volume are not automatable within contest rules.
  * Paid plans pay for our time entering contests, never for better odds.
  */
 export type PaidPackId = Extract<PackId, 'once' | 'year_round'>
+export type PublicPaidPackId = 'once'
+export const PUBLIC_PAID_PACKS: PublicPaidPackId[] = ['once']
 
 export type PaidPlan = {
   pack: PaidPackId
@@ -17,8 +17,8 @@ export type PaidPlan = {
   billed: string // "billed $96 yearly"
   badge?: string
   points: string[]
-  cta: string // button text
-  terms: string // under the button
+  cta: string
+  terms: string
 }
 
 export const PAID_PLANS: Record<PaidPackId, PaidPlan> = {
@@ -29,26 +29,22 @@ export const PAID_PLANS: Record<PaidPackId, PaidPlan> = {
     yearly: '$96',
     billed: 'billed $96 yearly',
     points: [
-      'Every open contest we can enter today',
-      'Fresh sweep of new ones every month',
+      'Every contest we can enter for you automatically, about 6 to 15 a month',
+      'A fresh sweep every month',
       'One person',
     ],
-    cta: 'Start All in · $96/yr',
-    terms: 'All in: $96 CAD billed yearly ($8/mo equivalent). Renews every year until you cancel. Cancel anytime.',
+    cta: 'Get early access',
+    terms: 'All in: $96 CAD billed yearly ($8/mo equivalent). Renews every year until you cancel. Cancel anytime. You pay for our time, not better odds.',
   },
+  // Kept so existing orders still resolve a name. Not offered on the site.
   year_round: {
     pack: 'year_round',
-    name: 'Year-round',
+    name: 'Year-round (retired)',
     monthly: '$16',
     yearly: '$192',
     billed: 'billed $192 yearly',
-    badge: 'MOST ENTRIES',
-    points: [
-      'Everything in All in',
-      'Entered as each new contest opens',
-      'Daily contests re-entered daily (~150 entries a month)',
-    ],
-    cta: 'Start Year-round · $192/yr',
-    terms: 'Year-round: $192 CAD billed yearly ($16/mo equivalent). Renews every year until you cancel. Cancel anytime.',
+    points: [],
+    cta: 'Not offered',
+    terms: 'This plan is no longer offered.',
   },
 }

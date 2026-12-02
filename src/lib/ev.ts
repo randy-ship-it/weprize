@@ -55,3 +55,10 @@ export function closesLabel(close: string | null): string {
   const [y, m, d] = close.split('-').map(Number)
   return new Date(y, m - 1, d).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' })
 }
+
+/** 1.26 → "1.3%"; 0.0563 → "5.6%"; 0.9 → "90%". */
+export function chancePct(p: number): string {
+  const x = p * 100
+  if (x < 10) return `${x.toFixed(1)}%`
+  return `${Math.round(x)}%`
+}

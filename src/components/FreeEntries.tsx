@@ -3,7 +3,7 @@ import { CircleCheck, Sparkles } from 'lucide-react'
 import { useContests } from '../hooks/useContests'
 import { crankPool, drawCrank, type CrankPick } from '../lib/crankPicks'
 import { createCheckout } from '../lib/api'
-import { PAID_PLANS, type PaidPackId } from '../data/plans'
+import { PAID_PLANS, PUBLIC_PAID_PACKS, type PaidPackId } from '../data/plans'
 import { getInboundRef } from '../lib/shareRef'
 import { savePrepayIdentity } from '../lib/prepayIdentity'
 import { PrizeIcon } from './PrizeIcon'
@@ -167,9 +167,9 @@ export function FreeEntries({ plan, onPlan }: { plan: Plan; onPlan: (p: Plan) =>
                 </div>
               </div>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-2 pt-1 sm:grid-cols-3">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-2 pt-1 sm:grid-cols-2">
                 {tab('free', 'Free')}
-                {(['once', 'year_round'] as const).map((id) => tab(id, PAID_PLANS[id].name))}
+                {PUBLIC_PAID_PACKS.map((id) => tab(id, PAID_PLANS[id].name))}
               </div>
               {plan !== 'free' ? <p className="text-xs text-slate-500">Paid plans aren&apos;t open yet. We save your spot. You pay for our time, not better odds.</p> : null}
 

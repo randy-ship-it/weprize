@@ -1,16 +1,12 @@
 import { useState } from 'react'
 import { Check, Play } from 'lucide-react'
 import { PAID_PLANS, type PaidPackId } from '../data/plans'
-import { INCLUDES_PLACEHOLDER, PACKS, moneyBig, moneyWhole } from '../lib/ev'
+import { INCLUDES_PLACEHOLDER, PACKS, chancePct, moneyBig, moneyWhole } from '../lib/ev'
 
 type Pack = (typeof PACKS)[number]
+type Year = Pack['year'] & { coming?: { label: string; mean: number; perDollar: number; pAny: number; potEntered: number; contestsPerYear?: number; entries?: number } }
 
-const POINTS: Record<PaidPackId, string[]> = {
-  once: ['Every open contest, entered once', 'New contests swept every month'],
-  year_round: ['Everything in All in', 'Entered as each contest opens', 'Daily contests re-entered, ~150 entries a month'],
-}
-
-/** One member-year: twelve months of the recurring book, plus each coming-soon contest entered once. */
+/** One member-year: twelve months of the automatable monthly book, plus each coming-soon contest once. */
 function simulate(pack: Pack) {
   const book = pack.pool as { v: number; p: number }[]
   const soon = (pack.ph || []) as { v: number; p: number }[]
@@ -24,24 +20,21 @@ function simulate(pack: Pack) {
 function PlanCard({ id, onChoose }: { id: PaidPackId; onChoose: (id: PaidPackId) => void }) {
   const plan = PAID_PLANS[id]
   const pack = PACKS.find((p) => p.id === id)!
-  const y = pack.year
+  const y = pack.year as Year
   const [runs, setRuns] = useState<{ total: number; count: number }[]>([])
   const last = runs[runs.length - 1]
   const best = runs.reduce((a, r) => Math.max(a, r.total), 0)
   const lines: [string, string, boolean][] = [
     ['$1 pays on average', `$${y.perDollar.toFixed(2)}`, true],
     ['Expected per year', moneyWhole(y.mean), false],
-    ['Top 10% of members', `${moneyWhole(y.top10)}+`, false],
+    ['Chance to win something this year', chancePct(y.pAny), false],
     ['Prize pot entered', moneyBig(y.potEntered), false],
   ]
+  const coming = y.coming
   return (
-    <article
-      className={`flex min-w-0 flex-col rounded-2xl border bg-white p-5 sm:p-6 ${id === 'year_round' ? 'border-teal-600' : 'border-[#E6E9EE]'}`}
-      data-testid={`plan-${id}`}
-    >
+    <article className="flex min-w-0 flex-col rounded-2xl border border-teal-600 bg-white p-5 sm:p-6" data-testid={`plan-${id}`}>
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-bold text-navy-950">{plan.name}</h3>
-        {plan.badge ? <span className="rounded-full bg-teal-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">Most entries</span> : null}
       </div>
       <p className="mt-3 flex items-baseline gap-1">
         <span className="tabular text-5xl font-extrabold tracking-tight text-navy-950">{plan.monthly}</span>
@@ -49,7 +42,7 @@ function PlanCard({ id, onChoose }: { id: PaidPackId; onChoose: (id: PaidPackId)
       </p>
       <p className="text-sm text-slate-500">{plan.billed}. Renews yearly, cancel anytime.</p>
       <ul className="mt-4 space-y-2 text-sm text-navy-950">
-        {POINTS[id].map((t) => (
+        {plan.points.map((t) => (
           <li key={t} className="flex gap-2">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" strokeWidth={2.25} aria-hidden="true" />
             <span className="min-w-0">{t}</span>
@@ -58,7 +51,7 @@ function PlanCard({ id, onChoose }: { id: PaidPackId; onChoose: (id: PaidPackId)
       </ul>
 
       <div className="mt-5 rounded-xl bg-[#F8FAFB] p-3">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Est. payout over a year</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Est. payout over a year, today</p>
         <dl className="mt-2 divide-y divide-[#E6E9EE]">
           {lines.map(([k, v, hot]) => (
             <div key={k} className="flex items-baseline justify-between gap-3 py-1.5">
@@ -67,9 +60,12 @@ function PlanCard({ id, onChoose }: { id: PaidPackId; onChoose: (id: PaidPackId)
             </div>
           ))}
         </dl>
-        <p className="tabular mt-2 text-[11px] text-slate-500">
-          Median {moneyWhole(y.median)} · top 25% {moneyWhole(y.top25)}+ · top 5% {moneyWhole(y.top5)}+ · {Math.round(y.pAny * 100)}% win something
-        </p>
+        {coming ? (
+          <p className="mt-3 text-xs leading-snug text-slate-500">
+            <span className="font-semibold text-navy-950">Coming:</span> with a headless runner, about 15 contests a month,
+            ${coming.perDollar.toFixed(2)} per $1 and {moneyWhole(coming.mean)} expected a year, est.
+          </p>
+        ) : null}
       </div>
 
       <div className="mt-auto flex items-center justify-between gap-3 pt-3 text-sm">
@@ -94,7 +90,7 @@ function PlanCard({ id, onChoose }: { id: PaidPackId; onChoose: (id: PaidPackId)
       </div>
 
       <button type="button" onClick={() => onChoose(id)} className="btn-primary mt-4 w-full px-5 py-3.5 text-base">
-        Get early access
+        {plan.cta}
       </button>
     </article>
   )
@@ -114,7 +110,7 @@ export function Plans({ onChoose }: { onChoose: (id: PaidPackId) => void }) {
           ))}
         </div>
         <p className="mt-5 text-xs text-slate-500">
-          Estimates, not guarantees. Middle case from our entry log. Prize values are retail, not cash. Most entries win nothing.
+          Estimates, not guarantees. Middle case, today, from contests we can enter automatically. Prize values are retail, not cash. Most entries win nothing.
           {INCLUDES_PLACEHOLDER ? ' Includes one coming-soon contest (est.).' : ''} No purchase necessary to enter any contest.
         </p>
       </div>

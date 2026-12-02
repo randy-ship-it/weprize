@@ -5,7 +5,7 @@
   TRACKER=/workspace/contests/tracker.csv python3 scripts/recalibrate.py
 
 Writes (all committed, all public-safe: prize text, values, estimates; no entrant identities):
-  src/data/spinPool.json   pack tiers (top 5/10/25%, median, mean, ROI) + prize buckets, from a Monte Carlo
+  src/data/spinPool.json   paid-tier yearly payout (automatable volumes from TIER_VOLUMES when present)
   src/data/evCards.json    one record per eligible contest: prize, est. entrants, odds 1 in N, EV per entry
 Writes a private audit (names + reasons) to $OUT_DIR (default /workspace/weprize-ev/audit-<date>.json).
 
@@ -15,8 +15,10 @@ from scripts/placeholders.json (PLACEHOLDERS=0 to leave them out of the model).
 
 Model (central estimate): prize pool counted once ("5 x $100" = $500), central entrant tiers, local x0.5
 entrants, daily x3 entrants. Packs pick the best entry slots first (EV per entry), counting daily re-entries
-inside the pack window. Monte Carlo: each contest in the pack wins at most once,
-P(win) = 1-(1-p)^m over its m entries, prize = one unit (pool / number of prizes).
+inside the pack window. When TIER_VOLUMES has an automation study (scenarios.a_now), paid-tier figures
+use only automatable, rules-allowed contests (today). The headless-runner scenario (a_plus_b) is stored
+as year.coming and must be labelled 'coming' on the site. Tiers the study marks not automatable are dropped.
+Without that file, a Monte Carlo over the eligible book is the fallback.
 """
 import json, os, re, random, sys, datetime as dt
 here = os.path.dirname(os.path.abspath(__file__))
@@ -81,27 +83,105 @@ def stable_id(k):
     import hashlib
     return 'c' + hashlib.sha1(k.encode()).hexdigest()[:6]
 
+ALIAS = {'all_in': 'once', 'once': 'once', 'year_round': 'year_round'}
+
+def year_stats(block, src, coming=None):
+    """Public yearly lines from the automation study (central, automatable contests only)."""
+    price = float(block.get('price_per_year') or block.get('priceYr') or 0)
+    y = dict(entries=int(block.get('entries_per_year') or block.get('entries') or 0),
+             contestsPerYear=int(block.get('contests_per_year') or 0),
+             priceYr=price, mean=round(float(block['expected_per_year'])),
+             perDollar=round(float(block['payout_per_dollar']), 2),
+             pAny=float(block['p_any_win']), potEntered=int(round(float(block['prize_pot_entered']))),
+             volumeSource=src, placeholderEv=None)
+    if coming:
+        y['coming'] = dict(label='with headless runner',
+                           entries=int(coming.get('entries_per_year') or 0),
+                           contestsPerYear=int(coming.get('contests_per_year') or 0),
+                           mean=round(float(coming['expected_per_year'])),
+                           perDollar=round(float(coming['payout_per_dollar']), 2),
+                           pAny=float(coming['p_any_win']),
+                           potEntered=int(round(float(coming['prize_pot_entered']))))
+    return y
+
+def spin_from_study(cs):
+    """Monthly book and once-a-year placeholders, for the on-page simulator only."""
+    book, ph = [], []
+    for c in cs or []:
+        v = float(c.get('value') or 0)
+        ev = float(c.get('ev_entry') or 0)
+        p = (ev / v) if v else 0
+        item = dict(l=(c.get('name') or 'Prize')[:52], v=round(v), p=float(f"{p:.4g}"), c=kind(c.get('name') or ''))
+        (ph if c.get('coming_soon') else book).append(item)
+    return book, ph
+
+def load_study():
+    """Automation study (TIER_VOLUMES). Today = scenarios.a_now (class a, rules-allowed).
+    Coming = scenarios.a_plus_b (headless runner), stored separately, never mixed into today's lines.
+    A tier is dropped when verdict.automatable starts with 'no', recommendation starts with 'drop',
+    or the block itself has automatable=false / drop=true."""
+    path = os.environ.get('TIER_VOLUMES', '/workspace/weprize-ev/tier-volumes.json')
+    if not os.path.exists(path): return None
+    raw = json.load(open(path))
+    if not isinstance(raw, dict): return None
+    if not (raw.get('scenarios') or raw.get('verdict') or raw.get('tiers')): return None
+    dropped = set()
+    for tid, v in (raw.get('verdict') or {}).items():
+        if not isinstance(v, dict): continue
+        auto = str(v.get('automatable') or '')
+        rec = str(v.get('recommendation') or '')
+        if auto.lower().startswith('no') or rec.lower().startswith('drop'):
+            dropped.add(ALIAS.get(tid, tid))
+    today = (raw.get('scenarios') or {}).get('a_now') or raw.get('tiers') or {}
+    coming_sc = (raw.get('scenarios') or {}).get('a_plus_b') or {}
+    packs, src = [], os.path.basename(path) + ' a_now'
+    for tid, block in today.items():
+        if not isinstance(block, dict) or 'expected_per_year' not in block: continue
+        pid = ALIAS.get(tid, tid)
+        if pid in dropped:
+            print(pid, 'DROPPED by', src, '-', (raw.get('verdict') or {}).get(tid, {}).get('summary', 'not automatable as promised'))
+            continue
+        meta = next((p for p in PACKS if p['id'] == pid), dict(id=pid, name=tid, price='', priceMo=block.get('price_per_month_equiv', 0), entries=0, days=30, note=''))
+        coming = coming_sc.get(tid) or coming_sc.get(pid)
+        book, ph = spin_from_study(block.get('contests'))
+        y = year_stats(block, src, coming if isinstance(coming, dict) and 'expected_per_year' in coming else None)
+        pot = y['potEntered']
+        buckets = {str(b): sum(1 for c in book + ph if c['v'] > b) for b in (100, 1000, 10000, 50000, 100000)}
+        packs.append(dict(meta, entries=max(1, round(y['entries'] / 12)), contests=y.get('contestsPerYear') or len(book) + len(ph),
+                          prizePool=pot, evModel=round(float(block.get('ev_model_per_year') or 0), 2),
+                          mean=None, median=None, top25=None, top10=None, top5=None, pAny=y['pAny'],
+                          buckets=buckets, year=y, ph=ph, pool=book,
+                          note='Every contest we can enter automatically, swept monthly'))
+        c = y.get('coming') or {}
+        print(pid, 'TODAY entries', y['entries'], 'mean', y['mean'], '$/$1', y['perDollar'], 'pAny', y['pAny'], 'pot', y['potEntered'],
+              ('| COMING entries', c.get('entries'), 'mean', c.get('mean'), '$/$1', c.get('perDollar'), 'pAny', c.get('pAny'), 'pot', c.get('potEntered')) if c else '',
+              'src', src)
+    return packs
+
 def load_volumes():
-    """Entries per year per tier from the fulfilment worker (TIER_VOLUMES, default /workspace/weprize-ev/tier-volumes.json).
+    """Fallback when there is no automation study: entry counts only.
     Accepts {"once": 480} or {"once": {"entries_per_year": 480, "automatable": true}}; "automatable": false (or
     "drop": true) removes that tier from the site. Without the file: the pack volumes scaled to a year (x12)."""
     path = os.environ.get('TIER_VOLUMES', '/workspace/weprize-ev/tier-volumes.json')
     if not os.path.exists(path): return {}, 'pack volumes x12 (no tier-volumes.json)'
-    raw = json.load(open(path)); raw = raw.get('tiers', raw) if isinstance(raw, dict) else {}
+    raw = json.load(open(path))
+    raw = (raw.get('tiers') or raw) if isinstance(raw, dict) else {}
     out = {}
     for pid, v in raw.items():
+        pid = ALIAS.get(pid, pid)
         if isinstance(v, (int, float)): out[pid] = dict(entries=float(v), drop=False)
-        elif isinstance(v, dict):
+        elif isinstance(v, dict) and 'expected_per_year' not in v:
             e = next((v[k] for k in ('entries_per_year', 'entriesPerYear', 'entries_yr', 'annual_entries', 'entries') if isinstance(v.get(k), (int, float))), None)
             out[pid] = dict(entries=e, drop=bool(v.get('drop')) or v.get('automatable') is False)
     return out, os.path.basename(path)
 
-VOL, VOL_SRC = load_volumes()
+STUDY = load_study()
+VOL, VOL_SRC = ({}, 'study') if STUDY is not None else load_volumes()
 YEAR_TRIALS = int(os.environ.get('YEAR_TRIALS', '100000'))
 rng = random.Random(20261130)
 PH = [dict(k=c['k'], l=label(c), v=round(M.total(c)), p=min(0.5, M.ev(c, 'central') / M.total(c) * max(1, c['n'])), c='robot') for c in M.PLACEHOLDERS]
-res = []
-for pk in PACKS:
+res = STUDY if STUDY is not None else []
+for pk in ([] if STUDY is not None else PACKS):
     vol = VOL.get(pk['id'], {})
     if vol.get('drop'):
         print(pk['id'], 'DROPPED by tier-volumes.json'); continue
@@ -147,7 +227,7 @@ allT = [x['v'] for x in cards]
 allstats = dict(contests=len(cards), prizePool=sum(allT), avgEv=round(sum(x['ev'] for x in cards) / max(1, len(cards)), 3),
                 buckets={str(b): sum(1 for v in allT if v > b) for b in (100, 1000, 10000, 50000, 100000)})
 doc = dict(generated=today, model='central', trials=TRIALS, includesPlaceholders=bool(M.PLACEHOLDERS),
-           method='Open, eligible contests from our entry log. Prize pools counted once. Central entrant estimates from published giveaway data; local contests x0.5, daily contests x3. Best contests first, daily re-entries counted.',
+           method='Paid-tier payouts use only automatable, rules-allowed contests (automation study, central estimate). The contest board still lists every open eligible contest. Prize pools counted once. Estimates, not guarantees.',
            all=allstats, packs=res)
 json.dump(doc, open(os.path.join(here, '..', 'src', 'data', 'spinPool.json'), 'w'), separators=(',', ':'))
 json.dump(dict(generated=today, model='central', all=allstats, audit=M.AUDIT, cards=cards),

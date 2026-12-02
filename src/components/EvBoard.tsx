@@ -163,7 +163,7 @@ export function EvBoard() {
           </button>
         ) : null}
         <p className="mt-5 text-xs text-slate-500">
-          Estimates, not guarantees. EV is the average win per entry; most entries win nothing.
+          Estimates, not guarantees. EV is the average win per entry; most entries win nothing. The board lists every open contest. All in only enters the ones we can file automatically.
         </p>
       </div>
     </section>

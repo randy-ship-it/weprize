@@ -12,9 +12,14 @@ export function Layout() {
     <div className="min-h-screen flex flex-col bg-white">
       <header className="sticky top-0 z-30 border-b border-[#E6E9EE] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1100px] items-center justify-between px-4 py-3">
-          <Link to="/" className="flex items-center gap-2" aria-label="WePrize home">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-sm font-extrabold text-white">W</span>
-            <span className="text-lg font-extrabold tracking-tight text-navy-950">WePrize</span>
+          <Link to="/" className="flex min-w-0 items-center" aria-label="WePrize home">
+            <img
+              src="/brand/weprize-logo.svg"
+              alt="WePrize"
+              width={854}
+              height={188}
+              className="h-7 w-auto sm:h-9"
+            />
           </Link>
           <nav className="flex items-center gap-1 text-sm font-semibold text-slate-600" aria-label="Main">
             <a href="/#odds" className="hidden rounded-lg px-3 py-2 hover:text-navy-950 sm:block">Odds</a>
@@ -32,7 +37,13 @@ export function Layout() {
       <footer className="border-t border-[#E6E9EE] bg-white text-slate-600">
         <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-10 text-sm sm:grid-cols-2 md:grid-cols-4">
           <div>
-            <p className="mb-1.5 font-semibold text-navy-950">WePrize</p>
+            <img
+              src="/brand/weprize-logo.svg"
+              alt="WePrize"
+              width={854}
+              height={188}
+              className="mb-1.5 h-7 w-auto"
+            />
             <p className="text-xs leading-relaxed">Free contests, entered for you. We can&apos;t influence who wins.</p>
           </div>
           <FooterCol
