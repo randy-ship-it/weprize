@@ -4,7 +4,8 @@ import { captureInboundRef } from '../lib/shareRef'
 import { DisclaimerStrip } from './DisclaimerStrip'
 
 export function Layout() {
-  const home = useLocation().pathname === '/'
+  const path = useLocation().pathname
+  const home = path === '/' || path === '/how-it-works'
   useEffect(() => {
     captureInboundRef()
   }, [])
@@ -60,7 +61,7 @@ export function Layout() {
           <FooterCol
             title="Partners"
             links={[
-              ['/partners', 'Partner with WePrize'],
+              ['/partners', 'Partner with us'],
               ['/advertise', 'Advertise'],
               ['/exclusives', 'Exclusives'],
               ['/qr', 'QR stickers'],

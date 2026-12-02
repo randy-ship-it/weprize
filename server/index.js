@@ -21,6 +21,7 @@ import { createPrankRouter, screenerGate } from './prank.js'
 import { createSpamRoastRouter, isSrEvent, setSpendGate } from './spamroast.js'
 import { creditAttributionFromSession } from './qr/ledger.js'
 import { createConsumersPartnersRouter } from './qr/consumers-partners.js'
+import { createPartnerInquiriesRouter } from './partner-inquiries.js'
 import {
   ALLOWED_SOURCES,
   WAITLIST_CONSENT_TEXT,
@@ -110,6 +111,7 @@ app.use('/api/fsc', fscRouter)
 app.use('/api/sr', srRouter)
 
 app.use('/api/qr', createQrRouter({ getStore, stripe }))
+app.use('/api', createPartnerInquiriesRouter({ getStore }))
 app.use('/api', createConsumersPartnersRouter({ getStore }))
 
 app.get('/api/health', async (_req, res) => {

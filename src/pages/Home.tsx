@@ -3,6 +3,9 @@ import { ArrowDown } from 'lucide-react'
 import { EvBoard } from '../components/EvBoard'
 import { HeroReel } from '../components/HeroReel'
 import { Plans } from '../components/Plans'
+import { ExplainerVideo } from '../components/ExplainerVideo'
+import { CasinoCompare } from '../components/CasinoCompare'
+import { PartnerBand } from '../components/PartnerBand'
 import ShareBar from '../components/ShareBar'
 import { moneyBig, moneyEv, openCards } from '../lib/ev'
 import type { Plan } from '../components/FreeEntries'
@@ -55,7 +58,9 @@ export function Home() {
       </section>
 
       <EvBoard />
+      <ExplainerVideo />
       <Plans />
+      <CasinoCompare />
       <Suspense fallback={<div className="min-h-[320px]" />}>
         <FreeEntries plan={plan} onPlan={setPlan} />
       </Suspense>
@@ -63,6 +68,7 @@ export function Home() {
       <div className="mx-auto max-w-3xl px-4 pb-12">
         <ShareBar />
       </div>
+      <PartnerBand />
     </div>
   )
 }

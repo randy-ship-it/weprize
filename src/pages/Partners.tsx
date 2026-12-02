@@ -1,7 +1,28 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { PartnerInquiryForm } from '../components/PartnerInquiryForm'
 
 export function Partners() {
+  return (
+    <div className="max-w-2xl space-y-10">
+      <section className="space-y-5">
+        <div>
+          <h1 className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">Partner with us</h1>
+          <p className="mt-2 text-base text-slate-600">
+            Charities, addiction and gambling-support organizations, sponsors and others: tell us how we can work together.
+          </p>
+        </div>
+        <PartnerInquiryForm />
+      </section>
+      <details className="rounded-2xl border border-[#E6E9EE] p-5">
+        <summary className="cursor-pointer text-sm font-semibold text-navy-950">Run or feature a contest with WePrize</summary>
+        <div className="mt-5"><ContestPartners /></div>
+      </details>
+    </div>
+  )
+}
+
+function ContestPartners() {
   const [tab, setTab] = useState<'submit' | 'host' | 'featured'>('submit')
   const [msg, setMsg] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
@@ -23,7 +44,7 @@ export function Partners() {
     <div className="max-w-2xl space-y-6">
       <div>
         <p className="section-kicker mb-2">Partners</p>
-        <h1 className="text-3xl font-bold text-navy-950 mb-2">Run or feature a contest with WePrize</h1>
+        <h2 className="text-xl font-bold text-navy-950 mb-2">Run or feature a contest with WePrize</h2>
         <p className="text-slate-600 text-sm">
           We can host your contest, or give you a featured landing inside WePrize you can market — without dumping our
           public inventory book.

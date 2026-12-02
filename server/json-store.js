@@ -40,6 +40,7 @@ function empty() {
     qr_split_ledger: [],
     consumers: [],
     partner_submissions: [],
+    partner_inquiries: [],
     featured_contests: [],
   }
 }
@@ -69,6 +70,7 @@ function load() {
       qr_split_ledger: parsed.qr_split_ledger || [],
       consumers: parsed.consumers || [],
       partner_submissions: parsed.partner_submissions || [],
+      partner_inquiries: parsed.partner_inquiries || [],
       featured_contests: parsed.featured_contests || [],
     }
   } catch {
@@ -744,6 +746,21 @@ async createDemoOrder(pack = 'once') {
         save(db)
         return row
       })
+    },
+
+    async createPartnerInquiry(row) {
+      return withLock(() => {
+        const db = load()
+        if (!db.partner_inquiries) db.partner_inquiries = []
+        db.partner_inquiries.push(row)
+        save(db)
+        return row
+      })
+    },
+
+    async countPartnerInquiriesSince(ipHash, sinceIso) {
+      const db = load()
+      return (db.partner_inquiries || []).filter((r) => r.ip_hash === ipHash && r.created_at >= sinceIso).length
     },
 
     async createFeaturedContest(row) {

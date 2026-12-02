@@ -188,6 +188,19 @@ CREATE TABLE IF NOT EXISTS partner_submissions (
   status TEXT,
   created_at TIMESTAMPTZ NOT NULL
 );
+CREATE TABLE IF NOT EXISTS partner_inquiries (
+  id TEXT PRIMARY KEY,
+  org_name TEXT NOT NULL,
+  contact_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  website TEXT,
+  org_type TEXT NOT NULL,
+  message TEXT NOT NULL,
+  ip_hash TEXT,
+  status TEXT NOT NULL DEFAULT 'new',
+  created_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS partner_inquiries_ip_idx ON partner_inquiries (ip_hash, created_at);
 CREATE TABLE IF NOT EXISTS featured_contests (
   id TEXT PRIMARY KEY,
   slug TEXT UNIQUE NOT NULL,
@@ -1154,6 +1167,20 @@ async createDemoOrder(pack = 'once') {
         [row.id, row.kind, row.name, row.company, row.email, row.phone, row.about, row.contest_blurb, row.status, row.created_at],
       )
       return row
+    },
+
+    async createPartnerInquiry(row) {
+      await pool.query(
+        `INSERT INTO partner_inquiries (id,org_name,contact_name,email,website,org_type,message,ip_hash,status,created_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+        [row.id, row.org_name, row.contact_name, row.email, row.website, row.org_type, row.message, row.ip_hash, row.status, row.created_at],
+      )
+      return row
+    },
+
+    async countPartnerInquiriesSince(ipHash, sinceIso) {
+      const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM partner_inquiries WHERE ip_hash=$1 AND created_at >= $2', [ipHash, sinceIso])
+      return rows[0]?.n || 0
     },
 
     async createFeaturedContest(row) {

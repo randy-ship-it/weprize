@@ -32,6 +32,7 @@ export const PAID_PLANS: Record<PaidPackId, PaidPlan> = {
       'Every contest we can enter for you automatically, about 6 to 15 a month',
       'A fresh sweep every month',
       'One person',
+      'Your price pays for the computing time (tokens) it takes to enter every contest for you in the background. Not better odds.',
     ],
     cta: 'Start All in · $96/yr',
     terms: 'All in: $96 CAD billed yearly ($8/mo equivalent). Renews every year until you cancel. Cancel anytime. You pay for our time, not better odds.',
