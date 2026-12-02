@@ -309,8 +309,15 @@ export function mountSrExtras(r, { wrap, stripe }) {
         return res.end(buf)
       }
     }
-    if (row.twilio_sid && env('FSC_TWILIO_ACCOUNT_SID')) {
-      const url = 'https://api.twilio.com/2010-04-01/Accounts/' + env('FSC_TWILIO_ACCOUNT_SID') + '/Recordings/' + row.twilio_sid + '.mp3'
+    const recSid = row.twilio_recording_sid || (String(row.twilio_sid || '').startsWith('RE') ? row.twilio_sid : '')
+    if (!recSid && row.twilio_sid && String(row.twilio_sid).startsWith('CA') && env('FSC_TWILIO_ACCOUNT_SID')) {
+      const lr = await fetch('https://api.twilio.com/2010-04-01/Accounts/' + env('FSC_TWILIO_ACCOUNT_SID') + '/Calls/' + row.twilio_sid + '/Recordings.json', { headers: { authorization: twAuth() }, signal: AbortSignal.timeout(12000) }).then((x) => x.json()).catch(() => ({}))
+      const rec = (lr.recordings || [])[0]
+      if (rec?.sid) row.twilio_recording_sid = rec.sid
+    }
+    const recSid2 = row.twilio_recording_sid || recSid
+    if (recSid2 && env('FSC_TWILIO_ACCOUNT_SID')) {
+      const url = 'https://api.twilio.com/2010-04-01/Accounts/' + env('FSC_TWILIO_ACCOUNT_SID') + '/Recordings/' + recSid2 + '.mp3'
       const r0 = await fetch(url, { headers: { authorization: twAuth() }, signal: AbortSignal.timeout(20000) })
       if (r0.ok) {
         const buf = Buffer.from(await r0.arrayBuffer())
