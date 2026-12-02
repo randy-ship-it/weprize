@@ -3,7 +3,7 @@
  * Storage: private Vercel Blob under sr/* (the FSC Postgres is down, Blob is free-tier and already wired).
  *
  *   POST /signup {name,email,phone,plan:'free'|'smart',consent,company(honeypot)}
- *        free  -> active now, welcome SMS with forwarding codes, Randy notified
+ *        free  -> active now, welcome SMS with forwarding codes, ops notified
  *        smart -> Stripe Checkout (subscription, C$9.99/mo) -> webhook activates + welcomes
  *   GET  /me?k=            welcome page status (k = private manage token from the signup response)
  *   POST /contacts {k,hashes[],replace}  Smart: sha256(E.164) of contacts, stored as HMACs
@@ -134,16 +134,25 @@ async function sms(to, body) {
   if (!r.ok) throw new Error('twilio ' + r.status + ' ' + (j.code || '') + ' ' + String(j.message || '').slice(0, 120))
   return j.sid
 }
-async function mail(to, subject, text) {
+function srFrom(role = 'hello') {
+  const fallback = {
+    hello: 'SpamRoast <hello@spamroast.com>',
+    support: 'SpamRoast <support@spamroast.com>',
+    privacy: 'SpamRoast <privacy@spamroast.com>',
+  }
+  const raw = String(env('SR_EMAIL_FROM') || '')
+  if (/@spamroast\.com>?\s*$/i.test(raw) && !/randy|gilling|silverbirch|chiltenhall/i.test(raw)) return raw
+  return fallback[role] || fallback.hello
+}
+async function mail(to, subject, text, role = 'hello') {
   if (!env('RESEND_API_KEY') || !to) return false
-  const from = env('SR_EMAIL_FROM') || String(env('FSC_EMAIL_FROM') || '').replace(/^[^<]*</, 'SpamRoast <')
-  if (!from) return false
+  const from = srFrom(role)
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env('RESEND_API_KEY'), 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: String(to).split(',').map((s) => s.trim()), subject, text: clean(text) }), signal: AbortSignal.timeout(9000) })
+    body: JSON.stringify({ from, reply_to: 'support@spamroast.com', to: String(to).split(',').map((s) => s.trim()), subject, text: clean(text) }), signal: AbortSignal.timeout(9000) })
   return r.ok
 }
-async function notifyRandy(subject, lines) {
-  try { return await mail(env('SR_NOTIFY_EMAIL') || 'randy@silverbirchgrowth.com', 'SpamRoast: ' + subject, lines.map(unlink).join('\n') + '\n\nSpamRoast ops') } catch (e) { console.error('[sr] notify', String(e.message).slice(0, 120)); return false }
+async function notifyOps(subject, lines) {
+  try { return await mail(env('SR_NOTIFY_EMAIL') || 'support@spamroast.com', 'SpamRoast: ' + subject, lines.map(unlink).join('\n') + '\n\n— SpamRoast\nsupport@spamroast.com', 'support') } catch (e) { console.error('[sr] notify', String(e.message).slice(0, 120)); return false }
 }
 async function toFriday(c) {
   if (!env('FRIDAY_INTAKE_SECRET')) return null
@@ -208,7 +217,7 @@ async function creditReferrer(c, cents, invoiceId) {
     const led = (await bget('payouts')) || { owed: [] }
     led.owed.push({ at: ref.ref_stats.mug_triggered, referrer_key: ref.key, name: ref.name, email: ref.email, reward: 'mug', milestone_cad: 50, status: 'owed', test: !!(c.test || ref.test) })
     await bput('payouts', led)
-    await notifyRandy((c.test ? '[TEST] ' : '') + 'SpamRoast referral reward owed: free mug', ['A referrer just crossed C$50 in referred Stripe billing and earned the free SpamRoast mug.', '', 'Name: ' + (ref.name || ''), 'Email: ' + ref.email, 'Collect their shipping address, then mark it shipped in the ledger. Check terms first (no self-referral).'])
+    await notifyOps((c.test ? '[TEST] ' : '') + 'SpamRoast referral reward owed: free mug', ['A referrer just crossed C$50 in referred Stripe billing and earned the free SpamRoast mug.', '', 'Name: ' + (ref.name || ''), 'Email: ' + ref.email, 'Collect their shipping address, then mark it shipped in the ledger. Check terms first (no self-referral).'])
   }
   const owedNow = Math.floor(ref.ref_stats.billed_cents / REF_GOAL_CENTS), owedBefore = ref.ref_stats.payouts_triggered || 0
   if (owedNow > owedBefore) {
@@ -216,7 +225,7 @@ async function creditReferrer(c, cents, invoiceId) {
     const led = (await bget('payouts')) || { owed: [] }
     led.owed.push({ at: new Date().toISOString(), referrer_key: ref.key, name: ref.name, email: ref.email, amount_cad: 500, milestone_cad: owedNow * 1000, reward: 'cash', status: 'owed', test: !!(c.test || ref.test) })
     await bput('payouts', led)
-    await notifyRandy((c.test ? '[TEST] ' : '') + 'SpamRoast referral payout owed: C$500', ['A referrer just crossed C$' + owedNow * 1000 + ' in referred Stripe billing.', '', 'Name: ' + (ref.name || ''), 'Email: ' + ref.email, 'Check terms before paying (referred subs paid 30+ days, no self-referral). Pay manually by Interac e-Transfer or PayPal, then mark it paid in the ledger.'])
+    await notifyOps((c.test ? '[TEST] ' : '') + 'SpamRoast referral payout owed: C$500', ['A referrer just crossed C$' + owedNow * 1000 + ' in referred Stripe billing.', '', 'Name: ' + (ref.name || ''), 'Email: ' + ref.email, 'Check terms before paying (referred subs paid 30+ days, no self-referral). Pay manually by Interac e-Transfer or PayPal, then mark it paid in the ledger.'])
   }
   await saveCust(ref)
 }
@@ -332,7 +341,7 @@ export function createSpamRoastRouter({ stripe }) {
       await saveCust(c)
       await bput('e/' + hk('em:' + email), { key })
       const fid = fresh ? await toFriday(c) : null
-      await notifyRandy((test ? '[TEST] ' : '') + 'new Free signup', ['New SpamRoast Free signup.', '', 'Name: ' + name, 'Email: ' + email, 'Phone: ' + phone, 'Welcome text sent: ' + (c.welcomed_at ? 'yes' : 'no' + (c.welcome_error ? ' (' + c.welcome_error + ')' : '')), 'Friday contact: ' + (fid || 'not created')])
+      await notifyOps((test ? '[TEST] ' : '') + 'new Free signup', ['New SpamRoast Free signup.', '', 'Name: ' + name, 'Email: ' + email, 'Phone: ' + phone, 'Welcome text sent: ' + (c.welcomed_at ? 'yes' : 'no' + (c.welcome_error ? ' (' + c.welcome_error + ')' : '')), 'Friday contact: ' + (fid || 'not created')])
       return res.json({ ok: true, plan: 'free', k, texted: !!c.welcomed_at })
     }
     await saveCust(c)
@@ -375,7 +384,7 @@ export function createSpamRoastRouter({ stripe }) {
       if (c.stripe_sub) await bput('s/' + c.stripe_sub, { key: c.key })
       await bput('e/' + hk('em:' + c.email), { key: c.key })
       await saveCust(c)
-      await notifyRandy((c.test ? '[TEST] ' : '') + 'new Smart customer (C$' + ((o.amount_total || 0) / 100).toFixed(2) + ')', ['A SpamRoast Smart subscription just started.', '', 'Name: ' + (c.name || 'not given'), 'Email: ' + c.email, 'Phone: ' + (c.phone || 'NOT GIVEN (paid through the old payment link, no phone on file)'), 'Charged today: C$' + ((o.amount_total || 0) / 100).toFixed(2) + (o.livemode ? '' : ' (test mode)'), 'Welcome text sent: ' + (c.welcomed_at ? 'yes' : 'no' + (c.welcome_error ? ' (' + c.welcome_error + ')' : ''))])
+      await notifyOps((c.test ? '[TEST] ' : '') + 'new Smart customer (C$' + ((o.amount_total || 0) / 100).toFixed(2) + ')', ['A SpamRoast Smart subscription just started.', '', 'Name: ' + (c.name || 'not given'), 'Email: ' + c.email, 'Phone: ' + (c.phone || 'NOT GIVEN (paid through the old payment link, no phone on file)'), 'Charged today: C$' + ((o.amount_total || 0) / 100).toFixed(2) + (o.livemode ? '' : ' (test mode)'), 'Welcome text sent: ' + (c.welcomed_at ? 'yes' : 'no' + (c.welcome_error ? ' (' + c.welcome_error + ')' : ''))])
       return
     }
     const subId = evt.type.startsWith('customer.subscription.') ? o.id : (typeof o.subscription === 'string' ? o.subscription : o.subscription?.id || o.parent?.subscription_details?.subscription)
@@ -394,7 +403,7 @@ export function createSpamRoastRouter({ stripe }) {
     } else if (evt.type === 'customer.subscription.deleted') {
       c.status = 'canceled'; c.canceled_at = new Date().toISOString()
       try { if (c.phone && !c.sms_opt_out) await sms(c.phone, 'SpamRoast: your Smart plan is cancelled. Calls you forward to us will not be roasted anymore. To turn forwarding off, dial ##004# (Verizon *73). Thanks for roasting with us!') } catch (e) { console.error('[sr] cancel sms', String(e.message).slice(0, 120)) }
-      await notifyRandy((c.test ? '[TEST] ' : '') + 'Smart subscription cancelled', ['A SpamRoast Smart subscription was cancelled and the customer is now inactive.', '', 'Name: ' + (c.name || 'not given'), 'Email: ' + c.email, 'Phone: ' + (c.phone || 'none')])
+      await notifyOps((c.test ? '[TEST] ' : '') + 'Smart subscription cancelled', ['A SpamRoast Smart subscription was cancelled and the customer is now inactive.', '', 'Name: ' + (c.name || 'not given'), 'Email: ' + c.email, 'Phone: ' + (c.phone || 'none')])
     } else if (evt.type === 'customer.subscription.updated') {
       const st = o.status
       if (st === 'active' || st === 'trialing') { if (c.status !== 'blocked') c.status = 'active' }
@@ -407,7 +416,7 @@ export function createSpamRoastRouter({ stripe }) {
 
   // ---------- routes ----------
   r.post('/signup', wrap((req, res) => signup(req, res)))
-  // B2B leads: /business (screener for businesses) and /partners (resellers). Stored in Blob, Randy emailed. No auto-reply.
+  // B2B leads: /business (screener for businesses) and /partners (resellers). Stored in Blob, ops emailed. No auto-reply.
   r.post('/lead', wrap(async (req, res) => {
     const b = req.body || {}
     if (b.company_url_hp) return res.json({ ok: true })
@@ -418,7 +427,7 @@ export function createSpamRoastRouter({ stripe }) {
     if (!lead.name || !okEmail(lead.email) || !lead.company) return res.status(400).json({ ok: false, error: 'Add your name, a valid email and your company.' })
     const id = Date.now().toString(36) + crypto.randomBytes(3).toString('hex')
     await bput('lead/' + id, lead)
-    await notifyRandy('new ' + (kind === 'partner' ? 'PARTNER inquiry' : 'BUSINESS lead') + ' (' + lead.company + ')', ['Type: ' + kind, 'Name: ' + lead.name, 'Email: ' + lead.email, 'Phone: ' + (lead.phone || 'n/a'), 'Company: ' + lead.company, 'Industry or partner type: ' + (lead.type || 'n/a'), 'Lines: ' + (lead.lines || 'n/a'), 'Tier: ' + (lead.tier || 'n/a'), 'Note: ' + (lead.note || 'none'), 'Source: ' + (JSON.stringify(lead.attr) || '{}'), 'Lead id: ' + id])
+    await notifyOps('new ' + (kind === 'partner' ? 'PARTNER inquiry' : 'BUSINESS lead') + ' (' + lead.company + ')', ['Type: ' + kind, 'Name: ' + lead.name, 'Email: ' + lead.email, 'Phone: ' + (lead.phone || 'n/a'), 'Company: ' + lead.company, 'Industry or partner type: ' + (lead.type || 'n/a'), 'Lines: ' + (lead.lines || 'n/a'), 'Tier: ' + (lead.tier || 'n/a'), 'Note: ' + (lead.note || 'none'), 'Source: ' + (JSON.stringify(lead.attr) || '{}'), 'Lead id: ' + id])
     res.json({ ok: true })
   }))
   r.get('/me', wrap(async (req, res) => {
@@ -699,7 +708,7 @@ export function mountBiz(r, { stripe, wrap }) {
     const prev = await bget('lc/' + hk('lc:' + email)); if (prev && Date.now() - prev.sent < 45000) return res.json(ok)
     const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0')
     await bput('lc/' + hk('lc:' + email), { h: hk('code:' + email + ':' + code, 40), exp: Date.now() + 15 * 6e4, tries: 0, sent: Date.now(), team_id: idx.team_id })
-    await mail(email, 'Your SpamRoast login code: ' + code, 'Your SpamRoast login code is ' + code + '\n\nEnter it on the log-in screen within 15 minutes. If you did not ask for this, you can ignore this email.\n\nSpamRoast')
+    await mail(email, 'Your SpamRoast login code: ' + code, 'Your SpamRoast login code is ' + code + '\n\nEnter it on the log-in screen within 15 minutes. If you did not ask for this, you can ignore this email.\n\n— SpamRoast\nhello@spamroast.com')
     res.json(ok)
   }))
   r.post('/biz/verify', wrap(async (req, res) => {
@@ -729,7 +738,7 @@ export function mountBiz(r, { stripe, wrap }) {
     if ((t.members || []).length + (t.invites || []).length >= BIZ_TIERS[t.tier].seats) return res.status(403).json({ ok: false, error: 'All ' + BIZ_TIERS[t.tier].seats + ' seats are used. Upgrade to add more.' })
     const other = await bget('te/' + hk('te:' + email)); if (other && other.team_id !== t.id) return res.status(409).json({ ok: false, error: 'That email is already on another SpamRoast team.' })
     t.invites.push({ email, at: new Date().toISOString(), by: s.email }); await tsave(t); await bput('ti/' + hk('ti:' + email), { team_id: t.id })
-    await mail(email, 'You are invited to the ' + unlink(t.company) + ' team on SpamRoast', 'Hi,\n\n' + unlink(s.email) + ' added you to the ' + unlink(t.company) + ' team on SpamRoast, the front-desk spam call screener.\n\nTo join, open the SpamRoast site, choose Business, then Log in, and enter this email address. We will email you a 6-digit code. No password needed.\n\nSpamRoast')
+    await mail(email, 'You are invited to the ' + unlink(t.company) + ' team on SpamRoast', 'Hi,\n\n' + unlink(s.email) + ' added you to the ' + unlink(t.company) + ' team on SpamRoast, the front-desk spam call screener.\n\nTo join, open the SpamRoast site, choose Business, then Log in, and enter this email address. We will email you a 6-digit code. No password needed.\n\n— SpamRoast\nhello@spamroast.com')
     res.json({ ok: true, ...bizView(t, s.email) })
   }, true))
   r.post('/biz/remove', need(async (req, res, s) => {
@@ -782,7 +791,7 @@ export async function handleBizStripe(evt) {
     // provisioning: lines forward to the shared screener (no number purchase needed). US teams: a local US number is queued for manual set-up.
     t.provision = t.country === 'US' ? { status: 'queued', note: 'US local screener number queued for manual set-up; forwarding to the shared screener works meanwhile.' } : { status: 'ready', note: 'Forward to the shared screener.' }
     await syncLines(t)
-    await notifyRandy((t.test ? '[TEST] ' : '') + 'new Business trial: ' + t.company + ' (' + BIZ_TIERS[t.tier].name + ', ' + t.country + ')', ['A SpamRoast Business 14-day trial started.', '', 'Company: ' + t.company, 'Owner: ' + t.owner_name + ' (' + t.owner_email + ')', 'Plan: ' + BIZ_TIERS[t.tier].name + ' ' + (t.currency === 'usd' ? 'US$' : 'C$') + BIZ_TIERS[t.tier].cents / 100 + '/mo', 'Lines: ' + t.lines.map((l) => l.phone).join(', '), t.country === 'US' ? 'ACTION: US team. A US local screener number is queued for manual set-up (about US$1.15 a month on Twilio).' : 'No action needed: forwarding to the shared screener.'])
+    await notifyOps((t.test ? '[TEST] ' : '') + 'new Business trial: ' + t.company + ' (' + BIZ_TIERS[t.tier].name + ', ' + t.country + ')', ['A SpamRoast Business 14-day trial started.', '', 'Company: ' + t.company, 'Owner: ' + t.owner_name + ' (' + t.owner_email + ')', 'Plan: ' + BIZ_TIERS[t.tier].name + ' ' + (t.currency === 'usd' ? 'US$' : 'C$') + BIZ_TIERS[t.tier].cents / 100 + '/mo', 'Lines: ' + t.lines.map((l) => l.phone).join(', '), t.country === 'US' ? 'ACTION: US team. A US local screener number is queued for manual set-up (about US$1.15 a month on Twilio).' : 'No action needed: forwarding to the shared screener.'])
     if (t.alert_phones?.[0]) { try { await sms(t.alert_phones[0], 'SpamRoast Business: your 14-day trial is on. To start screening, forward unanswered calls on your business line to 289-367-5302. Rogers, Fido, Telus, Koodo, Freedom, AT&T, T-Mobile: dial **004*12893675302# then Call. Verizon: *712893675302. Bell, Virgin: phone settings, call forwarding, when unanswered. Reply STOP to opt out.') } catch (e) { console.error('[sr biz] sms', String(e.message).slice(0, 120)) } }
   } else if (evt.type === 'customer.subscription.updated') {
     const st = o.status; t.status = st === 'trialing' ? 'trialing' : st === 'active' ? 'active' : ['past_due', 'unpaid', 'paused'].includes(st) ? 'past_due' : st === 'canceled' ? 'canceled' : t.status

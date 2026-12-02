@@ -53,13 +53,23 @@ function twilioSigned(req, url) {
   try { return safeEq(exp, sig) } catch { return false }
 }
 
+function srFrom(role = 'hello') {
+  const fallback = {
+    hello: 'SpamRoast <hello@spamroast.com>',
+    support: 'SpamRoast <support@spamroast.com>',
+    privacy: 'SpamRoast <privacy@spamroast.com>',
+  }
+  const raw = String(env('SR_EMAIL_FROM') || '')
+  if (/@spamroast\.com>?\s*$/i.test(raw) && !/randy|gilling|silverbirch|chiltenhall/i.test(raw)) return raw
+  return fallback[role] || fallback.hello
+}
 async function emailCode(to, code) {
-  if (!env('RESEND_API_KEY') || !env('RESEND_FROM') && !env('SR_EMAIL_FROM')) return false
-  const from = env('SR_EMAIL_FROM') || env('RESEND_FROM')
+  if (!env('RESEND_API_KEY')) return false
+  const from = srFrom('hello')
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: 'Bearer ' + env('RESEND_API_KEY'), 'content-type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], subject: 'Your SpamRoast sign-in code', text: 'Your SpamRoast sign-in code is ' + code + '. It expires in 10 minutes. If you did not ask for this, ignore this email.' }),
+    body: JSON.stringify({ from, reply_to: 'support@spamroast.com', to: [to], subject: 'Your SpamRoast sign-in code', text: 'Your SpamRoast sign-in code is ' + code + '. It expires in 10 minutes. If you did not ask for this, ignore this email.\n\n— SpamRoast\nhello@spamroast.com' }),
     signal: AbortSignal.timeout(8000),
   })
   return r.ok
@@ -184,7 +194,7 @@ export function mountSrExtras(r, { wrap, stripe }) {
     const id = crypto.randomBytes(8).toString('hex')
     const rec = { id, status: 'pending', business, url, category, vibe, length, email, name, notes, created_at: new Date().toISOString(), source: 'spamroast.com' }
     await srPgPut('shill/' + id, rec)
-    return res.json({ ok: true, id, message: 'Got it. Nothing goes live until Randy approves it. We will be in touch if it is a fit.' })
+    return res.json({ ok: true, id, message: 'Got it. Nothing goes live until we approve it. We will be in touch if it is a fit.' })
   }))
 
   r.get('/shill-options', (_req, res) => res.json({ ok: true, categories: SHILL_CATEGORIES, vibes: SHILL_VIBES, lengths: SHILL_LENGTHS }))
@@ -350,12 +360,12 @@ export function mountSrExtras(r, { wrap, stripe }) {
       return res.json({ ok: true, sent: 'sms', url })
     }
     if (via === 'email' && c.email) {
-      const from = env('SR_EMAIL_FROM') || env('RESEND_FROM')
+      const from = srFrom('hello')
       if (from && env('RESEND_API_KEY')) {
         await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: { authorization: 'Bearer ' + env('RESEND_API_KEY'), 'content-type': 'application/json' },
-          body: JSON.stringify({ from, to: [c.email], subject: 'Your SpamRoast call recording', text: 'Here is your roast-call audio. This link expires in 24 hours:\n' + url + '\n\nIf you did not ask for this, ignore this email.' }),
+          body: JSON.stringify({ from, reply_to: 'support@spamroast.com', to: [c.email], subject: 'Your SpamRoast call recording', text: 'Here is your roast-call audio. This link expires in 24 hours:\n' + url + '\n\nIf you did not ask for this, ignore this email.\n\n— SpamRoast\nhello@spamroast.com' }),
         })
         return res.json({ ok: true, sent: 'email', url })
       }
@@ -432,6 +442,7 @@ export function mountSrExtras(r, { wrap, stripe }) {
           product_data: { name: 'SpamRoast ' + plan.name, description: 'Roast protection for forwarded incoming lines. Not outbound calling.' },
         },
       }],
+      payment_intent_data: { statement_descriptor: 'SPAMROAST' },
     })
     if (session.livemode) {
       console.error('[sr] refused a live checkout session')
