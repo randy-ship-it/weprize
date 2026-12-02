@@ -91,11 +91,17 @@ test('paid checkout flag is off unless SR_PAID_CHECKOUT=1', () => {
 
 import { srPgEnabled, srPgPath } from '../server/sr-pg.js'
 
-test('sr pg paths cover customer, token, email, and referral indexes only', () => {
+test('sr pg paths cover customer indexes plus shill, calls, auth, and tracking', () => {
   assert.equal(srPgPath('c/abc'), true)
   assert.equal(srPgPath('k/tokhash'), true)
   assert.equal(srPgPath('e/emhash'), true)
   assert.equal(srPgPath('r/fea1ce75'), true)
+  assert.equal(srPgPath('shill/abc'), true)
+  assert.equal(srPgPath('call/key/sid'), true)
+  assert.equal(srPgPath('auth/h'), true)
+  assert.equal(srPgPath('sess/h'), true)
+  assert.equal(srPgPath('trk/2026-12-01/ab'), true)
+  assert.equal(srPgPath('pend/sid'), true)
   assert.equal(srPgPath('t/team'), false)
   assert.equal(srPgPath('payouts'), false)
   assert.equal(srPgPath('ss/session'), false)

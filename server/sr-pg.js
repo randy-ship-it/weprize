@@ -5,7 +5,7 @@
  * Blob remains a best-effort mirror; private blob get() has been returning
  * 429 even when the store is under quota, which broke /me and duplicate checks.
  */
-const PG_PATHS = /^(c|k|e|r)\//
+const PG_PATHS = /^(c|k|e|r|shill|call|auth|sess|trk|pend|s)\//
 
 export function srPgPath(path) {
   return PG_PATHS.test(String(path || ''))
@@ -68,6 +68,11 @@ export async function srPgPut(path, obj) {
     [path, JSON.stringify(obj)],
   )
   return true
+}
+
+export async function srPgQuery(query, params = []) {
+  if (!(await srPgReady())) return []
+  return q(query, params)
 }
 
 /** Test-only. */
