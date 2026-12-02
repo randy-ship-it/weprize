@@ -16,7 +16,6 @@ const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Pri
 const Disclaimer = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Disclaimer })))
 const Profiles = lazy(() => import('./pages/Profiles').then((m) => ({ default: m.Profiles })))
 const Agents = lazy(() => import('./pages/Agents').then((m) => ({ default: m.Agents })))
-const Prizes = lazy(() => import('./pages/Prizes').then((m) => ({ default: m.Prizes })))
 const Success = lazy(() => import('./pages/Success').then((m) => ({ default: m.Success })))
 const Onboarding = lazy(() => import('./pages/Onboarding').then((m) => ({ default: m.Onboarding })))
 const Dashboard = lazy(() => import('./pages/Dashboard').then((m) => ({ default: m.Dashboard })))
@@ -36,7 +35,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="contests" element={<Contests />} />
           <Route path="contests/:slug" element={<ContestDetail />} />
-          <Route path="prizes" element={<Prizes />} />
+          <Route path="prizes" element={<Navigate to="/contests" replace />} />
           <Route path="what-you-could-win" element={<Navigate to="/prizes" replace />} />
           <Route path="exclusives" element={<Exclusives />} />
           <Route path="how-it-works" element={<HowItWorks />} />

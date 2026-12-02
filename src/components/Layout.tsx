@@ -23,7 +23,7 @@ export function Layout() {
             />
           </Link>
           <nav className="flex items-center gap-1 text-sm font-semibold text-slate-600" aria-label="Main">
-            <a href="/#odds" className="hidden rounded-lg px-3 py-2 hover:text-navy-950 sm:block">Odds</a>
+            <Link to="/contests" className="hidden rounded-lg px-3 py-2 hover:text-navy-950 sm:block">Contests</Link>
             <a href="/#plans" className="hidden rounded-lg px-3 py-2 hover:text-navy-950 sm:block">Plans</a>
             <Link to="/dashboard" className="rounded-lg px-3 py-2 hover:text-navy-950">My entries</Link>
             <a href="/#free" className="btn-primary ml-1 px-4 py-2 text-sm">Free entries</a>
