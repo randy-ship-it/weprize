@@ -190,10 +190,8 @@ export function createFscRouter({ stripe }) {
 
   async function route(req, res) {
     if (!safeEq(req.headers['x-fsc-secret'], env('FSC_HOOK_SECRET'))) return res.status(403).json({ error: 'forbidden' })
-    if (!(await dbOk())) {
-      // SpamRoast customers (Blob-backed) are recognised by the forwarding number and treated per plan.
-      try { const sr = await srRoute(req.body || {}); if (sr) return res.json(sr) } catch (e) { console.error('[fsc] srRoute', String(e?.message || e).slice(0, 160)) }
-    }
+    // SpamRoast customers are recognised by the forwarding number and treated per plan, whether or not the FSC DB is up.
+    try { const sr = await srRoute(req.body || {}); if (sr) return res.json(sr) } catch (e) { console.error('[fsc] srRoute', String(e?.message || e).slice(0, 160)) }
     if (!(await dbOk())) return res.json(env('FSC_OFF') === '1' ? { action: 'say', reason: 'off', text: "Hi! This line's assistant is taking a nap. Bye for now!" } : { action: 'fallback', reason: 'db_down' })
     const b = req.body || {}
     const callSid = String(b.callSid || '').slice(0, 64) || 'sim-' + crypto.randomUUID()
