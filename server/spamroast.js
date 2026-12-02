@@ -17,7 +17,8 @@ import crypto from 'node:crypto'
 import express from 'express'
 import { normPhone } from './fsc-core.js'
 import { srPgEnabled, srPgGet, srPgPath, srPgPut, srPgQuery, srPgReady } from './sr-pg.js'
-import { mountSrExtras, extraPlugForRoute, applyLineCheckout } from './sr-extra.js'
+import { mountSrExtras, extraPlugForRoute, applyLineCheckout, callerHash } from './sr-extra.js'
+import { normalizeLineup, normalizeIg } from './sr-shill-copy.js'
 
 const env = (n) => { const v = process.env[n]; return v && v.trim() ? v.trim() : null }
 const SITE = 'https://spamroast.com'
@@ -509,16 +510,27 @@ export async function srRoute(b) {
     if (c.plan === 'biz' && c.team_id) await bizCount(c.team_id, 'calls').catch(() => {})
     if (pro && b.callSid) await bput('pend/' + String(b.callSid).replace(/[^A-Za-z0-9]/g, ''), { key: c.key, at: Date.now() })
   }
-  if (!b.dry && b.callSid) {
-    const id = String(b.callSid).replace(/[^A-Za-z0-9]/g, '')
-    await bput('call/' + c.key + '/' + id, { id, key: c.key, at: new Date().toISOString(), from_last4: from ? String(from).slice(-4) : '', twilio_sid: id, conversation_id: '', duration_secs: 0, status: 'started' }).catch((e) => console.error('[sr] call log', String(e?.message || e).slice(0, 120)))
-  }
   let extra_plug = ''
+  let lineup = []
+  let multi = false
+  const fromH = from ? callerHash(from) : ''
   if (!pro) {
     try { extra_plug = await extraPlugForRoute() } catch (e) { console.error('[sr] extra_plug', String(e?.message || e).slice(0, 120)) }
+    const approvedIds = []
+    try {
+      const rows = await srPgQuery("select data from sr_kv where path like 'shill/%' and data->>'status' = 'approved' limit 20")
+      for (const r of rows) { if (r.data?.id) approvedIds.push(r.data.id) }
+    } catch {}
+    lineup = normalizeLineup(c.shill_lineup, { bridgetOn: !!normalizeIg(env('BRIDGET_IG')), approvedIds })
+    multi = !!(fromH && (c.flamed || []).some((f) => f.h === fromH))
+  }
+  if (!b.dry && b.callSid) {
+    const id = String(b.callSid).replace(/[^A-Za-z0-9]/g, '')
+    await bput('call/' + c.key + '/' + id, { id, key: c.key, at: new Date().toISOString(), from_last4: from ? String(from).slice(-4) : '', from_h: fromH, twilio_sid: id, conversation_id: '', duration_secs: 0, status: 'started', lineup, flamed: multi, multi_shill: multi }).catch((e) => console.error('[sr] call log', String(e?.message || e).slice(0, 120)))
   }
   return { action: 'screen', reason: 'sr_' + c.plan + (pro ? '_contact' : ''), voice_id: c.voice ? VOICES[c.voice] || '' : '', mode: pro ? 'professional' : plan.mode, max_secs: plan.maxSecs,
     ...(extra_plug ? { extra_plug: String(extra_plug).slice(0, 400) } : {}),
+    ...(!pro && lineup.length ? { shill_lineup: lineup.join(','), multi_shill: multi ? 'yes' : 'no' } : {}),
     ...(pro ? { agent_id: PRO_AGENT(), owner_name: 'none' } : {}), ...(c.plan === 'biz' ? { notice: 'This call may be screened and recorded.', business: true, allowlisted: !!(from && (c.contacts || []).includes(contactKey(c.key, sha256hex(from)))) } : {}) }
 }
 
