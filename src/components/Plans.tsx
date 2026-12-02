@@ -132,7 +132,7 @@ export function Plans() {
         </div>
         <p className="mt-5 text-xs text-slate-500">
           Estimates, not guarantees. Middle case, today, from contests we can enter automatically. Prize values are retail, not cash. Most entries win nothing.
-          {INCLUDES_PLACEHOLDER ? ' Includes one coming-soon contest (est.).' : ''} No purchase necessary to enter any contest.
+          {INCLUDES_PLACEHOLDER ? ' Coming figures include one coming-soon contest (est.).' : ''} No purchase necessary to enter any contest.
         </p>
       </div>
     </section>

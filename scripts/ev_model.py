@@ -1,6 +1,6 @@
 """WePrize EV model (from weprize-ev/ev.py, Nov 30 2026) plus a data audit. Contest grouping with
 de-duplication (same idNNN tag, same URL, or same name), prize-pool-counted-once total(), entrant
-tiers (punitive / central / optimistic), local x0.5, daily entrants xDMULT, re-entries per window,
+tiers (punitive / central / optimistic; inclusive thresholds), local x0.5, daily entrants xDMULT, re-entries per window,
 and "coming soon" placeholder contests from scripts/placeholders.json.
 Reads the private tracker CSV (TRACKER env) and TODAY (YYYY-MM-DD env, default: box date).
 Prints nothing by itself. Used by recalibrate.py."""
@@ -33,7 +33,8 @@ def unit(prize,v,n):
         u=val(m.group(1))
         if 0<u<v: return u
     return v
-LOCAL=re.compile(r'\b(radio|fm|am\b|\d{2,3}\.\d|kx\d|z10|chch|edge|ontario only|on only|on 19\+|on age|ottawa|hamilton|toronto|gta|kingston|barrie|bracebridge|local|in-store|household|flyers|tribute|cookbook|baby ?show|woobox|skill test|mail-in|npn)\b',re.I)
+# "am" alone matches tracker notes ("AM Dec 1"). Require a radio frequency, e.g. 1050 AM.
+LOCAL=re.compile(r'\b(radio|fm|\d{3,4}\s*am\b|\d{2,3}\.\d|kx\d|z10|chch|edge|ontario only|on only|on 19\+|on age|ottawa|hamilton|toronto|gta|kingston|barrie|bracebridge|local|in-store|household|flyers|tribute|cookbook|baby ?show|woobox|skill test|mail-in|npn)\b',re.I)
 def cls(st,sk,notes):
     s=(st+' '+sk).lower()
     if s.startswith('entered'): return 'entered'
@@ -104,13 +105,17 @@ for k,rs in by.items():
     cd=dt.date.fromisoformat(max(cds)) if cds else None
     entered=any(r['Status'].lower().startswith('entered') for r in rs)
     c=cls(last['Status'],last['Skip Reason'],txt) if not entered else 'entered'
-    daily=bool(re.search(r'\bdaily\b|per day|/day|each day|once a day|1/day|re-enter',txt,re.I))
-    weekly=bool(re.search(r'\bweekly\b|per week|/week',txt,re.I)) and not daily
     nent=sum(r['Status'].lower().startswith('entered') for r in rs)
     nm=next((r['Contest Name'] for r in reversed(rs) if r['Contest Name'].strip()),'')
-    C.append(dict(k=k,v=v,u=u,n=n,cd=cd,cls=c,daily=daily,weekly=weekly,local=bool(LOCAL.search(txt)),entered=entered,nent=nent,url=last['URL'],prize=prize[:300],name=nm[:60],fixed=fixed))
+    # Frequency and "local" must not be inferred from operational Notes ("Daily HTTP", "AM Dec 1", "Re-enter daily").
+    public=' '.join(r['Contest Name']+' '+r['Prize']+' '+r['Odds Notes'] for r in rs)
+    daily=bool(re.search(r'\bdaily\b|per day|/day|each day|once a day|1/day',public,re.I))
+    weekly=bool(re.search(r'\bweekly\b|per week|/week',public,re.I)) and not daily
+    if re.search(r'\bmonthly\b',public,re.I) and not re.search(r'\bdaily\b',public,re.I):
+        daily=False
+    C.append(dict(k=k,v=v,u=u,n=n,cd=cd,cls=c,daily=daily,weekly=weekly,local=bool(LOCAL.search(public)),entered=entered,nent=nent,url=last['URL'],prize=prize[:300],name=nm[:60],fixed=fixed))
 def p(c,model,localadj=True):
-    e=next(e for m,e in TIERS[model] if c['u']*c['n']<m) if model!='punitive' else next(e for m,e in TIERS[model] if c['v']<m)
+    e=next(e for m,e in TIERS[model] if c['u']*c['n']<=m) if model!='punitive' else next(e for m,e in TIERS[model] if c['v']<=m)
     if localadj and c['local'] and model!='punitive': e*=0.5
     return min(0.5,c['n']/e)
 def ev(c,model,fixunit=True,localadj=True):
@@ -118,7 +123,7 @@ def ev(c,model,fixunit=True,localadj=True):
     if model=='punitive' and not fixunit: return p(c,model,False)*c['v']
     T=total(c)
     tiers=TIERS[model]
-    e=next(e for m,e in tiers if T<m)
+    e=next(e for m,e in tiers if T<=m)
     if localadj and c['local'] and model!='punitive': e*=0.5
     if c['daily']: e*=DMULT
     return min(T/e, 0.5*T)

@@ -6,9 +6,13 @@ type Year = (typeof PACKS)[number]['year'] & { coming?: { perDollar: number; pAn
 const BIGGEST_TODAY = 10000
 const BIGGEST_COMING = 24000
 
-/** Casino typical return (published slot/table RTP ranges, roughly 90% to 97%). Labelled typical, never a claim of better odds. */
-const CASINO_LOW = 0.9
-const CASINO_HIGH = 0.97
+/** Typical casino slot payback, one fixed figure. Nevada statewide slots, 2025 hold 7.14% → about $0.93 per $1 wagered.
+ * Source: UNLV Center for Gaming Research, March 2026 report (verified). Not a "coming" number and not a claim of better odds. */
+const CASINO_RTP = 0.93
+const CASINO_SOURCE = {
+  href: 'https://www.library.unlv.edu/gaming/reports/nv_slot_hold.pdf',
+  label: 'UNLV Center for Gaming Research, Nevada slot hold, March 2026',
+}
 
 function Bar({ pct, tone, children }: { pct: number; tone: 'navy' | 'green' | 'soft'; children: React.ReactNode }) {
   const bg = tone === 'navy' ? 'bg-navy-950' : tone === 'green' ? 'bg-teal-600' : 'bg-teal-600/35'
@@ -51,12 +55,12 @@ export function CasinoCompare({ id = 'compare' }: { id?: string }) {
 
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-10 divide-y divide-[#E6E9EE] rounded-2xl border border-[#E6E9EE] px-5 sm:px-7 lg:grid-cols-2 lg:divide-y-0">
           <div className="divide-y divide-[#E6E9EE]">
-            <Row title="Typical payback per $1" hint="Casino: typical published slot and table-game return, labelled typical.">
+            <Row title="Typical payback per $1" hint="Casino: typical Nevada slot return, one published average. All in figures are estimates for the $96 year.">
               <Tag>Casino, typical</Tag>
-              <Bar pct={CASINO_HIGH * 100} tone="navy">{`$${CASINO_LOW.toFixed(2)} to $${CASINO_HIGH.toFixed(2)}`}</Bar>
+              <Bar pct={CASINO_RTP * 100} tone="navy">{`$${CASINO_RTP.toFixed(2)} typical`}</Bar>
               <Tag>All in, est.</Tag>
               <Bar pct={now * 100} tone="green">{`$${now.toFixed(2)} today`}</Bar>
-              {soon ? <Bar pct={soon * 100} tone="soft">{`$${soon.toFixed(2)} coming`}</Bar> : null}
+              {soon ? <Bar pct={soon * 100} tone="soft">{`$${soon.toFixed(2)} coming, All in`}</Bar> : null}
             </Row>
             <Row title="Most you can lose" hint="Casino: you can lose it all in one session and play again.">
               <Tag>Casino</Tag>
@@ -95,7 +99,13 @@ export function CasinoCompare({ id = 'compare' }: { id?: string }) {
           </div>
         </div>
         <p className="mt-4 max-w-3xl text-xs leading-relaxed text-slate-500">
-          Estimates, not guarantees. The price pays for the computing time (tokens) it takes to enter every contest for you in the background, not better odds. We cannot influence who wins. Casino returns are general published ranges and vary by game. No purchase necessary to enter any contest.
+          Estimates, not guarantees. The price pays for the computing time (tokens) it takes to enter every contest for you in the background, not better odds. We cannot influence who wins. Casino figure is typical Nevada slot payback (statewide 2025 hold 7.14%, or about $0.93 back per $1 wagered; 2004–2026 average is also about $0.93). It is not a coming number and varies by market and game. No purchase necessary to enter any contest.
+        </p>
+        <p className="mt-2 text-xs text-slate-500">
+          Source:{' '}
+          <a href={CASINO_SOURCE.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-navy-950">
+            {CASINO_SOURCE.label}
+          </a>
         </p>
       </div>
     </section>
