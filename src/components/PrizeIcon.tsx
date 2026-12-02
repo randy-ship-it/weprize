@@ -1,9 +1,10 @@
-import { Banknote, Car, Dumbbell, Gift, HeartPulse, Plane, Ticket, Trophy, UtensilsCrossed, Wrench, type LucideIcon } from 'lucide-react'
+import { Banknote, Bot, Car, Dumbbell, Gift, HeartPulse, Plane, Ticket, Trophy, UtensilsCrossed, Wrench, type LucideIcon } from 'lucide-react'
 
 /** One restrained line-icon set (lucide, 1.75 stroke) for prize categories. */
-export type PrizeKind = 'wellness' | 'fitness' | 'trip' | 'car' | 'cash' | 'tickets' | 'gear' | 'food' | 'tools' | 'top'
+export type PrizeKind = 'robot' | 'wellness' | 'fitness' | 'trip' | 'car' | 'cash' | 'tickets' | 'gear' | 'food' | 'tools' | 'top'
 
 const ICONS: Record<PrizeKind, LucideIcon> = {
+  robot: Bot,
   wellness: HeartPulse,
   fitness: Dumbbell,
   trip: Plane,

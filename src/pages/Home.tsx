@@ -1,66 +1,67 @@
-import { JackpotCrank } from '../components/JackpotCrank'
-import { SpinSim } from '../components/SpinSim'
+import { lazy, Suspense, useState } from 'react'
+import { ArrowDown } from 'lucide-react'
+import { EvBoard } from '../components/EvBoard'
+import { Plans } from '../components/Plans'
 import ShareBar from '../components/ShareBar'
+import { moneyBig, moneyEv, openCards } from '../lib/ev'
+import type { Plan } from '../components/FreeEntries'
 
-/** Public home: reel-backed hero, "spin a pack" simulator, free crank, share. */
+// The free-entry form pulls in the contest feed (~380 kB), so it loads after first paint.
+const FreeEntries = lazy(() => import('../components/FreeEntries').then((m) => ({ default: m.FreeEntries })))
+
+/** White home: one headline, the priced contest board, two plans, a free start. */
 export function Home() {
+  const [plan, setPlan] = useState<Plan>('free')
+  const open = openCards().filter((c) => !c.soon)
+  const pot = open.reduce((a, c) => a + c.v, 0)
+  const avg = open.reduce((a, c) => a + c.ev, 0) / Math.max(1, open.length)
+  const stats: [string, string][] = [
+    [String(open.length), 'open contests'],
+    [moneyBig(pot), 'in prizes'],
+    [moneyEv(avg), 'avg EV per entry, est.'],
+  ]
+
+  function choose(id: 'once' | 'year_round') {
+    setPlan(id)
+    document.getElementById('free')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   return (
-    <div className="-mx-4 -my-8 sm:mx-0 sm:my-0">
-      <section className="arena relative overflow-hidden px-4 pb-10 pt-8 text-white sm:rounded-[32px] sm:px-8 sm:pt-12">
-        <video
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 lg:opacity-25 lg:blur-sm"
-          src="/home/reel-bg.mp4"
-          poster="/home/reel-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          data-testid="hero-video"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-arena/70 via-arena/80 to-arena" aria-hidden="true" />
-        <div className="relative mx-auto max-w-5xl">
-          <div className="grid items-center gap-8 lg:grid-cols-[1fr_260px]">
-            <div className="min-w-0 text-center lg:text-left">
-              <p className="mb-3 inline-block max-w-full rounded-full border border-volt/30 bg-volt/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-volt">
-                Free contests · No purchase · Zero bets
-              </p>
-              <h1 className="text-[clamp(2.5rem,11vw,4.5rem)] font-black leading-[1.05] tracking-tight">
-                <span className="block text-balance">Don&apos;t play the odds.</span>
-                <span className="block text-balance bg-gradient-to-r from-volt to-[#7C5CFF] bg-clip-text text-transparent">Be the house.</span>
-              </h1>
-              <p className="mx-auto mt-4 max-w-lg text-lg text-white/80 lg:mx-0">
-                Our bots enter free contests for you by the dozen. Spa days, fitness gear, trips and cash.
-              </p>
-            </div>
-            <div className="mx-auto hidden w-[240px] overflow-hidden rounded-[36px] border-4 border-white/15 shadow-2xl shadow-[#7C5CFF]/40 lg:block">
-              <video
-                className="block aspect-[9/16] w-full object-cover"
-                src="/home/reel-bg.mp4"
-                poster="/home/reel-poster.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-label="Our bots entering real contests"
-              />
-            </div>
-          </div>
-          <div className="mx-auto mt-8 max-w-3xl">
-            <SpinSim />
-          </div>
+    <div>
+      <section className="mx-auto max-w-[1100px] px-4 pb-14 pt-14 sm:pb-20 sm:pt-24">
+        <p className="text-sm font-semibold text-teal-600">Free contests, entered for you</p>
+        <h1 className="mt-3 max-w-3xl text-balance text-[clamp(2.5rem,9vw,4.75rem)] font-extrabold leading-[1.04] tracking-tight text-navy-950">
+          <span className="block">Don&apos;t play the odds.</span>
+          <span className="block text-teal-600">Be the house.</span>
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-slate-600">We enter free contests and show the math on every one.</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#free" className="btn-primary inline-flex items-center justify-center px-7 py-4 text-base">
+            Get free entries
+          </a>
+          <a href="#odds" className="btn-ghost inline-flex items-center justify-center gap-2 px-7 py-4 text-base text-navy-950">
+            See the odds
+            <ArrowDown className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+          </a>
         </div>
+        <p className="mt-3 text-sm text-slate-500">No purchase necessary.</p>
+        <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-[#E6E9EE] pt-6 sm:max-w-xl">
+          {stats.map(([v, k]) => (
+            <div key={k} className="min-w-0">
+              <dd className="tabular text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">{v}</dd>
+              <dt className="text-xs text-slate-500">{k}</dt>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section id="free" className="arena mt-6 overflow-hidden px-4 pb-10 pt-8 text-white sm:rounded-[32px] sm:px-8">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-4 text-balance text-center text-3xl font-black tracking-tight">Start free. Pull the crank.</h2>
-          <JackpotCrank />
-        </div>
-      </section>
+      <EvBoard />
+      <Plans onChoose={choose} />
+      <Suspense fallback={<div className="min-h-[320px]" />}>
+        <FreeEntries plan={plan} onPlan={setPlan} />
+      </Suspense>
 
-      <div className="mx-auto max-w-3xl px-4 sm:px-0">
+      <div className="mx-auto max-w-3xl px-4 pb-12">
         <ShareBar />
       </div>
     </div>

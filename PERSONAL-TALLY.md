@@ -1,6 +1,6 @@
 > **123 PE** 2026-09-16 ~12:30pm ET — 123 PE / 77 unique. EV mid **$198** / stress **$75** ESTIMATE (last full-pool rebook 2026-09-14 ~6:25pm; full-pool rebook pending for PE 123 delta). Bump from 107/68; soft CA continues.
 
-# Personal Contest Tally (Randy + Michael)
+# Personal Contest Tally (Founders)
 
 Updated: 2026-09-16 ~12:30pm ET — **123 PE / 77 unique** (EV ESTIMATE carry-forward; bump from 107/68; soft CA continues)
 

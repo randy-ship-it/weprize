@@ -1,10 +1,12 @@
-"""Vendored from the WePrize EV analysis (weprize-ev/ev.py, Nov 30 2026): contest grouping,
-prize-pool-counted-once total(), entrant tiers (punitive / central / optimistic), local x0.5,
-daily entrants xDMULT, and re-entries per window. Reads the private tracker CSV (path via
-TRACKER env); outputs nothing by itself. Used by build-spin-tiers.py."""
+"""WePrize EV model (from weprize-ev/ev.py, Nov 30 2026) plus a data audit. Contest grouping with
+de-duplication (same idNNN tag, same URL, or same name), prize-pool-counted-once total(), entrant
+tiers (punitive / central / optimistic), local x0.5, daily entrants xDMULT, re-entries per window,
+and "coming soon" placeholder contests from scripts/placeholders.json.
+Reads the private tracker CSV (TRACKER env) and TODAY (YYYY-MM-DD env, default: box date).
+Prints nothing by itself. Used by recalibrate.py."""
 import csv,re,json,collections,datetime as dt
-TODAY=dt.date(2026,11,30)
 import os
+TODAY=dt.date.fromisoformat(os.environ['TODAY']) if os.environ.get('TODAY') else dt.date.today()
 DMULT=float(os.environ.get('DMULT','3'))
 rows=list(csv.DictReader(open(os.environ.get('TRACKER','/workspace/contests/tracker.csv'),encoding='utf-8',errors='replace')))
 rows=[r for r in rows if 'mich' not in r['Entrant'].lower()]
@@ -14,6 +16,12 @@ TIERS={'punitive':[(250,5000),(1000,15000),(5000,40000),(20000,100000),(1e12,300
 def val(s):
     m=re.search(r'\d+(?:\.\d+)?',s.replace(',',''));return float(m.group()) if m else 0
 def nprz(t):
+    # "$600 prizes" is a dollar amount, not a prize count (the Gleam iPhone 200 x $15 bug)
+    for p in [r'1 of (\d{1,4})',r'(?<![\$\d,.])(\d{1,4})\s+(?:prizes|winners)',r'(?<![\$\d,.])\b(\d{1,3})\s?[x×]\s']:
+        m=re.search(p,t,re.I)
+        if m: return min(200,max(1,int(m.group(1))))
+    return 1
+def _old_nprz(t):
     for p in [r'1 of (\d{1,4})',r'(\d{1,4})\s+(?:prizes|winners)',r'\b(\d{1,3})\s?[x×]\s']:
         m=re.search(p,t,re.I)
         if m: return min(200,max(1,int(m.group(1))))
@@ -42,16 +50,56 @@ def cls(st,sk,notes):
     if re.search(r'closed|expired|ended',s): return 'closed'
     if re.search(r'dup|false_positive',s): return 'dup'
     return 'other'
-by={}
+def total(c):
+    m=re.search(r'(?:1 of\s*)?(\d{1,3})\s?[x×]\s?\$?([\d,]{2,7})',c.get('prize',''))
+    if m and int(m.group(1))>1: return max(c['v'],int(m.group(1))*val(m.group(2)))
+    return c['v']
+def _urlkey(u):
+    u=(u or '').strip().lower()
+    if not u.startswith('http'): return ''
+    u=re.sub(r'^https?://(www\.)?','',u.split('#')[0].split('?')[0]).rstrip('/')
+    if re.match(r'(instagram|facebook|fb|twitter|x|tiktok|linktr|l\.instagram)\.',u): return ''   # social hubs hold many contests
+    return u if '/' in u else ''   # bare domains are too generic to merge on
+def _namekey(n): return re.sub(r'[^a-z0-9]+',' ',n.lower()).strip()[:40]
+def _idtag(n):
+    m=re.search(r'\bid(\d{2,5})\b',n,re.I);return 'id'+m.group(1) if m else ''
+# Union rows that share an idNNN tag, a URL, or a name key, so one contest is one record.
+parent={};ids={}
+def find(x):
+    parent.setdefault(x,x)
+    while parent[x]!=x: parent[x]=parent[parent[x]]; x=parent[x]
+    return x
+def union(a,b):
+    ra,rb=find(a),find(b)
+    if ra==rb: return
+    ia,ib=ids.get(ra,set()),ids.get(rb,set())
+    if ia and ib and ia!=ib: return        # two different idNNN tags are two different contests
+    parent[rb]=ra; ids[ra]=ia|ib
+_uc=collections.defaultdict(set)
+for r in rows: _uc[_urlkey(r['URL'])].add(_namekey(r['Contest Name']))
+HUBS={u for u,v in _uc.items() if u and len(v)>4}   # one URL, many different contests: a hub page
+rowkeys=[]
 for r in rows:
-    k=re.sub(r'[^a-z0-9]+',' ',r['Contest Name'].lower()).strip()[:40]
-    if k: by.setdefault(k,[]).append(r)
+    ks=[k for k in (_idtag(r['Contest Name']),(_urlkey(r['URL']) if _urlkey(r['URL']) not in HUBS else ''),_namekey(r['Contest Name'])) if k]
+    rowkeys.append(ks)
+    if ks:
+        find(ks[0])
+        t=_idtag(r['Contest Name'])
+        if t: ids.setdefault(find(ks[0]),set()).add(t)
+        for k in ks[1:]: union(ks[0],k)
+groups=collections.OrderedDict()
+for r,ks in zip(rows,rowkeys):
+    if ks: groups.setdefault(find(ks[0]),[]).append(r)
+by={k:g for k,g in groups.items()}   # k -> list of tracker rows (used by recalibrate.py for labels)
+AUDIT=dict(tracker_rows=len(rows),raw_name_keys=len({_namekey(r['Contest Name']) for r in rows if _namekey(r['Contest Name'])}),
+           unique_contests=len(groups),parse_fixed=0,expired=0,no_value=0,no_close_date=0,too_big=0,excluded_status=0,eligible=0,placeholders=0)
 C=[]
 for k,rs in by.items():
     last=rs[-1]; prize=' '.join(r['Prize'] for r in rs)
     v=max([val(r['Prize Value CAD']) for r in rs]+[0])
     txt=' '.join(r['Contest Name']+' '+r['Prize']+' '+r['Odds Notes']+' '+r['Notes'] for r in rs)
     n=nprz(txt); u=unit(prize,v,n)
+    fixed=_old_nprz(txt)!=n   # the old parser read '$600 prizes' as 600 prizes
     cds=[r['Close Date ET'][:10] for r in rs if re.match(r'\d{4}-\d\d-\d\d',r['Close Date ET'][:10])]
     cd=dt.date.fromisoformat(max(cds)) if cds else None
     entered=any(r['Status'].lower().startswith('entered') for r in rs)
@@ -59,16 +107,14 @@ for k,rs in by.items():
     daily=bool(re.search(r'\bdaily\b|per day|/day|each day|once a day|1/day|re-enter',txt,re.I))
     weekly=bool(re.search(r'\bweekly\b|per week|/week',txt,re.I)) and not daily
     nent=sum(r['Status'].lower().startswith('entered') for r in rs)
-    C.append(dict(k=k,v=v,u=u,n=n,cd=cd,cls=c,daily=daily,weekly=weekly,local=bool(LOCAL.search(txt)),entered=entered,nent=nent,url=last['URL'],prize=prize[:300],name=last['Contest Name'][:60]))
-def total(c):
-    m=re.search(r'(?:1 of\s*)?(\d{1,3})\s?[x×]\s?\$?([\d,]{2,7})',c.get('prize',''))
-    if m and int(m.group(1))>1: return max(c['v'],int(m.group(1))*val(m.group(2)))
-    return c['v']
+    nm=next((r['Contest Name'] for r in reversed(rs) if r['Contest Name'].strip()),'')
+    C.append(dict(k=k,v=v,u=u,n=n,cd=cd,cls=c,daily=daily,weekly=weekly,local=bool(LOCAL.search(txt)),entered=entered,nent=nent,url=last['URL'],prize=prize[:300],name=nm[:60],fixed=fixed))
 def p(c,model,localadj=True):
     e=next(e for m,e in TIERS[model] if c['u']*c['n']<m) if model!='punitive' else next(e for m,e in TIERS[model] if c['v']<m)
     if localadj and c['local'] and model!='punitive': e*=0.5
     return min(0.5,c['n']/e)
 def ev(c,model,fixunit=True,localadj=True):
+    if c.get('e'): T=total(c); return min(T/c['e'],0.5*T)   # placeholder with a stated entrant count
     if model=='punitive' and not fixunit: return p(c,model,False)*c['v']
     T=total(c)
     tiers=TIERS[model]
@@ -76,9 +122,29 @@ def ev(c,model,fixunit=True,localadj=True):
     if localadj and c['local'] and model!='punitive': e*=0.5
     if c['daily']: e*=DMULT
     return min(T/e, 0.5*T)
-op=[c for c in C if c['cd'] and c['cd']>=TODAY and 10<=c['v']<=150000]
-el=[c for c in op if c['cls'] not in('social_only','purchase_or_member','ineligible_region','closed','dup','forced_consent')]
+SKIP=('social_only','purchase_or_member','ineligible_region','closed','dup','forced_consent')
+op=[];el=[]
+for c in C:
+    if c['fixed']: AUDIT['parse_fixed']+=1
+    if c['v']<10: AUDIT['no_value']+=1; continue                    # no known value
+    if c['v']>150000: AUDIT['too_big']+=1; continue
+    if not c['cd']: AUDIT['no_close_date']+=1; continue             # cannot verify it is still open
+    if c['cd']<TODAY: AUDIT['expired']+=1; continue
+    op.append(c)
+    if c['cls'] in SKIP: AUDIT['excluded_status']+=1; continue
+    el.append(c)
+AUDIT['eligible']=len(el)
+# "Coming soon" placeholders: modelled and shown, flagged est., never enterable.
+PLACEHOLDERS=[]
+_pp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'placeholders.json')
+if os.path.exists(_pp) and os.environ.get('PLACEHOLDERS','1')!='0':
+    for ph in json.load(open(_pp)):
+        c=dict(k=ph['id'],v=float(ph['value']),u=float(ph['value']),n=int(ph.get('prizes',1)),cd=None,cls='coming_soon',daily=False,weekly=False,
+               local=False,entered=False,nent=0,url='',prize=ph['label'],name=ph['label'],fixed=False,e=float(ph['entrants']),placeholder=True,ph=ph)
+        PLACEHOLDERS.append(c); el.append(c)
+AUDIT['placeholders']=len(PLACEHOLDERS)
 # re-entries available through Dec 31 / pack windows
 def entries_avail(c,days):
+    if c.get('placeholder'): return 1
     left=max(1,min(days,(c['cd']-TODAY).days+1))
     return left if c['daily'] else (max(1,left//7) if c['weekly'] else 1)

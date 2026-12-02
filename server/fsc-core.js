@@ -13,7 +13,7 @@ export const MAX_SCREENED_CALL_USD = 2 * RATES.twilioPerMin + (70 / 60) * RATES.
 // Cost of a short "say a line and hang up" call (no AI): 1 Twilio minute.
 export const SHORT_CALL_USD = RATES.twilioPerMin;
 
-// Randy's rule: every tier keeps >= 50% gross margin: (price - Stripe fee - max COGS) / price >= 0.5.
+// Owner rule: every tier keeps >= 50% gross margin: (price - Stripe fee - max COGS) / price >= 0.5.
 // So capUsd = (price * 0.5 - Stripe fee) / FX. Stripe CA: 2.9% + C$0.30.
 export const FX_CAD_PER_USD = 1.4
 export const TARGET_GM = 0.5

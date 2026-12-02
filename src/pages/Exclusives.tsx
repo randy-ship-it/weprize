@@ -41,7 +41,7 @@ export function Exclusives() {
       <section className="card-surface rounded-2xl p-5 text-sm text-slate-600 space-y-2">
         <h2 className="font-semibold text-navy-950">Fairness on our rails</h2>
         <p>
-          Because these are first-party, WePrize can publish clear household rules, free-entry paths when live, and apply receipts. Contest Bot keeps health and inventory honest. Live entry waits for Randy + Emma greenlight.
+          Because these are first-party, WePrize can publish clear household rules, free-entry paths when live, and apply receipts. Contest Bot keeps health and inventory honest. Live entry waits for WePrize approval.
         </p>
       </section>
 

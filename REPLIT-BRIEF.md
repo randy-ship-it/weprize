@@ -2,12 +2,12 @@
 
 Updated: 2026-09-13 ~9:23pm ET  
 Audience: Replit Agent / Bot coached by Emma  
-Humans: Randy Gilling (greenlight), Emma (coach)  
+Humans: founders (greenlight)  
 **Product name (lock):** **WePrize**  
 **Engine:** Contest Bot is the engine behind WePrize.  
 **Voice:** Cute confident (WeFlush-adjacent, no bathroom).  
 **Tagline:** Free contests. Badges before you click. We file the easy ones.  
-**Domains (Randy picks DNS later - do NOT attach until yes):** weprize.ca · weprize.com · getweprize.ca
+**Domains (Founders pick DNS later - do NOT attach until yes):** weprize.ca · weprize.com · getweprize.ca
 
 ## Start here (paste pack)
 
@@ -23,12 +23,12 @@ Also read:
 
 ---
 
-## Draft-only until Randy greenlights
+## Draft-only until the founders greenlight
 
-- Build **draft / preview only**. Do **not** publish, custom-domain, or announce publicly without explicit **Emma + Randy** approval.
+- Build **draft / preview only**. Do **not** publish, custom-domain, or announce publicly without explicit **the founders** approval.
 - Prefer private Replit project or password-gated preview.
 - If unsure whether something is "publish," ask Emma - default to draft.
-- Randy greenlit **build-toward** on 2026-09-13 (see Build lock in `INSIGHTS.md`); that is **not** a publish greenlight and **not** a custom-domain greenlight.
+- Founders greenlit **build-toward** on 2026-09-13 (see Build lock in `INSIGHTS.md`); that is **not** a publish greenlight and **not** a custom-domain greenlight.
 
 ---
 
@@ -124,7 +124,7 @@ Tally mock: [`PERSONAL-TALLY.md`](./PERSONAL-TALLY.md) EXAMPLE numbers only.
 
 - **Do NOT change Scale / SBG / Birch spines** - ads soft-link only
 - Contest mail identities stay customer BYO / ops personal - no provisioned ticket product this week
-- **No publish / no custom domain without Emma + Randy**
+- **No publish / no custom domain without the founders**
 - Do not store passwords, SIN, or unrelated third-party PII
 - TAKE ACTION = win-critical only (later); never spam routine entry noise
 
@@ -132,6 +132,6 @@ Tally mock: [`PERSONAL-TALLY.md`](./PERSONAL-TALLY.md) EXAMPLE numbers only.
 
 ## Implementation order
 
-Follow [`REPLIT-PASTE.md`](./REPLIT-PASTE.md) § Implementation order. Demo to Emma/Randy before any public deploy or domain.
+Follow [`REPLIT-PASTE.md`](./REPLIT-PASTE.md) § Implementation order. Demo to Emma/Owner before any public deploy or domain.
 
 When insights contradict UI assumptions, defer to `INSIGHTS.md` / leapfrog pack and append a question rather than guessing.
