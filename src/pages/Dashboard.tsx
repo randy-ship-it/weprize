@@ -101,7 +101,7 @@ export function Dashboard() {
         <p className="section-kicker">Assist dashboard</p>
         <h1 className="text-2xl sm:text-3xl font-bold text-navy-950 tracking-tight">No pack yet</h1>
         <p className="text-sm text-slate-600 leading-relaxed">
-          Unlock All in or Year-round assist, then we’ll guide you through identity and your apply queue.
+          Unlock All in assist, then we’ll guide you through identity and your apply queue.
           Live queues live on your order link — recover with the exact checkout email below.
         </p>
         <div className="flex flex-wrap justify-center gap-3">

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "humanoid-for-home",
+    "label": "12 months with a home humanoid robot",
+    "value": 5000,
+    "prizes": 1,
+    "entrants": 1000,
+    "kind": "tech",
+    "status": "coming_soon",
+    "note": "Placeholder value ($5,000+) and entrant count (1,000+). Organic WePrize contest; rules pending legal review. Not enterable."
+  }
+]

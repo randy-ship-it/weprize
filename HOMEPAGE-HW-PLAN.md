@@ -1,4 +1,4 @@
-# WePrize homepage — health & wellness skew (Randy HARD 2026-09-24 ~10:28pm ET)
+# WePrize homepage — health & wellness skew (Owner HARD 2026-09-24 ~10:28pm ET)
 
 ## Lock
 - Hero + gallery lead recovery / fitness / nutrition / sleep / physio-clinic / wellness gear.

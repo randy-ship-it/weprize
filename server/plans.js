@@ -1,9 +1,10 @@
 /**
- * Paid plans: both are ANNUAL auto-renewing subscriptions (CAD).
- * Pack ids stay once | triple | year_round so orders, fulfillment and dashboards keep working:
- *   once       = public "All in"      ($96/yr, $8/mo equivalent)
- *   year_round = public "Year-round"  ($192/yr, $16/mo equivalent)
- *   triple     = retired from sale (existing orders still resolve; checkout rejects it)
+ * Paid plan: ONE annual auto-renewing subscription (CAD). Pack ids stay once | triple | year_round so
+ * orders, fulfillment and dashboards keep working:
+ *   once       = public "All in"      ($96/yr, $8/mo equivalent). The only plan on sale.
+ *   year_round = retired (daily re-entries are not automatable within contest rules)
+ *   triple     = retired
+ * Retired plans still resolve for existing orders; checkout rejects them.
  * Paid plans pay for our time entering contests, never for better odds.
  */
 export const PLANS = {
@@ -17,34 +18,30 @@ export const PLANS = {
     yearlyLabel: '$96',
     productName: 'WePrize All in (annual)',
     description:
-      'We enter you in every open free contest we can, about two dozen today, then run a fresh sweep for newly opened ones every month. One person. You pay for our time, not better odds.',
+      'We enter you in every free contest we can enter for you automatically, about 6 to 15 a month, with a fresh sweep every month. One person. You pay for our time, not better odds.',
     features: [
-      'Every open contest we can enter today',
-      'A fresh sweep of newly opened contests every month',
+      'Every contest we can enter for you automatically, about 6 to 15 a month',
+      'A fresh sweep every month',
       'One person, your own name and email',
     ],
   },
   year_round: {
     pack: 'year_round',
-    name: 'Year-round',
+    name: 'Year-round (retired)',
     productId: 'weprize_year_round_annual',
     lookupKey: 'weprize_year_round_annual_cad_19200',
     amountCents: 19200,
     monthlyLabel: '$16',
     yearlyLabel: '$192',
     productName: 'WePrize Year-round (annual)',
-    description:
-      'Everything in All in, plus we enter you as each new contest opens and re-enter daily contests every day, about 150 entries a month. One person. You pay for our time, not better odds.',
-    features: [
-      'Everything in All in',
-      'Entered as each new contest opens, not once a month',
-      'Daily contests re-entered every day (about 150 entries a month)',
-    ],
+    description: 'Retired. Not sold.',
+    features: [],
+    retired: true,
   },
 }
 
 export function isPaidPlan(pack) {
-  return pack === 'once' || pack === 'year_round'
+  return pack === 'once'
 }
 
 /** Text shown above the Pay button in Stripe Checkout (max 1200 chars). */

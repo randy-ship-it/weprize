@@ -4,7 +4,8 @@ import { createCheckout } from '../lib/api'
 import { getInboundRef } from '../lib/shareRef'
 import { loadPrepayIdentity, savePrepayIdentity } from '../lib/prepayIdentity'
 import type { PackId } from '../types/assist'
-import { PAID_PLANS } from '../data/plans'
+import { PAID_PLANS, PUBLIC_PAID_PACKS } from '../data/plans'
+import { PACKS, chancePct, moneyBig, moneyWhole } from '../lib/ev'
 
 type Props = { autoOkLive: number; teaser?: boolean }
 
@@ -24,7 +25,7 @@ type Plan = {
   badge?: string
 }
 
-const plans = (n: number): Plan[] => [
+const plans = (_n: number): Plan[] => [
   {
     name: 'Free',
     price: '$0',
@@ -34,13 +35,13 @@ const plans = (n: number): Plan[] => [
     to: '/contests',
     soft: true,
   },
-  ...(['once', 'year_round'] as const).map((id): Plan => {
+  ...PUBLIC_PAID_PACKS.map((id): Plan => {
     const p = PAID_PLANS[id]
     return {
       name: p.name,
       price: `${p.monthly}/mo`,
       billed: `${p.billed} · renews, cancel anytime`,
-      points: id === 'once' ? [`Every open contest we can enter today, about ${n}`, ...p.points.slice(1)] : p.points,
+      points: p.points,
       cta: p.cta,
       pack: id,
       money: true,
@@ -50,7 +51,7 @@ const plans = (n: number): Plan[] => [
   }),
 ]
 
-export function PricingCards({ autoOkLive, teaser = false }: Props) {
+export function PricingCards({ autoOkLive, teaser: _teaser = false }: Props) {
   const list = plans(autoOkLive)
   const inbound = getInboundRef()
   const [pendingPack, setPendingPack] = useState<PackId | null>(null)
@@ -72,7 +73,7 @@ export function PricingCards({ autoOkLive, teaser = false }: Props) {
       throw new Error('missing_url')
     } catch (err) {
       const detail = (err as { detail?: { message?: string } }).detail
-      setCheckoutError(detail?.message || 'Paid contest packs are not open. Nothing has been charged.')
+      setCheckoutError(detail?.message || 'Could not start checkout. Nothing has been charged. Try again in a minute.')
     } finally {
       setBusyPack(null)
       setPendingPack(null)
@@ -109,7 +110,7 @@ export function PricingCards({ autoOkLive, teaser = false }: Props) {
 
   return (
     <>
-      <div className={`grid gap-3 ${teaser ? 'md:grid-cols-3' : 'md:grid-cols-3'}`}>
+      <div className={`grid gap-3 ${list.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
         {list.map((p) => {
           return (
             <div
@@ -136,6 +137,21 @@ export function PricingCards({ autoOkLive, teaser = false }: Props) {
                   </li>
                 ))}
               </ul>
+              {p.pack && PACKS.find((x) => x.id === p.pack)?.year ? (
+                <dl className="mt-3 space-y-1 border-t border-[#E6E9EE] pt-3 text-sm">
+                  {(() => {
+                    const y = PACKS.find((x) => x.id === p.pack)!.year
+                    return (
+                      <>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-600">$1 pays on average, est.</dt><dd className="tabular font-bold text-teal-600">${y.perDollar.toFixed(2)}</dd></div>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-600">Expected per year, est.</dt><dd className="tabular font-bold text-navy-950">{moneyWhole(y.mean)}</dd></div>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-600">Chance to win something this year, est.</dt><dd className="tabular font-bold text-navy-950">{chancePct(y.pAny)}</dd></div>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-600">Prize pot entered, est.</dt><dd className="tabular font-bold text-navy-950">{moneyBig(y.potEntered)}</dd></div>
+                      </>
+                    )
+                  })()}
+                </dl>
+              ) : null}
               {p.terms ? <p className="mt-3 text-[11px] leading-snug text-slate-500">{p.terms}</p> : null}
               {p.pack ? (
                 <button

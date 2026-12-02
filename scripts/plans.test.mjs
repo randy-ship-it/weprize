@@ -3,14 +3,13 @@ import assert from 'node:assert/strict'
 import { PLANS, buildCheckoutParams, renewalTerms, resolveAnnualPrice, isPaidPlan } from '../server/plans.js'
 import { inferPack } from '../server/packs.js'
 
-test('both paid plans are yearly CAD with clean monthly equivalents', () => {
+test('All in is the only paid plan: yearly CAD, clean monthly equivalent; Year-round and Triple are retired', () => {
   assert.equal(PLANS.once.amountCents / 12, 800)
-  assert.equal(PLANS.year_round.amountCents / 12, 1600)
-  assert.ok(isPaidPlan('once') && isPaidPlan('year_round') && !isPaidPlan('triple'))
+  assert.ok(isPaidPlan('once') && !isPaidPlan('year_round') && !isPaidPlan('triple'))
 })
 
 test('checkout params: subscription, promo codes, session_id success, renewal terms, no tax unless asked', () => {
-  const p = buildCheckoutParams({ pack: 'year_round', priceId: 'price_x', ref: 'abc123', email: 'a@b.co', automaticTax: false })
+  const p = buildCheckoutParams({ pack: 'once', priceId: 'price_x', ref: 'abc123', email: 'a@b.co', automaticTax: false })
   assert.equal(p.mode, 'subscription')
   assert.equal(p.allow_promotion_codes, true)
   assert.ok(p.success_url.includes('session_id={CHECKOUT_SESSION_ID}'))
@@ -18,7 +17,7 @@ test('checkout params: subscription, promo codes, session_id success, renewal te
   assert.equal(p.customer_email, 'a@b.co')
   assert.equal(p.automatic_tax, undefined)
   assert.equal(p.payment_method_types, undefined)
-  assert.equal(p.subscription_data.metadata.pack, 'year_round')
+  assert.equal(p.subscription_data.metadata.pack, 'once')
   assert.match(p.custom_text.submit.message, /Renews automatically every year/)
   assert.ok(renewalTerms(PLANS.once).length < 1200)
   assert.deepEqual(buildCheckoutParams({ pack: 'once', priceId: 'p', automaticTax: true }).automatic_tax, { enabled: true })

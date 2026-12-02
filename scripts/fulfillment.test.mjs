@@ -104,9 +104,14 @@ test('paid webhook queues only open contests and does not claim submission', asy
   const server = await listen(app)
   const port = server.address().port
   try {
+    // Kill switch: WEPRIZE_PAID_CHECKOUT=0 closes checkout. Default is open (no Stripe key here => unavailable, not a charge).
+    process.env.WEPRIZE_PAID_CHECKOUT = '0'
     const closed = await jsonRequest(port, 'POST', '/api/checkout', { pack: 'once' })
     assert.equal(closed.status, 503)
     assert.equal(closed.body.error, 'paid_not_open')
+    delete process.env.WEPRIZE_PAID_CHECKOUT
+    const retired = await jsonRequest(port, 'POST', '/api/checkout', { pack: 'year_round' })
+    assert.ok([400, 503].includes(retired.status))
 
     const smart = await jsonRequest(port, 'POST', '/api/sr/signup', {
       name: 'Test Buyer',

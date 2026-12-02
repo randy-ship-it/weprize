@@ -10,14 +10,6 @@ type Props = {
 export function NeedsYouCard({ apply, onDone, busy }: Props) {
   return (
     <article className="card-surface rounded-2xl p-5 border-l-4 border-l-rose-500 relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 100% 0%, #e11d48, transparent 55%)',
-        }}
-        aria-hidden
-      />
       <div className="relative flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <p className="section-kicker mb-1">Action needed</p>

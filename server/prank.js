@@ -294,7 +294,7 @@ export function createPrankRouter({ recordCost } = {}) {
   r.post('/admin', wrap(async (req, res) => {
     if (!env('FSC_ADMIN_KEY') || !safeEq(req.headers['x-fsc-admin'], env('FSC_ADMIN_KEY'))) return res.status(403).json({ error: 'forbidden' })
     const a = req.query.a
-    if (a === 'reset_test') { // only ever Randy's test number
+    if (a === 'reset_test') { // only ever the owner's test number
       const to = env('FSC_TEST_TO') || '+16479316278'
       await bdel('to/' + hk('to:' + to)); await bdel('block/' + hk('to:' + to)); return res.json({ ok: true })
     }

@@ -46,7 +46,7 @@ export function inferPack(session) {
   if (cents === 1999 || cents === 19200) return 'year_round'
   if (cents === 1500) return 'triple'
   if (cents === 900 || cents === 9600) return 'once'
-  if (session?.mode === 'subscription') return 'year_round'
+  if (session?.mode === 'subscription') return 'once' // All in is the only subscription on sale
   return 'once'
 }
 

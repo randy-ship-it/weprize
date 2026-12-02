@@ -200,17 +200,17 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
 
 /**
  * Create a Stripe Checkout Session for an ANNUAL auto-renewing plan.
- * Body: { pack: 'once' (All in) | 'year_round', ref?: string, email?: string }
+ * Body: { pack: 'once' (All in), ref?: string, email?: string }
  * Returns: { url }
  */
 app.post('/api/checkout', async (req, res) => {
   try {
-    // Reversible: set WEPRIZE_PAID_CHECKOUT=1 only after a real submission receipt exists.
+    // Checkout is ON for All in (owner go, Dec 1). Kill switch: set WEPRIZE_PAID_CHECKOUT=0 to close it again.
     // Does not cancel anyone who already paid.
-    if (process.env.WEPRIZE_PAID_CHECKOUT !== '1') {
+    if (process.env.WEPRIZE_PAID_CHECKOUT === '0') {
       return res.status(503).json({
         error: 'paid_not_open',
-        message: 'Paid contest packs are not open. A queued contest is not an entry, and year-round repeat entry is not running.',
+        message: 'Paid plans are not open right now. Nothing was charged.',
       })
     }
     if (!stripe) {
@@ -223,11 +223,11 @@ app.post('/api/checkout', async (req, res) => {
     if (!isPack(pack)) {
       return res.status(400).json({
         error: 'invalid_pack',
-        message: 'pack must be once (All in) or year_round',
+        message: 'pack must be once (All in)',
       })
     }
     if (!isPaidPlan(pack)) {
-      return res.status(400).json({ error: 'plan_retired', message: 'That plan is no longer sold. Pick All in or Year-round.' })
+      return res.status(400).json({ error: 'plan_retired', message: 'That plan is no longer sold. Pick All in.' })
     }
     const priceId = await resolveAnnualPrice(stripe, pack)
     const rawRef = typeof req.body?.ref === 'string' ? req.body.ref.trim() : ''

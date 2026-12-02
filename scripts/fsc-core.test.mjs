@@ -16,7 +16,7 @@ t("call cost: Twilio per started minute + AI per minute", () => {
   assert.equal(callCostUsd(5, false), 0.0085);
   assert.ok(MAX_SCREENED_CALL_USD + 1e-9 >= callCostUsd(70, true), "real 69s call must fit the reserve"); assert.ok(worstCostUsd(60) >= callCostUsd(70, true) - 1e-9);
 });
-t("every plan keeps >= 50% gross margin with the cap fully used (Randy's rule)", () => {
+t("every plan keeps >= 50% gross margin with the cap fully used (owner rule)", () => {
   for (const p of Object.keys(PLANS)) assert.ok(grossMarginPct(p) >= 50, p + " GM " + grossMarginPct(p));
 });
 t("active basic user under cap is screened in their voice", () => {

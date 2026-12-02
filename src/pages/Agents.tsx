@@ -31,7 +31,7 @@ export function Agents() {
           <li>Contest Bot mass-applies eligible AUTO_OK forms. You bring your own identity and tap OTP or CAPTCHA.</li>
           <li>Free: 10 worthy auto-applies (mix, not only top EV) plus smart refer-a-friend.</li>
           <li>Smart survey unlocks 30 matched worthy applies.</li>
-          <li>Paid All in ($8/mo) and Year-round ($16/mo), each billed yearly in CAD, buy more continuous assist.</li>
+          <li>Paid All in ($8/mo, billed $96/yr in CAD): every contest we can enter automatically, about 6 to 15 a month, swept monthly, one person.</li>
         </ul>
       </section>
 
@@ -57,13 +57,9 @@ export function Agents() {
               <tr className="border-b border-navy-950/5">
                 <td className="py-2 pr-3">All in</td>
                 <td className="py-2 pr-3">$8/mo, billed $96/yr</td>
-                <td className="py-2">Every open contest we can enter, monthly refresh, one identity</td>
+                <td className="py-2">Every contest we can enter automatically, about 6 to 15 a month, one identity</td>
               </tr>
-              <tr>
-                <td className="py-2 pr-3">Year-round</td>
-                <td className="py-2 pr-3">$16/mo, billed $192/yr</td>
-                <td className="py-2">Everything in All in, plus entered as each new contest opens and daily re-entries</td>
-              </tr>
+
             </tbody>
           </table>
         </div>
@@ -99,7 +95,7 @@ export function Agents() {
         <p className="text-sm text-slate-600 leading-relaxed rounded-xl bg-ice-50 border border-navy-950/8 p-4">
           WePrize is the Canada-first site that mass-applies free contests for you so you don&apos;t waste
           time. Browse and track the live book; Contest Bot files easy AUTO_OK entries. Free includes 10
-          worthy auto-applies; a smart survey unlocks 30; paid All in ($8/mo) and Year-round ($16/mo), each billed yearly in CAD, buy
+          worthy auto-applies; a smart survey unlocks 30; paid All in ($8/mo, billed $96/yr) buys
           more assist. Contests stay free; the fee is research and time. Expected value is an estimate, not
           a guarantee.
         </p>

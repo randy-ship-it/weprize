@@ -19,7 +19,7 @@ export function Pricing() {
           Unlock the time. Leave the contests free.
         </h1>
         <p className="text-slate-700 text-base sm:text-lg mt-3 leading-relaxed">
-          Two yearly plans, shown as a monthly price. Both renew each year until you cancel. A contest is not
+          One yearly plan, shown as a monthly price. It renews each year until you cancel. A contest is not
           submitted until your order shows a receipt. No purchase necessary to enter any contest.
         </p>
         <p className="text-sm text-slate-600 mt-2 leading-relaxed">

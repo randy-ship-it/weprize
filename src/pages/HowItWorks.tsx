@@ -22,8 +22,8 @@ const steps = [
     body: 'A receipt on the order is the submission record. Your own "I finished this" note is not a brand receipt. Estimates are not a guarantee.',
   },
   {
-    title: 'Year-round after receipts',
-    body: 'Continuous assist ships only after ~30 days of "we applied X this month" receipts.',
+    title: 'All in, a monthly sweep',
+    body: 'Every contest we can enter for you automatically, about 6 to 15 a month, swept monthly. One person. You pay for our time, not better odds.',
   },
 ]
 

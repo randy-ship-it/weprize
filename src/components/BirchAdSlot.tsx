@@ -23,7 +23,7 @@ export function BirchAdSlot({ slotId, className = '' }: { slotId: SlotId; classN
       target="_blank"
       rel="noopener noreferrer"
       data-slot={slotId}
-      className={`group block w-full ${v.height} ${className} rounded-2xl border border-dashed border-navy-800/30 bg-gradient-to-br from-navy-950/[0.04] via-white to-teal-600/[0.06] p-4 transition hover:border-teal-600/50 hover:shadow-md`}
+      className={`group block w-full ${v.height} ${className} rounded-2xl border border-dashed border-navy-800/30 bg-white p-4 transition hover:border-teal-600/50 `}
     >
       <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
         <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">

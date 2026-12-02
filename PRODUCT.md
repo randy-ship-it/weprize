@@ -1,7 +1,7 @@
 # Contest Aggregator  - Product Brief
 
 Updated: 2026-09-14 ~7:40am ET (product name → **WePrize**; WeContest retired; leapfrog + GEO locks unchanged)  
-Owners: Randy Gilling (`rgilling@icloud.com`) + Michael Etchells (`mike@redrobinmasonry.com`)  
+Owners: WePrize founders  
 **Product name (lock):** **WePrize** (was WeContest; renamed 2026-09-14) · Contest Bot = engine behind WePrize · Name SoT: [`NAME.md`](./NAME.md) · Site: [`SITE-BLUEPRINT.md`](./SITE-BLUEPRINT.md)  
 AI discoverability: [`AI-DISCOVERABILITY.md`](./AI-DISCOVERABILITY.md) · SoT leapfrog: [`LEAPFROG-PACK.md`](./LEAPFROG-PACK.md) · Standing order: [`STANDING-ORDER.md`](./STANDING-ORDER.md) · EV: [`EV-MODEL.md`](./EV-MODEL.md) · Ranges: [`RANGES.md`](./RANGES.md) · Schema: [`SCHEMA.md`](./SCHEMA.md) · Geo: [`GEO.md`](./GEO.md) · Insights: [`INSIGHTS.md`](./INSIGHTS.md) · Ops corpus: `/workspace/contests/`
 
@@ -23,7 +23,7 @@ Two tracks, one Contest Bot spine. Design docs only tonight (no Replit kitchen-s
 
 ### 1) OPEN buddy pack (Train Your Own Emma style) - TONIGHT
 
-Shared Sheet + iMessage: today's AUTO_OK, 90-second how-to, friction badge, rules link. Downloadable playbook later. Open-ish for buddies. **Not** a full public dump of Randy/Mike PII. Outline: [`PACK.md`](./PACK.md).
+Shared Sheet + iMessage: today's AUTO_OK, 90-second how-to, friction badge, rules link. Downloadable playbook later. Open-ish for buddies. **Not** a full public dump of founder PII. Outline: [`PACK.md`](./PACK.md).
 
 ### 2) Website powered by Contest Bot
 
@@ -49,7 +49,7 @@ Shared Sheet + iMessage: today's AUTO_OK, 90-second how-to, friction badge, rule
 - **Emma builds alone** in Cursor/cloud until ship-ready. **No duplicate Replit compute** on WePrize.
 - Contest Bot = apply engine; Stripe Payment Links already live (Once / Triple / Year-round).
 - When ready: one clean paste/PR to Replit. Replit stays off WePrize until that handoff.
-- Custom domain (`weprize.ca`) = later with the handoff — not a Randy chore tonight.
+- Custom domain (`weprize.ca`) = later with the handoff — not a founder chore tonight.
 
 
 
@@ -78,7 +78,7 @@ Shared Sheet + iMessage: today's AUTO_OK, 90-second how-to, friction badge, rule
 - **Super simply explained:** Browse. Track. We apply for you.
 - **Good cause:** honest Canada free contests; kill dead-link waste; time back; soft Scale Health / home-care story — not casino.
 - **Less AI-looking** (real photos, human type, no plastic AI chrome) · **convert harder** (clear Free 10 / survey 30 / paid CTAs).
-- **Stripe when ready:** structure Once / Triple / $19.99 for Stripe Checkout / Payment Links; no fake live pay until Randy greenlights a real link.
+- **Stripe when ready:** structure Once / Triple / $19.99 for Stripe Checkout / Payment Links; no fake live pay until the founders greenlight a real link.
 
 #### Public UX lock (2026-09-13 ~10:19pm ET)
 - **Forget stress $** on the public site. Show **expected value (±)** and **total pot** (prize pool) — simple, consumer-readable.
@@ -172,7 +172,7 @@ Full Yes/Never: [`MARKETING-MANTRA.md`](./MARKETING-MANTRA.md). Kill public "ROI
 - Want province-aware eligibility (Canada-first; US when rules allow), free/no-purchase filter, and closing-soon alerts.
 - Already juggle Scoop / Canadian Savers / ContestLog / ContestCanada / ContestGirl and still miss ended contests or mislabeled geo.
 
-**Primary niche - Dual / household entrants (Randy + Mike archetype)**
+**Primary niche - Dual / household entrants (founder archetype)**
 - Two adults who enter under separate identities **only when rules are 1/person**.
 - Need per-profile email, mailing address, postal, optional phone - shared autofill without per-person address is a product bug.
 - Need clear rules for one-per-household / same-IP bans: refuse second apply when `household_rule=household`.
@@ -236,7 +236,7 @@ Adoption: [`ADOPTION.md`](./ADOPTION.md).
 | Day 2 | Transactional alert opens | Fresh + dead-link trust |
 | Day 3-5 | Assist queue confirm rate | Receipts exist |
 | Post-receipts | Year-round conversion | $19.99 after ~30 days proof |
-| Qualitative | Randy greenlight; Competition Act-safe copy | No overclaim |
+| Qualitative | the founders greenlight; Competition Act-safe copy | No overclaim |
 
 ---
 
