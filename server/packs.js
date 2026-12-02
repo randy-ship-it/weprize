@@ -1,7 +1,7 @@
 /** Pack SKUs only: once | triple | year_round. Do not invent more. */
 
 export const PACKS = {
-  once: { slots: 1, yearRound: false, label: 'Once' },
+  once: { slots: 1, yearRound: false, label: 'All in' },
   triple: { slots: 3, yearRound: false, label: 'Triple' },
   year_round: { slots: 1, yearRound: true, label: 'Year-round' },
 }
@@ -43,9 +43,9 @@ export function inferPack(session) {
   }
 
   const cents = Number(session?.amount_total)
-  if (cents === 1999) return 'year_round'
+  if (cents === 1999 || cents === 19200) return 'year_round'
   if (cents === 1500) return 'triple'
-  if (cents === 900) return 'once'
+  if (cents === 900 || cents === 9600) return 'once'
   if (session?.mode === 'subscription') return 'year_round'
   return 'once'
 }

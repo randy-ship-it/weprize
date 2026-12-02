@@ -2,10 +2,9 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useContests } from '../hooks/useContests'
 import { crankPool, drawCrank, type CrankPick } from '../lib/crankPicks'
 import { createCheckout } from '../lib/api'
-import { paymentLinkWithRef } from '../data/stripe'
+import { PAID_PLANS, type PaidPackId } from '../data/plans'
 import { getInboundRef } from '../lib/shareRef'
 import { savePrepayIdentity } from '../lib/prepayIdentity'
-import type { PackId } from '../types/assist'
 import { CircleCheck, Flame } from 'lucide-react'
 import { PrizeIcon, REEL_KINDS, type PrizeKind } from './PrizeIcon'
 
@@ -13,7 +12,7 @@ const SYMBOLS: PrizeKind[] = REEL_KINDS
 const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT']
 const FREE_COUNT = 12
 
-type Plan = 'free' | PackId
+type Plan = 'free' | PaidPackId
 type Phase = 'idle' | 'spinning' | 'won' | 'saving' | 'done'
 
 export function JackpotCrank() {
@@ -34,6 +33,7 @@ export function JackpotCrank() {
   const [plan, setPlan] = useState<Plan>('free')
   const [err, setErr] = useState<string | null>(null)
   const [already, setAlready] = useState(false)
+  const [paidNote, setPaidNote] = useState<string | null>(null)
   const [streak, setStreak] = useState(readStreak)
 
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
@@ -114,15 +114,15 @@ export function JackpotCrank() {
         savePrepayIdentity(form.email, form.name)
         const ref = getInboundRef()
         try {
-          const { url } = await createCheckout(plan, ref)
+          const { url } = await createCheckout(plan, ref, form.email.trim().toLowerCase())
           if (url) {
             window.location.href = url
             return
           }
           throw new Error('missing_url')
-        } catch {
-          window.location.href = paymentLinkWithRef(plan, ref)
-          return
+        } catch (ex) {
+          // Never fall back to a Payment Link: those are the old one-time / monthly prices.
+          setPaidNote(checkoutMessage(ex))
         }
       }
       setPhase('done')
@@ -132,19 +132,20 @@ export function JackpotCrank() {
     }
   }
 
-  async function upgrade(pack: PackId) {
+  async function upgrade(pack: PaidPackId) {
     savePrepayIdentity(form.email, form.name)
     const ref = getInboundRef()
+    setPaidNote(null)
     try {
-      const { url } = await createCheckout(pack, ref)
+      const { url } = await createCheckout(pack, ref, form.email.trim().toLowerCase())
       if (url) {
         window.location.href = url
         return
       }
-    } catch {
-      /* fall through */
+      throw new Error('missing_url')
+    } catch (ex) {
+      setPaidNote(checkoutMessage(ex))
     }
-    window.location.href = paymentLinkWithRef(pack, ref)
   }
 
   const step = phase === 'idle' ? 0 : phase === 'spinning' ? 1 : phase === 'done' ? 3 : 2
@@ -330,23 +331,30 @@ export function JackpotCrank() {
                     onClick={() => setPlan('free')}
                     title="Free"
                     price="$0"
-                    body={`These ${picks.length} contests, once.`}
+                    sub="no card, no renewal"
+                    points={[`These ${picks.length} contests`, 'One time']}
                   />
-                  <PlanCard
-                    active={plan === 'once'}
-                    onClick={() => setPlan('once')}
-                    title="All in"
-                    price="$9"
-                    body={`Every open contest we can enter, about ${allCount}.`}
-                  />
-                  <PlanCard
-                    active={plan === 'year_round'}
-                    onClick={() => setPlan('year_round')}
-                    title="Year-round"
-                    price="$19.99/mo"
-                    body="We keep entering you as new ones open."
-                  />
+                  {(['once', 'year_round'] as const).map((id) => {
+                    const p = PAID_PLANS[id]
+                    return (
+                      <PlanCard
+                        key={id}
+                        active={plan === id}
+                        onClick={() => setPlan(id)}
+                        title={p.name}
+                        price={`${p.monthly}/mo`}
+                        sub={`${p.billed} · renews`}
+                        badge={p.badge}
+                        points={id === 'once' ? [`Every open contest, about ${allCount}`, ...p.points.slice(1)] : p.points}
+                      />
+                    )
+                  })}
                 </div>
+                {plan !== 'free' ? (
+                  <p className="mt-2 text-[11px] leading-snug text-white/50">
+                    {PAID_PLANS[plan].terms} You pay for our time, not better odds.
+                  </p>
+                ) : null}
               </div>
 
               <label className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-white/60">
@@ -373,9 +381,7 @@ export function JackpotCrank() {
                   ? 'Saving…'
                   : plan === 'free'
                     ? `Enter me in ${picks.length} free`
-                    : plan === 'once'
-                      ? `Enter me in all ${allCount} · $9`
-                      : 'Start year-round · $19.99/mo'}
+                    : PAID_PLANS[plan].cta}
               </button>
               <p className="text-center text-[11px] text-white/40">No purchase necessary to enter any contest.</p>
             </form>
@@ -394,18 +400,32 @@ export function JackpotCrank() {
               ? 'The free first round is one per person. Want us to keep going?'
               : `We'll enter you in your ${picks.length} free contests and email ${form.email} when they're done.`}
           </p>
+          {paidNote ? (
+            <p className="mt-3 rounded-xl border border-volt/30 bg-volt/10 px-3 py-2 text-sm text-white" role="status">
+              {paidNote}
+            </p>
+          ) : null}
           <div className="mt-5 grid gap-2">
-            <button type="button" onClick={() => upgrade('once')} className="arena-cta rounded-2xl py-3 text-sm font-black">
-              Add all {allCount} open contests · $9
-            </button>
-            <button
-              type="button"
-              onClick={() => upgrade('year_round')}
-              className="rounded-2xl border border-white/15 py-3 text-sm font-semibold text-white hover:border-white/40"
-            >
-              Keep me entered all year · $19.99/mo
-            </button>
+            {(['once', 'year_round'] as const).map((id, i) => {
+              const p = PAID_PLANS[id]
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => upgrade(id)}
+                  className={
+                    i === 0
+                      ? 'arena-cta rounded-2xl px-3 py-3 text-sm font-black'
+                      : 'rounded-2xl border border-white/15 px-3 py-3 text-sm font-semibold text-white hover:border-white/40'
+                  }
+                >
+                  {p.name} · {p.monthly}/mo
+                  <span className="block text-[11px] font-medium opacity-70">{p.billed}, renews, cancel anytime</span>
+                </button>
+              )
+            })}
           </div>
+          <p className="mt-3 text-[11px] text-white/40">Paid plans pay for our time, not better odds. No purchase necessary to enter any contest.</p>
         </div>
       ) : null}
     </div>
@@ -485,7 +505,8 @@ function PlanCard(props: {
   onClick: () => void
   title: string
   price: string
-  body: string
+  sub: string
+  points: string[]
   badge?: string
 }) {
   return (
@@ -493,7 +514,7 @@ function PlanCard(props: {
       type="button"
       onClick={props.onClick}
       aria-pressed={props.active}
-      className={`relative rounded-2xl border p-3 text-left transition ${
+      className={`relative min-w-0 rounded-2xl border p-3 text-left transition ${
         props.active ? 'border-volt bg-volt/10 ring-2 ring-volt/30' : 'border-white/10 hover:border-white/30'
       }`}
     >
@@ -504,7 +525,23 @@ function PlanCard(props: {
       ) : null}
       <span className="block text-xs font-semibold text-white/50">{props.title}</span>
       <span className="block text-xl font-extrabold text-white tabular">{props.price}</span>
-      <span className="mt-1 block text-xs leading-snug text-white/60">{props.body}</span>
+      <span className="block text-[11px] leading-snug text-white/50">{props.sub}</span>
+      <ul className="mt-2 space-y-1 text-xs leading-snug text-white/70">
+        {props.points.map((t) => (
+          <li key={t} className="flex gap-1.5">
+            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-volt" aria-hidden />
+            <span className="min-w-0">{t}</span>
+          </li>
+        ))}
+      </ul>
     </button>
   )
+}
+
+function checkoutMessage(ex: unknown): string {
+  const d = (ex as { detail?: { error?: string } })?.detail
+  if (d?.error === 'paid_not_open') {
+    return "Paid plans aren't open yet, so nothing was charged. Your free round is saved and we'll email you when they open."
+  }
+  return 'We could not start checkout, so nothing was charged. Try again in a minute.'
 }

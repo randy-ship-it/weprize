@@ -4,71 +4,53 @@ import { createCheckout } from '../lib/api'
 import { getInboundRef } from '../lib/shareRef'
 import { loadPrepayIdentity, savePrepayIdentity } from '../lib/prepayIdentity'
 import type { PackId } from '../types/assist'
+import { PAID_PLANS } from '../data/plans'
 
-type Props = { autoOkLive: number; teaser?: boolean; estEvMidCad?: number }
+type Props = { autoOkLive: number; teaser?: boolean }
 
 type Plan = {
   name: string
+  /** Big price line, monthly equivalent for paid plans. */
   price: string
-  print: string
+  /** Small line under the price. */
+  billed: string
+  points: string[]
   cta: string
   to?: string
   pack?: PackId
-  /** Visual emphasis for money CTAs */
   money?: boolean
-  /** Soft secondary (Free) */
   soft?: boolean
-}
-
-/** Rough pack EV band from operator mid EV / contests applied - estimates only. */
-function packEvLine(pack: PackId | undefined, autoOkLive: number, estEvMidCad: number): string {
-  if (!pack || estEvMidCad <= 0 || autoOkLive <= 0) return ''
-  // Scale example book (~$198 mid over ~77 contests) onto this week's AUTO_OK count / pack size.
-  const perContest = estEvMidCad / 77
-  const rounds = pack === 'once' ? 1 : pack === 'triple' ? 3 : 4
-  const n = Math.max(1, autoOkLive) * (pack === 'year_round' ? 1.25 : 1)
-  const mid = Math.round(perContest * n * (pack === 'triple' ? 0.9 : 1) * Math.min(rounds, 2))
-  const low = Math.max(1, Math.round(mid * 0.5))
-  const high = Math.round(mid * 1.6)
-  return `Example value ~$${low} to $${high} CAD if ~${Math.round(n)} contests were entered. Estimate only, not a guarantee, and not a submission receipt.`
+  terms?: string
+  badge?: string
 }
 
 const plans = (n: number): Plan[] => [
   {
     name: 'Free',
     price: '$0',
-    print: 'Browse and track the board. Free does not file contest entries.',
+    billed: 'no card, no renewal',
+    points: ['Browse and track the whole board', 'Free does not file contest entries'],
     cta: 'Browse contests',
     to: '/contests',
     soft: true,
   },
-  {
-    name: 'Once',
-    price: '$9',
-    print: `Queues up to ${n} currently open Canada contests for one person. Queued is not submitted. A brand site is entered only when your order shows a receipt.`,
-    cta: 'Unlock Once',
-    pack: 'once',
-    money: true,
-  },
-  {
-    name: 'Triple',
-    price: '$15',
-    print: 'Up to three people you know, with their consent and identity. Each person gets the current open queue. Queued is not submitted.',
-    cta: 'Get Triple',
-    pack: 'triple',
-    money: true,
-  },
-  {
-    name: 'Year-round',
-    price: '$19.99/mo',
-    print: 'Records a monthly plan for one person and queues the current open contests once. Repeat entry as new contests open is not running.',
-    cta: 'Unlock year-round',
-    pack: 'year_round',
-    money: true,
-  },
+  ...(['once', 'year_round'] as const).map((id): Plan => {
+    const p = PAID_PLANS[id]
+    return {
+      name: p.name,
+      price: `${p.monthly}/mo`,
+      billed: `${p.billed} · renews, cancel anytime`,
+      points: id === 'once' ? [`Every open contest we can enter today, about ${n}`, ...p.points.slice(1)] : p.points,
+      cta: p.cta,
+      pack: id,
+      money: true,
+      terms: p.terms,
+      badge: p.badge,
+    }
+  }),
 ]
 
-export function PricingCards({ autoOkLive, teaser = false, estEvMidCad = 198 }: Props) {
+export function PricingCards({ autoOkLive, teaser = false }: Props) {
   const list = plans(autoOkLive)
   const inbound = getInboundRef()
   const [pendingPack, setPendingPack] = useState<PackId | null>(null)
@@ -82,7 +64,7 @@ export function PricingCards({ autoOkLive, teaser = false, estEvMidCad = 198 }: 
     setBusyPack(pack)
     setCheckoutError(null)
     try {
-      const { url } = await createCheckout(pack, inbound)
+      const { url } = await createCheckout(pack, inbound, loadPrepayIdentity()?.email)
       if (url) {
         window.location.href = url
         return
@@ -127,29 +109,34 @@ export function PricingCards({ autoOkLive, teaser = false, estEvMidCad = 198 }: 
 
   return (
     <>
-      <div className={`grid gap-3 ${teaser ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-2'}`}>
+      <div className={`grid gap-3 ${teaser ? 'md:grid-cols-3' : 'md:grid-cols-3'}`}>
         {list.map((p) => {
-          const evLine = packEvLine(p.pack, autoOkLive, estEvMidCad)
           return (
             <div
               key={p.name}
-              className={`rounded-2xl p-4 sm:p-5 flex flex-col transition hover:-translate-y-0.5 ${
+              className={`relative min-w-0 rounded-2xl p-4 sm:p-5 flex flex-col transition hover:-translate-y-0.5 ${
                 p.money
                   ? 'card-surface border-teal-600 ring-2 ring-teal-600/30 shadow-md shadow-teal-600/10'
                   : 'card-surface'
               }`}
             >
-              {p.money ? (
-                <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700 mb-0.5">
-                  Paid assist
-                </p>
+              {p.badge ? (
+                <span className="absolute -top-2 right-3 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                  {p.badge}
+                </span>
               ) : null}
               <p className="section-kicker">{p.name}</p>
               <p className="tabular text-3xl sm:text-4xl font-extrabold text-navy-950 mt-1">{p.price}</p>
-              <p className="text-sm text-slate-600 mt-2 flex-1 leading-snug">{p.print}</p>
-              {evLine ? (
-                <p className="text-[11px] text-slate-500 mt-2 leading-snug">{evLine}</p>
-              ) : null}
+              <p className="text-xs text-slate-500 mt-0.5">{p.billed}</p>
+              <ul className="mt-3 flex-1 space-y-1.5 text-sm text-slate-700 leading-snug">
+                {p.points.map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal-600" aria-hidden />
+                    <span className="min-w-0">{t}</span>
+                  </li>
+                ))}
+              </ul>
+              {p.terms ? <p className="mt-3 text-[11px] leading-snug text-slate-500">{p.terms}</p> : null}
               {p.pack ? (
                 <button
                   type="button"

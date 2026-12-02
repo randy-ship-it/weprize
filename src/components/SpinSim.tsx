@@ -26,6 +26,8 @@ type Win = { l: string; v: number; c: string }
 type Result = { total: number; wins: Win[]; batch?: number }
 
 const PACKS = data.packs as Pack[]
+/** Annual billing behind each monthly price. Mirror of src/data/plans.ts. */
+const BILLED: Record<string, string> = { once: '$96', year_round: '$192' }
 const SYMBOLS: PrizeKind[] = REEL_KINDS
 
 const money = (n: number) => '$' + Math.round(n).toLocaleString('en-CA')
@@ -144,7 +146,7 @@ export function SpinSim() {
         <p className="shrink-0 text-[11px] text-white/50">estimated odds</p>
       </div>
 
-      <div role="tablist" aria-label="Choose a pack" className="grid grid-cols-3 gap-1.5 sm:gap-2">
+      <div role="tablist" aria-label="Choose a pack" className="grid grid-cols-2 gap-1.5 sm:gap-2">
         {PACKS.map((p) => (
           <button
             key={p.id}
@@ -162,6 +164,7 @@ export function SpinSim() {
           >
             <span className="block truncate text-[13px] font-bold sm:text-sm">{p.name}</span>
             <PriceTag price={p.price} />
+            <span className="block text-[11px] leading-tight text-white/60">billed {BILLED[p.id] || ''} yearly</span>
             <span className="block text-[11px] leading-tight text-white/60">
               {p.entries} entries · {p.days === 7 ? '1 week' : p.days === 21 ? '3 weeks' : '1 month'}
             </span>

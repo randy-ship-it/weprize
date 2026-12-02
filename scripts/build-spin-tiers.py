@@ -15,9 +15,8 @@ sys.path.insert(0, here)
 import ev_model as M  # noqa: E402
 
 PACKS = [
-    dict(id='once', name='Once', price='$9', entries=40, days=7, note='40 entries in 1 week'),
-    dict(id='triple', name='Triple', price='$15', entries=100, days=21, note='100 entries over 3 weeks'),
-    dict(id='year_round', name='Year-round', price='$19.99/mo', entries=150, days=30, note='150 entries a month'),
+    dict(id='once', name='All in', price='$8/mo', entries=40, days=7, note='40 entries in 1 week'),
+    dict(id='year_round', name='Year-round', price='$16/mo', entries=150, days=30, note='150 entries a month'),
 ]
 TRIALS = int(os.environ.get('TRIALS', '200000'))
 BANNED = re.compile(r'\b(scale|mike|michael|etchells|glen|randy|gilling|sbg|silver ?birch|birch)\b', re.I)

@@ -62,19 +62,19 @@ export type AssistState = {
 
 export const PACK_LABELS: Record<PackId, { name: string; price: string; blurb: string }> = {
   once: {
-    name: 'Once',
-    price: '$9',
-    blurb: 'One round of AUTO_OK applies for one person.',
+    name: 'All in',
+    price: '$8/mo, billed $96 yearly',
+    blurb: 'Every open contest we can enter, plus a fresh sweep every month, for one person. Renews yearly.',
   },
   triple: {
-    name: 'Triple',
+    name: 'Triple (retired)',
     price: '$15',
     blurb: 'Three legal adults you know, or three apply rounds.',
   },
   year_round: {
     name: 'Year-round',
-    price: '$19.99/mo',
-    blurb: 'Records one person for the month and queues current open contests once. Repeat entry is not running.',
+    price: '$16/mo, billed $192 yearly',
+    blurb: 'Everything in All in, entered as each new contest opens and daily contests re-entered, for one person. Renews yearly.',
   },
 }
 

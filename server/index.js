@@ -11,6 +11,7 @@ import Stripe from 'stripe'
 import { getStore } from './db.js'
 import { normalizeIdentity, publicIdentity } from './identity.js'
 import { inferPack, isPack, PACKS } from './packs.js'
+import { buildCheckoutParams, isPaidPlan, resolveAnnualPrice } from './plans.js'
 import { publicJob, publicOrder, humanNeedsYou } from './public.js'
 import { resendConfigured, sendOrderReadyEmail } from './nudge.js'
 import { seedMeta } from './contests.js'
@@ -79,6 +80,17 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object
       await fulfillCheckoutSession(store, session)
+    } else if (event.type === 'invoice.paid') {
+      await handleInvoicePaid(store, event.data.object)
+    } else if (event.type === 'invoice.payment_failed') {
+      const inv = event.data.object
+      // Stripe Smart Retries + dunning emails run from the Dashboard; we only record it. No new fulfillment.
+      console.warn('[billing] invoice.payment_failed', { invoice: inv.id, attempt: inv.attempt_count, next: inv.next_payment_attempt })
+    } else if (event.type === 'customer.subscription.updated' || event.type === 'customer.subscription.deleted') {
+      const sub = event.data.object
+      if (sub?.metadata?.billing === 'annual') {
+        console.log(`[billing] ${event.type}`, { subscription: sub.id, status: sub.status, cancel_at_period_end: sub.cancel_at_period_end })
+      }
     }
 
     res.json({ received: true })
@@ -183,18 +195,12 @@ app.get('/api/audience/consent-text', (_req, res) => {
 })
 
 
-const CHECKOUT_PRICES = {
-  once: process.env.STRIPE_PRICE_ONCE || 'price_1UFPerDxmCwsLJNDYtNw3pI1',
-  triple: process.env.STRIPE_PRICE_TRIPLE || 'price_1UFPf4DxmCwsLJNDQWaEGY8d',
-  year_round: process.env.STRIPE_PRICE_YEAR_ROUND || 'price_1UFPelDxmCwsLJNDGMrERux6',
-}
-
 const REF_RE = /^[a-zA-Z0-9]{6,8}$/
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
 
 /**
- * Create a Stripe Checkout Session for Unlock packs.
- * Prefer this over Dashboard Payment Links (no redirect config / CAPTCHA needed).
- * Body: { pack: 'once'|'triple'|'year_round', ref?: string }
+ * Create a Stripe Checkout Session for an ANNUAL auto-renewing plan.
+ * Body: { pack: 'once' (All in) | 'year_round', ref?: string, email?: string }
  * Returns: { url }
  */
 app.post('/api/checkout', async (req, res) => {
@@ -217,27 +223,23 @@ app.post('/api/checkout', async (req, res) => {
     if (!isPack(pack)) {
       return res.status(400).json({
         error: 'invalid_pack',
-        message: 'pack must be once, triple, or year_round',
+        message: 'pack must be once (All in) or year_round',
       })
     }
-    const priceId = CHECKOUT_PRICES[pack]
-    if (!priceId) {
-      return res.status(500).json({ error: 'price_not_configured' })
+    if (!isPaidPlan(pack)) {
+      return res.status(400).json({ error: 'plan_retired', message: 'That plan is no longer sold. Pick All in or Year-round.' })
     }
-    const mode = pack === 'year_round' ? 'subscription' : 'payment'
-    const success_url = `https://weprize.net/success?pack=${encodeURIComponent(pack)}&session_id={CHECKOUT_SESSION_ID}`
-    const cancel_url = 'https://weprize.net/pricing'
-    const sessionParams = {
-      mode,
-      line_items: [{ price: priceId, quantity: 1 }],
-      success_url,
-      cancel_url,
-      metadata: { pack },
-    }
+    const priceId = await resolveAnnualPrice(stripe, pack)
     const rawRef = typeof req.body?.ref === 'string' ? req.body.ref.trim() : ''
-    if (REF_RE.test(rawRef)) {
-      sessionParams.client_reference_id = rawRef.slice(0, 8)
-    }
+    const rawEmail = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : ''
+    const sessionParams = buildCheckoutParams({
+      pack,
+      priceId,
+      ref: REF_RE.test(rawRef) ? rawRef.slice(0, 8) : '',
+      email: EMAIL_RE.test(rawEmail) ? rawEmail : '',
+      // Only when Stripe Tax is configured and registrations are verified: STRIPE_AUTOMATIC_TAX=1
+      automaticTax: process.env.STRIPE_AUTOMATIC_TAX === '1',
+    })
     const session = await stripe.checkout.sessions.create(sessionParams)
     if (!session?.url) {
       return res.status(502).json({
@@ -250,8 +252,35 @@ app.post('/api/checkout', async (req, res) => {
     console.error('[checkout]', err?.message || err)
     res.status(500).json({
       error: 'checkout_failed',
-      message: err?.message || 'Could not start checkout',
+      message: 'Could not start checkout. Nothing was charged.',
     })
+  }
+})
+
+/**
+ * Customer portal (cancel / update card / invoices) for a subscriber.
+ * Body: { session_id } from the Checkout success URL. Needs the Customer Portal enabled in the Stripe Dashboard.
+ */
+app.post('/api/billing-portal', async (req, res) => {
+  try {
+    if (!stripe) return res.status(503).json({ error: 'billing_unavailable' })
+    const sessionId = String(req.body?.session_id || '').trim()
+    if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) {
+      return res.status(400).json({ error: 'invalid_session' })
+    }
+    const session = await stripe.checkout.sessions.retrieve(sessionId)
+    const customer = typeof session.customer === 'string' ? session.customer : session.customer?.id
+    if (!customer || session.metadata?.billing !== 'annual') {
+      return res.status(404).json({ error: 'no_subscription' })
+    }
+    const portal = await stripe.billingPortal.sessions.create({
+      customer,
+      return_url: 'https://weprize.net/pricing',
+    })
+    res.json({ url: portal.url })
+  } catch (err) {
+    console.error('[billing-portal]', err?.message || err)
+    res.status(500).json({ error: 'billing_portal_failed', message: 'Could not open billing. Email us and we will cancel for you.' })
   }
 })
 
@@ -538,6 +567,50 @@ async function fulfillCheckoutSession(store, session) {
     }
   }
 
+  return order
+}
+
+/**
+ * Annual renewal: a paid invoice with billing_reason=subscription_cycle opens a fresh order (new sweep) for the same buyer.
+ * The first invoice (subscription_create) is already fulfilled by checkout.session.completed.
+ */
+async function handleInvoicePaid(store, invoice) {
+  if (invoice.billing_reason !== 'subscription_cycle') return null
+  const subId =
+    (typeof invoice.subscription === 'string' ? invoice.subscription : invoice.subscription?.id) ||
+    invoice.parent?.subscription_details?.subscription ||
+    null
+  let meta = invoice.subscription_details?.metadata || invoice.parent?.subscription_details?.metadata || {}
+  if (!meta.pack && subId && stripe) {
+    try {
+      meta = (await stripe.subscriptions.retrieve(subId)).metadata || {}
+    } catch (err) {
+      console.warn('[billing] subscription retrieve failed', err?.message || err)
+    }
+  }
+  if (meta.billing !== 'annual' || !isPaidPlan(meta.pack)) return null
+  const email = String(invoice.customer_email || '').toLowerCase()
+  if (!email) {
+    console.warn('[billing] renewal invoice without customer email', invoice.id)
+    return null
+  }
+  const prior = await store.getOrderBySession(`renewal_${invoice.id}`)
+  const order = await store.upsertPaidOrderFromStripe({
+    sessionId: `renewal_${invoice.id}`,
+    paymentLink: null,
+    pack: meta.pack,
+    email,
+    amountCents: invoice.amount_paid ?? null,
+    currency: invoice.currency || 'cad',
+    clientReferenceId: null,
+  })
+  if (!prior && order?.token && resendConfigured()) {
+    try {
+      await sendOrderReadyEmail({ to: email, orderToken: order.token, packLabel: PACKS[meta.pack]?.label || meta.pack })
+    } catch (err) {
+      console.warn('[billing] renewal email error', err?.message || err)
+    }
+  }
   return order
 }
 

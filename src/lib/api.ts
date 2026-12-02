@@ -129,9 +129,11 @@ export async function recoverOrderByEmail(email: string): Promise<ServerOrder> {
 export async function createCheckout(
   pack: PackId,
   ref?: string | null,
+  email?: string | null,
   signal?: AbortSignal,
 ): Promise<{ url: string }> {
-  const body: { pack: PackId; ref?: string } = { pack }
+  const body: { pack: PackId; ref?: string; email?: string } = { pack }
+  if (email && email.includes('@')) body.email = email
   const code = (ref || '').trim()
   if (/^[a-zA-Z0-9]{6,8}$/.test(code)) body.ref = code
   return api<{ url: string }>('/checkout', {
