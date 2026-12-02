@@ -16,7 +16,8 @@
 import crypto from 'node:crypto'
 import express from 'express'
 import { normPhone } from './fsc-core.js'
-import { srPgEnabled, srPgGet, srPgPath, srPgPut, srPgReady } from './sr-pg.js'
+import { srPgEnabled, srPgGet, srPgPath, srPgPut, srPgQuery, srPgReady } from './sr-pg.js'
+import { mountSrExtras, extraPlugForRoute, applyLineCheckout } from './sr-extra.js'
 
 const env = (n) => { const v = process.env[n]; return v && v.trim() ? v.trim() : null }
 const SITE = 'https://spamroast.com'
@@ -112,7 +113,13 @@ async function bget(path) {
   }
   throw last
 }
-const getCust = (key) => (key ? bget('c/' + key) : null)
+async function getCust(key) {
+  if (!key) return null
+  const c = await bget('c/' + key)
+  if (!c) return null
+  if (c.pointer && c.key && c.key !== key) return getCust(c.key)
+  return c
+}
 async function saveCust(c) { c.updated_at = new Date().toISOString(); await bput('c/' + c.key, c); return c }
 async function custByToken(k) { if (!/^[A-Za-z0-9_-]{20,64}$/.test(String(k || ''))) return null; const i = await bget('k/' + hk('tok:' + k, 40)); return i ? getCust(i.key) : null }
 
@@ -351,6 +358,11 @@ export function createSpamRoastRouter({ stripe }) {
   async function handleStripeEvent(evt) {
     if (await handleBizStripe(evt)) return
     const o = evt.data.object
+    if (evt.type === 'checkout.session.completed' && o.metadata?.kind === 'lines') {
+      if (o.livemode) { console.error('[sr] ignored live line checkout'); return }
+      await applyLineCheckout(o, evt.id)
+      return
+    }
     let c = null
     if (evt.type === 'checkout.session.completed') {
       if (o.mode !== 'subscription' && o.mode !== 'payment') return
@@ -461,6 +473,7 @@ export function createSpamRoastRouter({ stripe }) {
     res.json({ error: 'unknown' })
   }))
   mountBiz(r, { stripe, wrap })
+  mountSrExtras(r, { wrap, stripe })
   r.handleStripeEvent = handleStripeEvent
   return r
 }
@@ -496,12 +509,62 @@ export async function srRoute(b) {
     if (c.plan === 'biz' && c.team_id) await bizCount(c.team_id, 'calls').catch(() => {})
     if (pro && b.callSid) await bput('pend/' + String(b.callSid).replace(/[^A-Za-z0-9]/g, ''), { key: c.key, at: Date.now() })
   }
+  if (!b.dry && b.callSid) {
+    const id = String(b.callSid).replace(/[^A-Za-z0-9]/g, '')
+    await bput('call/' + c.key + '/' + id, { id, key: c.key, at: new Date().toISOString(), from_last4: from ? String(from).slice(-4) : '', twilio_sid: id, conversation_id: '', duration_secs: 0, status: 'started' }).catch((e) => console.error('[sr] call log', String(e?.message || e).slice(0, 120)))
+  }
+  let extra_plug = ''
+  if (!pro) {
+    try { extra_plug = await extraPlugForRoute() } catch (e) { console.error('[sr] extra_plug', String(e?.message || e).slice(0, 120)) }
+  }
   return { action: 'screen', reason: 'sr_' + c.plan + (pro ? '_contact' : ''), voice_id: c.voice ? VOICES[c.voice] || '' : '', mode: pro ? 'professional' : plan.mode, max_secs: plan.maxSecs,
+    ...(extra_plug ? { extra_plug: String(extra_plug).slice(0, 400) } : {}),
     ...(pro ? { agent_id: PRO_AGENT(), owner_name: 'none' } : {}), ...(c.plan === 'biz' ? { notice: 'This call may be screened and recorded.', business: true, allowlisted: !!(from && (c.contacts || []).includes(contactKey(c.key, sha256hex(from)))) } : {}) }
 }
 
 /** Twilio status callback while the FSC database is down: deliver Smart message-taking results by SMS. */
+export async function srFinalizeCall(params) {
+  const sid = String(params.CallSid || '').replace(/[^A-Za-z0-9]/g, '')
+  if (!sid) return false
+  const duration = Math.max(0, Number(params.CallDuration || params.Duration || 0) || 0)
+  const rows = await srPgQuery("select path, data from sr_kv where path like $1 limit 5", ['call/%/' + sid]).catch(() => [])
+  let rec = rows[0]?.data
+  let path = rows[0]?.path
+  if (!rec) {
+    const fwd = normPhone(params.ForwardedFrom || '')
+    const c = fwd ? await getCust(keyFor(fwd)) : null
+    if (!c) return false
+    path = 'call/' + c.key + '/' + sid
+    rec = { id: sid, key: c.key, at: new Date().toISOString(), from_last4: String(params.From || '').replace(/\D/g, '').slice(-4), twilio_sid: sid, conversation_id: '', duration_secs: duration, status: 'done' }
+  }
+  rec.duration_secs = rec.duration_secs || duration
+  rec.status = 'done'
+  if (params.RecordingSid) rec.twilio_recording_sid = String(params.RecordingSid)
+  const key = env('FSC_ELEVENLABS_KEY')
+  if (key && !rec.conversation_id) {
+    const h = { 'xi-api-key': key }
+    const agents = [env('FSC_SCREENER_AGENT_ID') || 'agent_7201m55j1zymer0tmaas8ff1k8j4', PRO_AGENT()]
+    for (const agent of agents) {
+      const l = await fetch('https://api.elevenlabs.io/v1/convai/conversations?page_size=20&agent_id=' + agent, { headers: h, signal: AbortSignal.timeout(8000) }).then((x) => x.json()).catch(() => ({}))
+      for (const cv of l.conversations || []) {
+        const d = await fetch('https://api.elevenlabs.io/v1/convai/conversations/' + cv.conversation_id, { headers: h, signal: AbortSignal.timeout(8000) }).then((x) => x.json()).catch(() => ({}))
+        if (d.metadata?.phone_call?.call_sid === params.CallSid) {
+          rec.conversation_id = d.conversation_id
+          rec.duration_secs = rec.duration_secs || Math.round(Number(d.metadata?.call_duration_secs || d.metadata?.duration_secs || 0) || 0)
+          rec.transcript_preview = String(d.analysis?.transcript_summary || '').slice(0, 400)
+          rec.summary = rec.transcript_preview
+          break
+        }
+      }
+      if (rec.conversation_id) break
+    }
+  }
+  await bput(path, rec)
+  return true
+}
+
 export async function srStatus(params) {
+  await srFinalizeCall(params).catch((e) => console.error('[sr] finalize', String(e?.message || e).slice(0, 160)))
   const sid = String(params.CallSid || '').replace(/[^A-Za-z0-9]/g, '')
   if (!sid) return false
   const p = await bget('pend/' + sid)
