@@ -11,11 +11,14 @@ export function Layout() {
     <div className="min-h-screen flex flex-col bg-white">
       <header className="border-b border-navy-950/5 bg-white">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-navy-950 text-sm font-bold text-soft-gold">
-              We
-            </span>
-            <span className="text-lg font-bold tracking-tight text-navy-950">WePrize</span>
+          <Link to="/" className="flex items-center" aria-label="WePrize home">
+            <img
+              src="/brand/weprize-logo.svg"
+              alt="WePrize"
+              width={854}
+              height={188}
+              className="h-8 w-auto sm:h-9"
+            />
           </Link>
           <Link to="/dashboard" className="text-sm font-medium text-slate-600 hover:text-teal-600">
             My entries
@@ -30,7 +33,13 @@ export function Layout() {
       <footer className="border-t border-navy-950/10 bg-ice-50 text-slate-600">
         <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 text-sm sm:grid-cols-2 md:grid-cols-4">
           <div>
-            <p className="mb-1.5 font-semibold text-navy-950">WePrize</p>
+            <img
+              src="/brand/weprize-logo.svg"
+              alt="WePrize"
+              width={854}
+              height={188}
+              className="mb-1.5 h-7 w-auto"
+            />
             <p className="text-xs leading-relaxed">
               We enter free contests for you. Contests stay free on brand sites. We can&apos;t influence who wins.
             </p>
