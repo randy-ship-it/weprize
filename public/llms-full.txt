@@ -5,8 +5,7 @@ Canonical claim: WePrize is the site that mass-applies free contests for you so 
 ## Identity
 - Brand: WePrize
 - Engine: Contest Bot (apply spine; AUTO_OK only)
-- Owners / product: Randy Gilling + Michael Etchells
-- Build: Emma in Cursor alone; no duplicate Replit compute on WePrize
+- Product: WePrize
 - Domain: weprize.ca later (also weprize.com / getweprize.ca candidates). Until public, treat as draft.
 
 ## Positioning
