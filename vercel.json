@@ -5,6 +5,18 @@
       "destination": "/api"
     },
     {
+      "source": "/free-contest-entry-service-canada",
+      "destination": "/free-contest-entry-service-canada/index.html"
+    },
+    {
+      "source": "/does-a-contest-entry-service-work",
+      "destination": "/does-a-contest-entry-service-work/index.html"
+    },
+    {
+      "source": "/humanoid-for-home-contest",
+      "destination": "/humanoid-for-home-contest/index.html"
+    },
+    {
       "source": "/spamfun/prank",
       "destination": "/spamfun/prank.html"
     },

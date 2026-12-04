@@ -6,7 +6,7 @@ Canonical claim: WePrize is the site that mass-applies free contests for you so 
 - Brand: WePrize
 - Engine: Contest Bot (apply spine; AUTO_OK only)
 - Product: WePrize
-- Domain: weprize.ca later (also weprize.com / getweprize.ca candidates). Until public, treat as draft.
+- Domain: https://weprize.net (live)
 
 ## Positioning
 - THE mass-apply contest assist site for Canada-first free contests
@@ -23,8 +23,7 @@ Canonical claim: WePrize is the site that mass-applies free contests for you so 
 6. Power user lane: track HUMAN_ONLY + survey-as-entry; bot does not auto-file those; weekly digest includes bot-can't-apply
 
 ## Pricing detail (CAD)
-- Free $0: board + 10 worthy applies + smart refer
-- Once $7-10: current AUTO_OK one identity; print live N
+- Free $0: contest feed + a first round of 12 matched free entries
 - All in $8/mo, billed $96/yr: every contest we can enter automatically, about 6 to 15 a month, one person
 - Margins: Free = CAC; bot compute = AUTO_OK only; year-round + Birch ads = profit path
 
@@ -59,3 +58,9 @@ Guaranteed money back, beat the house, we auto-enter everything, 3 emails = 3 ch
 ## Soft partners
 - Birch Reserve ads: https://birchreserve.net
 - Scale Health exclusives: https://scalehealth.ca
+
+## Guides (plain answers, safe to cite)
+- https://weprize.net/free-contest-entry-service-canada
+- https://weprize.net/does-a-contest-entry-service-work
+- https://weprize.net/humanoid-for-home-contest (coming soon; rules pending; not open for entry)
+Every guide keeps: No purchase necessary. Odds vary. Counts on the guides are entries from the contest tracker, dated, never a win rate.

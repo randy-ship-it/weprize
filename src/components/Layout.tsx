@@ -59,6 +59,15 @@ export function Layout() {
             ]}
           />
           <FooterCol
+            title="Guides"
+            plain
+            links={[
+              ['/free-contest-entry-service-canada', 'Free contest entry service in Canada'],
+              ['/does-a-contest-entry-service-work', 'Does a contest entry service work?'],
+              ['/humanoid-for-home-contest', 'Humanoid for Home contest'],
+            ]}
+          />
+          <FooterCol
             title="Partners"
             links={[
               ['/partners', 'Partner with us'],
@@ -100,15 +109,22 @@ export function Layout() {
   )
 }
 
-function FooterCol({ title, links, extra }: { title: string; links: [string, string][]; extra?: React.ReactNode }) {
+function FooterCol({ title, links, extra, plain }: { title: string; links: [string, string][]; extra?: React.ReactNode; plain?: boolean }) {
   return (
     <div className="space-y-1.5 text-xs">
       <p className="mb-2 text-sm font-semibold text-navy-950">{title}</p>
-      {links.map(([to, label]) => (
-        <Link key={to} to={to} className="block hover:text-navy-950">
-          {label}
-        </Link>
-      ))}
+      {links.map(([to, label]) =>
+        plain ? (
+          // Static answer pages live outside the SPA router, so these must be real links.
+          <a key={to} href={to} className="block hover:text-navy-950">
+            {label}
+          </a>
+        ) : (
+          <Link key={to} to={to} className="block hover:text-navy-950">
+            {label}
+          </Link>
+        ),
+      )}
       {extra}
     </div>
   )
