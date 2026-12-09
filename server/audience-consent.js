@@ -29,4 +29,4 @@ export function normalizeConsentEmail(raw) {
   return email
 }
 
-export const ALLOWED_SOURCES = new Set(['waitlist', 'pricing', 'home', 'qr', 'popup'])
+export const ALLOWED_SOURCES = new Set(['waitlist', 'pricing', 'home', 'qr', 'popup', 'free_entry', 'fd', 'embed'])

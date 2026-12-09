@@ -28,7 +28,7 @@ export function RangesCallout({
         <li>Never &quot;We enter 400&quot; or &quot;you will win $X.&quot;</li>
       </ul>
       <p className="text-[11px] text-slate-500 leading-relaxed">
-        Competition Act note: expected value is an <strong>estimate only</strong> — based on listed prize ARVs × rough
+        Competition Act note: expected value is an <strong>estimate only</strong>, based on listed prize ARVs × rough
         odds / field assumptions from our example operator book. Not a guarantee of winnings, not odds we control, and
         not advice to spend more than you can afford for assist time.{' '}
         <Link to="/methodology" className="text-teal-600 hover:underline">

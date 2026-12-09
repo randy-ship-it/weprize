@@ -169,7 +169,7 @@ export function seedDemoApplies(orderId: string): Apply[] {
       contestName: 'Radio Gleam · Account wall',
       prizeText: 'Concert tickets',
       status: 'failed',
-      nextStep: 'Skipped — account wall / CAPTCHA. Not billed as a completed apply.',
+      nextStep: 'Skipped, account wall / CAPTCHA. Not billed as a completed apply.',
       createdAt: iso(150),
       updatedAt: iso(140),
     },

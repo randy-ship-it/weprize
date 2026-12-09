@@ -35,7 +35,7 @@ export function LiveTally({ tally, autoOkLive }: { tally: Tally; autoOkLive: num
         Browse what&apos;s live and track closings. Paid orders queue open contests. Submitted means a receipt is on the order.
       </p>
       <p className="text-[11px] text-slate-400 leading-relaxed">
-        {tally.disclaimer} · Suggested expected $ is an estimate only (listed prize ARVs × rough odds assumptions) —
+        {tally.disclaimer} · Suggested expected $ is an estimate only (listed prize ARVs × rough odds assumptions), 
         not a guarantee of winnings.{' '}
         <Link to="/methodology" className="text-teal-500 hover:underline">
           How we estimate

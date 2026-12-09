@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { setRefFromCode } from '../lib/shareRef'
 
-/** /r/:code — set attribution cookie, show co-brand, send to pricing. */
+/** /r/:code, set attribution cookie, show co-brand, send to pricing. */
 export function RefLanding() {
   const { code } = useParams()
   const nav = useNavigate()

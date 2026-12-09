@@ -75,7 +75,7 @@ export function estimatedArvCad(c: Contest): number | null {
 function kindOf(c: Contest): PrizeKind | null {
   const text = `${c.name} ${c.prize_text || ''}`
   if (/not automotive/i.test(text)) {
-    // fall through — dealer credit that is explicitly not a vehicle
+    // fall through, dealer credit that is explicitly not a vehicle
   } else if (
     /\b(gmc|chrysler|dodge|jeep|ram|fiat|alfa|suv|truck|vehicle|wheels)\b/i.test(text) &&
     /\$|voucher|toward/i.test(text)

@@ -1,4 +1,4 @@
-/** Peer / QR attribution — /r/{code} + weprize_ref, Competition Act–safe share copy. */
+/** Peer / QR attribution, /r/{code} + weprize_ref, Competition Act–safe share copy. */
 
 const REF_KEY = 'weprize_ref'
 const INBOUND_KEY = 'weprize_inbound_ref'
@@ -111,12 +111,12 @@ export const JINGLE_SHARE = [
 /** Competition Act–safe: free contests + optional time-assist; no win/odds promises. */
 export function SHARE_TEXT(url?: string): string {
   const link = url || buildShareUrl()
-  return `Skip the busywork: WePrize browses free Canada-first health & wellness contests and can apply for you (optional assist). Estimates aren't a guarantee — contests stay free. ${link}`
+  return `Skip the busywork: WePrize browses free Canada-first health & wellness contests and can apply for you (optional assist). Estimates aren't a guarantee, contests stay free. ${link}`
 }
 
 export function shareText(url: string): string {
   const j = JINGLE_SHARE[Math.floor(Math.random() * JINGLE_SHARE.length)]
-  return `WePrize — free Canada-first health & wellness contests. Optional time-assist packs. Estimates aren't a guarantee. ${j} ${url}`
+  return `WePrize, free Canada-first health & wellness contests. Optional time-assist packs. Estimates aren't a guarantee. ${j} ${url}`
 }
 
 export type ShareResult = 'shared' | 'copied' | 'failed'

@@ -1,9 +1,10 @@
 /**
  * WePrize customer assist API.
  * Prefer live /api (Express). Fall back to local mock store only when
- * VITE_ASSIST_MOCK=1 — so Emma’s dashboard stays demoable without secrets.
+ * VITE_ASSIST_MOCK=1, so Emma’s dashboard stays demoable without secrets.
  */
 import type { Apply, Identity, Order, PackId } from '../types/assist'
+import { getAttribution } from './track'
 import {
   ensureDemoSeed,
   listApplies,
@@ -132,7 +133,7 @@ export async function createCheckout(
   email?: string | null,
   signal?: AbortSignal,
 ): Promise<{ url: string }> {
-  const body: { pack: PackId; ref?: string; email?: string } = { pack }
+  const body: { pack: PackId; ref?: string; email?: string; attr?: unknown } = { pack, attr: getAttribution() }
   if (email && email.includes('@')) body.email = email
   const code = (ref || '').trim()
   if (/^[a-zA-Z0-9]{6,8}$/.test(code)) body.ref = code
@@ -174,7 +175,7 @@ export async function ackOrderJob(token: string, jobId: string): Promise<ServerJ
   return data.job
 }
 
-// —— Local mock helpers (Emma /dashboard + /onboarding demo) ——
+//, , Local mock helpers (Emma /dashboard + /onboarding demo), -
 
 export type CreateOrderBody = { pack: PackId; autoOkPrinted?: number }
 export type CreateIdentityBody = Omit<Identity, 'id' | 'createdAt' | 'updatedAt' | 'country'> & {

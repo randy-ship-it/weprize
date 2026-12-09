@@ -15,7 +15,7 @@ export function ContestGrid({
       <div className="rounded-2xl border border-dashed border-navy-950/20 bg-white/80 p-10 text-center">
         <p className="text-navy-950 font-semibold mb-1">No contests match</p>
         <p className="text-sm text-slate-600">
-          Try clearing high-friction, Scale exclusive, or province filters. The free board always has more when filters relax.
+          Try clearing high-friction, Scale partner, or province filters. The free board always has more when filters relax.
         </p>
       </div>
     )

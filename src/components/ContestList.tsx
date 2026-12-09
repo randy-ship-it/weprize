@@ -10,7 +10,7 @@ function Row({ c }: { c: EvCard }) {
       </div>
       <p className="tabular shrink-0 text-right text-sm font-extrabold text-navy-950 sm:text-left">{moneyWhole(c.v)}{c.soon ? '+' : ''}</p>
       <p className="col-span-2 flex flex-wrap gap-x-3 text-xs text-slate-500 sm:col-span-2 sm:contents">
-        <span className="sm:text-sm">{c.soon ? '—' : c.close ? `Closes ${closesLabel(c.close)}` : 'Open'}</span>
+        <span className="sm:text-sm">{c.soon ? '-' : c.close ? `Closes ${closesLabel(c.close)}` : 'Open'}</span>
         <span className="tabular sm:text-sm">{c.soon ? 'Odds pending' : oneIn(c.odds)}</span>
       </p>
     </li>

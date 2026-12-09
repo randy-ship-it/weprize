@@ -37,9 +37,9 @@
     "soft_field": true,
     "source": "scale_health",
     "new_live": true,
-    "eligibility_summary": "Canada residents 18+; free entry; official rules on Scale / WePrize exclusives when entry opens fully. Estimates only — not a guarantee of winning.",
+    "eligibility_summary": "Canada residents 18+; free entry; official rules on Scale / WePrize partner contests when entry opens fully. Estimates only, not a guarantee of winning.",
     "exclusive": true,
-    "notes": "EXAMPLE hub shown: DR-HO industry insider store. Winner store credit redeemable across participating Scale insider hubs. Supply brands showcase only — not medical claims."
+    "notes": "EXAMPLE hub shown: DR-HO industry insider store. Winner store credit redeemable across participating Scale insider hubs. Supply brands showcase only, not medical claims."
   },
   {
     "id": "c-001",
@@ -582,7 +582,7 @@
     "name": "Indie88 Wicked Part 1 tickets",
     "url": "https://www.indie88.com/2026/09/13/30-second-song-challenge-win-tickets-to-wicked-part-1-in-concert-at-meridian-hall/",
     "rules_url": "https://www.indie88.com/2026/09/13/30-second-song-challenge-win-tickets-to-wicked-part-1-in-concert-at-meridian-hall/",
-    "prize_text": "Wicked Part 1 In Concert tickets — Meridian Hall",
+    "prize_text": "Wicked Part 1 In Concert tickets, Meridian Hall",
     "prize_tiers": [
       {
         "n": 1,
@@ -980,7 +980,7 @@
   {
     "id": "c-024",
     "slug": "global-news-morning-show-emerald-cruises-adriatic-yacht-8-day",
-    "name": "Global News Morning Show — Emerald Cruises Adriatic Yacht Giveaway",
+    "name": "Global News Morning Show, Emerald Cruises Adriatic Yacht Giveaway",
     "url": "https://promos.globalnews.ca/the-morning-show-emerald-cruises-contest/index.html",
     "rules_url": "https://promos.globalnews.ca/the-morning-show-emerald-cruises-contest/index.html",
     "prize_text": "8-day Adriatic yacht cruise for 2 (~$29,700 ARV)",
@@ -3377,7 +3377,7 @@
   {
     "id": "c-081",
     "slug": "black-diamond-i-go-pack-more-than-lunches-15-000",
-    "name": "Black Diamond / iÖGO — Pack More Than Lunches ($15,000)",
+    "name": "Black Diamond / iÖGO, Pack More Than Lunches ($15,000)",
     "url": "https://packmorethanlunches.ca/Enter",
     "rules_url": "https://packmorethanlunches.ca/Enter",
     "prize_text": "$15,000 grand + secondary lunch/prize packs (multi)",
@@ -3423,7 +3423,7 @@
   {
     "id": "c-082",
     "slug": "102-1-the-edge-leafs-final-preseason-tickets-weekly",
-    "name": "102.1 the Edge — Leafs Final Preseason Tickets (weekly)",
+    "name": "102.1 the Edge, Leafs Final Preseason Tickets (weekly)",
     "url": "https://edge.ca/contest/134071/win-tickets-to-see-the-leafs-final-preseason-game/",
     "rules_url": "https://edge.ca/contest/134071/win-tickets-to-see-the-leafs-final-preseason-game/",
     "prize_text": "2 tickets Leafs vs Senators final preseason (~$200 ARV per weekly prize)",
@@ -3508,7 +3508,7 @@
   {
     "id": "c-084",
     "slug": "mondelez-snackworks-snack-time-friends-npn-25-000-daily-toys",
-    "name": "Mondelez / Snackworks — Snack Time Friends NPN ($25,000 + daily toys)",
+    "name": "Mondelez / Snackworks, Snack Time Friends NPN ($25,000 + daily toys)",
     "url": "https://snackworks.ca/en/snack-time-friends-NPN/",
     "rules_url": "https://snackworks.ca/en/snack-time-friends-NPN/",
     "prize_text": "$25,000 vacation + daily toy prizes",
@@ -3637,7 +3637,7 @@
   {
     "id": "c-087",
     "slug": "driscoll-s-canada-recipe-sweepstakes-100-gc",
-    "name": "Driscoll's Canada — Recipe Sweepstakes ($100 GC)",
+    "name": "Driscoll's Canada, Recipe Sweepstakes ($100 GC)",
     "url": "https://www.driscolls.com/recipe-sweepstakes-rules",
     "rules_url": "https://www.driscolls.com/recipe-sweepstakes-rules",
     "prize_text": "$100 prepaid gift card (monthly)",
@@ -3719,7 +3719,7 @@
   {
     "id": "c-089",
     "slug": "aosom-canada-homcom-bar-stools-set",
-    "name": "Aosom Canada — HOMCOM Bar Stools Set",
+    "name": "Aosom Canada, HOMCOM Bar Stools Set",
     "url": "https://wn.nr/gkCBvVv",
     "rules_url": "https://wn.nr/gkCBvVv",
     "prize_text": "Set of 2 HOMCOM bar stools (~$169.99)",
@@ -3801,7 +3801,7 @@
   {
     "id": "c-091",
     "slug": "tribute-ca-minions-monsters-4k-ultra-hd",
-    "name": "Tribute.ca — Minions & Monsters 4K Ultra HD",
+    "name": "Tribute.ca, Minions & Monsters 4K Ultra HD",
     "url": "https://www.canadianfreestuff.com/tribute-contest-canada/",
     "rules_url": "https://www.canadianfreestuff.com/tribute-contest-canada/",
     "prize_text": "MINIONS & MONSTERS on 4K Ultra HD",
@@ -3840,7 +3840,7 @@
   {
     "id": "c-092",
     "slug": "cfox-wtf-2026-contest",
-    "name": "CFOX — WTF 2026 Contest",
+    "name": "CFOX, WTF 2026 Contest",
     "url": "https://cfox.com/contest/35653/wtf-2026/",
     "rules_url": "https://cfox.com/contest/35653/wtf-2026/",
     "prize_text": "CFOX WTF 2026 prize (ARV TBD)",
@@ -3920,7 +3920,7 @@
   {
     "id": "c-094",
     "slug": "jysk-canada-500-gift-card-furniture-giveaway",
-    "name": "JYSK Canada — $500 Gift Card / Furniture Giveaway",
+    "name": "JYSK Canada, $500 Gift Card / Furniture Giveaway",
     "url": "https://www.canadianfreestuff.com/jysk-canada-contest/",
     "rules_url": "https://www.canadianfreestuff.com/jysk-canada-contest/",
     "prize_text": "$500 JYSK gift card",
@@ -3959,7 +3959,7 @@
   {
     "id": "c-095",
     "slug": "match-pub-match-eatery-250-gc-ssl-risk",
-    "name": "Match Pub / Match Eatery — $250 GC (SSL-risk)",
+    "name": "Match Pub / Match Eatery, $250 GC (SSL-risk)",
     "url": "https://www.contestscoop.com/match-eatery-restaurant-contest/",
     "rules_url": "https://www.contestscoop.com/match-eatery-restaurant-contest/",
     "prize_text": "$250 Match Eatery & Public House GC",
@@ -3998,7 +3998,7 @@
   {
     "id": "c-096",
     "slug": "tepperman-s-great-canadian-giveaway-official-rules-entry",
-    "name": "Tepperman's Great Canadian Giveaway — Official Rules Entry",
+    "name": "Tepperman's Great Canadian Giveaway, Official Rules Entry",
     "url": "https://www.teppermans.com/contest-rules",
     "rules_url": "https://www.teppermans.com/contest-rules",
     "prize_text": "203-prize pool (see Gleam bonus / contest page)",
@@ -4205,7 +4205,7 @@
   {
     "id": "c-101",
     "slug": "102-1-the-edge-tucker-maura-live-audience-show",
-    "name": "102.1 the Edge — Tucker & Maura Live Audience Show",
+    "name": "102.1 the Edge, Tucker & Maura Live Audience Show",
     "url": "https://edge.ca/contest/133658/tucker-and-maura-live-audience-show/",
     "rules_url": "https://edge.ca/contest/133658/tucker-and-maura-live-audience-show/",
     "prize_text": "Live audience tickets Tucker & Maura (Oct 15)",
@@ -4246,7 +4246,7 @@
   {
     "id": "c-102",
     "slug": "landmark-cinemas-back-to-school-5-50-gift-cards-enrich",
-    "name": "Landmark Cinemas — Back-to-School 5× $50 Gift Cards Enrich",
+    "name": "Landmark Cinemas, Back-to-School 5× $50 Gift Cards Enrich",
     "url": "https://www.canadianfreestuff.com/landmark-cinemas-contest/",
     "rules_url": "https://www.canadianfreestuff.com/landmark-cinemas-contest/",
     "prize_text": "5 × $50 Landmark gift cards",
@@ -4285,7 +4285,7 @@
   {
     "id": "c-103",
     "slug": "vaccines411-summer-contest-3-100-gift-cards-daily",
-    "name": "Vaccines411 Summer Contest — 3× $100 Gift Cards (daily)",
+    "name": "Vaccines411 Summer Contest, 3× $100 Gift Cards (daily)",
     "url": "https://vaccines411.ca/en/media/contest-page/2026-Summer-Contest",
     "rules_url": "https://vaccines411.ca/en/media/contest-page/2026-Summer-Contest",
     "prize_text": "3 × $100 gift cards ($300 pool)",
@@ -4327,7 +4327,7 @@
   {
     "id": "c-104",
     "slug": "freshco-on-ns-customer-experience-survey-q2-2-500-grocery",
-    "name": "FreshCo ON/NS Customer Experience Survey Q2 — 2× $500 Grocery",
+    "name": "FreshCo ON/NS Customer Experience Survey Q2, 2× $500 Grocery",
     "url": "https://ca1.voxco.com/Media/43/CEM_FRESHCO_Q2.pdf",
     "rules_url": "https://ca1.voxco.com/Media/43/CEM_FRESHCO_Q2.pdf",
     "prize_text": "2 × five $100 FreshCo GCs (= 2× $500)",
@@ -4369,7 +4369,7 @@
   {
     "id": "c-105",
     "slug": "93-7-jr-country-vancouver-fc-match-tickets",
-    "name": "93.7 JR Country — Vancouver FC Match Tickets",
+    "name": "93.7 JR Country, Vancouver FC Match Tickets",
     "url": "https://www.jrcountry.ca/contest/59565",
     "rules_url": "https://www.jrcountry.ca/contest/59565",
     "prize_text": "Tickets to a Vancouver FC match (ARV not posted)",
@@ -4408,7 +4408,7 @@
   {
     "id": "c-106",
     "slug": "98-1-chfi-win-tickets-to-harry-styles-seekyoursounds",
-    "name": "98.1 CHFI — Win Tickets to Harry Styles (SeekYourSounds)",
+    "name": "98.1 CHFI, Win Tickets to Harry Styles (SeekYourSounds)",
     "url": "https://www.seekyoursounds.com/contests/win-tickets-to-see-harry-styles-in-toronto",
     "rules_url": "https://www.seekyoursounds.com/contests/win-tickets-to-see-harry-styles-in-toronto",
     "prize_text": "Harry Styles Toronto tickets",
@@ -4447,7 +4447,7 @@
   {
     "id": "c-107",
     "slug": "99-5-virgin-radio-kitchener-harry-styles-tickets",
-    "name": "99.5 Virgin Radio Kitchener — Harry Styles Tickets",
+    "name": "99.5 Virgin Radio Kitchener, Harry Styles Tickets",
     "url": "https://www.virginradio.ca/kitchener/contests/jeff-kp-backstage-ben-harry-styles/",
     "rules_url": "https://www.virginradio.ca/kitchener/contests/jeff-kp-backstage-ben-harry-styles/",
     "prize_text": "Harry Styles tickets (KW market)",
@@ -4486,7 +4486,7 @@
   {
     "id": "c-108",
     "slug": "99-5-virgin-radio-kitchener-pick-the-hits",
-    "name": "99.5 Virgin Radio Kitchener — Pick The Hits",
+    "name": "99.5 Virgin Radio Kitchener, Pick The Hits",
     "url": "https://www.virginradio.ca/kitchener/contests/virgin-radios-pick-the-hits/",
     "rules_url": "https://www.virginradio.ca/kitchener/contests/virgin-radios-pick-the-hits/",
     "prize_text": "Pick The Hits prize (ARV not extracted)",
@@ -4564,7 +4564,7 @@
   {
     "id": "c-inv-2d7fb2599c",
     "slug": "americanmuscle-3-000-store-credit-sweepstakes",
-    "name": "AmericanMuscle — $3,000 Store Credit Sweepstakes",
+    "name": "AmericanMuscle, $3,000 Store Credit Sweepstakes",
     "url": "https://www.americanmuscle.com/am-sweepstakes.html",
     "rules_url": "https://www.americanmuscle.com/am-sweepstakes.html",
     "prize_text": "$3,000 AmericanMuscle store credit",
@@ -4596,7 +4596,7 @@
   {
     "id": "c-inv-4361e2839d",
     "slug": "aosom-halloween-inflatable-decorations",
-    "name": "Aosom — Halloween Inflatable Decorations",
+    "name": "Aosom, Halloween Inflatable Decorations",
     "url": "https://www.aosom.ca/page/contest",
     "rules_url": "https://www.aosom.ca/page/contest",
     "prize_text": "Halloween inflatable decorations (~$59.99)",
@@ -4713,7 +4713,7 @@
   {
     "id": "c-inv-0ae08ea99c",
     "slug": "best-health-magazine-win-the-best-4-winners",
-    "name": "Best Health Magazine — Win The Best (4 winners)",
+    "name": "Best Health Magazine, Win The Best (4 winners)",
     "url": "https://www.besthealthmag.ca/article/win-the-best/",
     "rules_url": "https://www.besthealthmag.ca/article/win-the-best/",
     "prize_text": "Best Health prize packs ×4 (~$500+ pool EST)",
@@ -4784,7 +4784,7 @@
   {
     "id": "c-inv-8fb1d96183",
     "slug": "canadian-red-cross-rewards-250-000-aeroplan-points",
-    "name": "Canadian Red Cross Rewards — 250,000 Aeroplan Points",
+    "name": "Canadian Red Cross Rewards, 250,000 Aeroplan Points",
     "url": "https://www.redcross.ca/rewards/no-purchase-entry",
     "rules_url": "https://www.redcross.ca/rewards/no-purchase-entry",
     "prize_text": "250,000 Aeroplan points (~$9,375 ARV)",
@@ -4862,7 +4862,7 @@
   {
     "id": "c-inv-da5a60c088",
     "slug": "classical-fm-opera-atelier-the-descent-of-orpheus-tickets",
-    "name": "Classical FM Opera Atelier — The Descent of Orpheus Tickets",
+    "name": "Classical FM Opera Atelier, The Descent of Orpheus Tickets",
     "url": "https://m.cmpgn.page/67NdB5",
     "rules_url": "https://m.cmpgn.page/67NdB5",
     "prize_text": "Pair of tickets Opera Atelier Descent of Orpheus (ARV EST ~$200)",
@@ -4938,7 +4938,7 @@
   {
     "id": "c-inv-8c10db6920",
     "slug": "classical-fm-uncorked-wine-soiree-weekend-deerhurst-resort",
-    "name": "Classical FM Uncorked Wine Soiree Weekend — Deerhurst Resort",
+    "name": "Classical FM Uncorked Wine Soiree Weekend, Deerhurst Resort",
     "url": "https://m.cmpgn.page/Tzx67P",
     "rules_url": "https://m.cmpgn.page/Tzx67P",
     "prize_text": "2-night Deerhurst Uncorked weekend + Riedel class/glasses + soiree (ARV EST ~$1,500)",
@@ -5015,7 +5015,7 @@
   {
     "id": "c-inv-6f2b254855",
     "slug": "exclaim-mrg-live-brennan-lee-mulligan-endless-dungeon-tickets",
-    "name": "Exclaim — MRG Live Brennan Lee Mulligan Endless Dungeon Tickets",
+    "name": "Exclaim, MRG Live Brennan Lee Mulligan Endless Dungeon Tickets",
     "url": "https://exclaim.ca/contests/mrg-live-win-tickets-to-the-show-of-your-choice-",
     "rules_url": "https://exclaim.ca/contests/mrg-live-win-tickets-to-the-show-of-your-choice-",
     "prize_text": "Brennan Lee Mulligan Endless Dungeon tickets",
@@ -5172,7 +5172,7 @@
   {
     "id": "c-inv-f344f4a55c",
     "slug": "home-depot-canada-customer-survey-3-000-gift-card",
-    "name": "Home Depot Canada — Customer Survey $3,000 Gift Card",
+    "name": "Home Depot Canada, Customer Survey $3,000 Gift Card",
     "url": "https://survey.medallia.com/?thehomedepot",
     "rules_url": "https://survey.medallia.com/?thehomedepot",
     "prize_text": "$3,000 Home Depot gift card",
@@ -5321,7 +5321,7 @@
   {
     "id": "c-inv-870b23d007",
     "slug": "rexall-tell-rexall-survey-1-000-000-be-well-points",
-    "name": "Rexall — Tell Rexall Survey (1,000,000 BE WELL Points)",
+    "name": "Rexall, Tell Rexall Survey (1,000,000 BE WELL Points)",
     "url": "https://www.tellrexall.ca/",
     "rules_url": "https://www.tellrexall.ca/",
     "prize_text": "1,000,000 BE WELL points (~$1,000 EST)",
@@ -5507,7 +5507,7 @@
   {
     "id": "c-inv-ea8e319c91",
     "slug": "shell-canada-survey-contest-1-000-gift-cards",
-    "name": "Shell Canada — Survey Contest $1,000 Gift Cards",
+    "name": "Shell Canada, Survey Contest $1,000 Gift Cards",
     "url": "https://www.shell.ca/en_ca/drivers/loyalty-and-payment/survey-contest.html",
     "rules_url": "https://www.shell.ca/en_ca/drivers/loyalty-and-payment/survey-contest.html",
     "prize_text": "$1,000 in Shell gift cards",
@@ -5580,7 +5580,7 @@
   {
     "id": "c-inv-9eef52159c",
     "slug": "xbox-canada-series-x-games-gift-cards-gleam",
-    "name": "Xbox Canada — Series X + Games + Gift Cards (Gleam)",
+    "name": "Xbox Canada, Series X + Games + Gift Cards (Gleam)",
     "url": "https://gleam.io/8Hy1F/-win-xbox-series-x-consolegames-gift-cards-and-more",
     "rules_url": "https://gleam.io/8Hy1F/-win-xbox-series-x-consolegames-gift-cards-and-more",
     "prize_text": "Xbox Series X + games + gift cards",
@@ -5850,7 +5850,7 @@
   {
     "id": "c-inv-2d1cc4cd1a",
     "slug": "boston-pizza-kids-paw-patrol-dino-movie-2-grand-20-packs",
-    "name": "Boston Pizza Kids — PAW Patrol Dino Movie (2 grand + 20 packs)",
+    "name": "Boston Pizza Kids, PAW Patrol Dino Movie (2 grand + 20 packs)",
     "url": "https://kidscontest.bostonpizza.com/",
     "rules_url": "https://kidscontest.bostonpizza.com/",
     "prize_text": "2× private screening (~$3,120) + 20× ($150 BP GC + toy pack)",
@@ -5889,7 +5889,7 @@
   {
     "id": "c-inv-d0bd0dea84",
     "slug": "budweiser-bud-light-blue-jays-home-run-getaway",
-    "name": "Budweiser & Bud Light — Blue Jays Home Run Getaway",
+    "name": "Budweiser & Bud Light, Blue Jays Home Run Getaway",
     "url": "https://mlb.witcontests.com/bluejays/sweepstakes/win/budweiser-and-bud-light-home-r-260622",
     "rules_url": "https://mlb.witcontests.com/bluejays/sweepstakes/win/budweiser-and-bud-light-home-r-260622",
     "prize_text": "Blue Jays Home Run getaway trip",
@@ -5966,7 +5966,7 @@
   {
     "id": "c-inv-d001c5c164",
     "slug": "ctv-atlantic-live-at-5-scotiabank-prize",
-    "name": "CTV Atlantic — Live at 5 Scotiabank Prize",
+    "name": "CTV Atlantic, Live at 5 Scotiabank Prize",
     "url": "https://www.contestscoop.com/ctv-atlantic-contests/",
     "rules_url": "https://www.contestscoop.com/ctv-atlantic-contests/",
     "prize_text": "Scotiabank prize package (ARV not extracted)",
@@ -6004,7 +6004,7 @@
   {
     "id": "c-inv-c3a4325bc9",
     "slug": "ctv-the-good-stuff-kitchen-party-giveaway-ig",
-    "name": "CTV The Good Stuff — Kitchen Party Giveaway (IG)",
+    "name": "CTV The Good Stuff, Kitchen Party Giveaway (IG)",
     "url": "https://more.ctv.ca/shows/the-good-stuff-with-mary-berg/contests/2026/the-kitchen-party-giveaway/",
     "rules_url": "https://more.ctv.ca/shows/the-good-stuff-with-mary-berg/contests/2026/the-kitchen-party-giveaway/",
     "prize_text": "Kitchen Party pack $914.96 (Cuisipro 10pc + T-Fal AF + HB coffee + Larch Wood + serving dish)",
@@ -6043,7 +6043,7 @@
   {
     "id": "c-inv-708696bd6e",
     "slug": "cake-beauty-hair-body-mist-collection-3-winners",
-    "name": "Cake Beauty — Hair & Body Mist Collection (3 winners)",
+    "name": "Cake Beauty, Hair & Body Mist Collection (3 winners)",
     "url": "https://www.canadianfreestuff.com/cake-beauty-canada-contest/",
     "rules_url": "https://www.canadianfreestuff.com/cake-beauty-canada-contest/",
     "prize_text": "3× Cake Beauty Hair & Body Mist collections (4 mists each)",
@@ -6121,7 +6121,7 @@
   {
     "id": "c-inv-1cb2a926e6",
     "slug": "cayman-islands-tourism-win-a-trip-2026",
-    "name": "Cayman Islands Tourism — Win a Trip 2026",
+    "name": "Cayman Islands Tourism, Win a Trip 2026",
     "url": "https://www.visitcaymanislands.com/en-ca/promotions-hy3j25b7/win-a-trip-contest-2026",
     "rules_url": "https://www.visitcaymanislands.com/en-ca/promotions-hy3j25b7/win-a-trip-contest-2026",
     "prize_text": "1-week Cayman Islands trip (ARV not extracted)",
@@ -6153,13 +6153,13 @@
     "soft_field": false,
     "source": "handoff_inventory",
     "new_live": true,
-    "eligibility_summary": "Canada (tourism promo — confirm provinces)",
+    "eligibility_summary": "Canada (tourism promo, confirm provinces)",
     "exclusive": false
   },
   {
     "id": "c-inv-a649619e9f",
     "slug": "chiquita-canada-travel-kits-100-winners-ig",
-    "name": "Chiquita Canada — Travel Kits (100 winners, IG)",
+    "name": "Chiquita Canada, Travel Kits (100 winners, IG)",
     "url": "https://www.instagram.com/p/DdBvw00CvEr/",
     "rules_url": "https://www.instagram.com/p/DdBvw00CvEr/",
     "prize_text": "1 of 100 Chiquita Travel Kits",
@@ -6198,7 +6198,7 @@
   {
     "id": "c-inv-7940ed34e5",
     "slug": "cineplex-voice-of-the-guest-free-movies-for-a-year",
-    "name": "Cineplex Voice of the Guest — Free Movies for a Year",
+    "name": "Cineplex Voice of the Guest, Free Movies for a Year",
     "url": "https://www.cineplexlistens.com/",
     "rules_url": "https://www.cineplexlistens.com/",
     "prize_text": "1 Cineplex Premiere Card per month (~$7,300 ARV; winner + 1 guest general admission for 1 year; 12 prizes year)",
@@ -6239,7 +6239,7 @@
   {
     "id": "c-inv-96a8267c7d",
     "slug": "circle-k-rock-paper-prizes-npe-daily-25-000-grand",
-    "name": "Circle K — Rock Paper Prizes NPE (daily / $25,000 grand)",
+    "name": "Circle K, Rock Paper Prizes NPE (daily / $25,000 grand)",
     "url": "https://games.circlek.com/ca/rock-paper-prizes/npe",
     "rules_url": "https://games.circlek.com/ca/rock-paper-prizes/npe",
     "prize_text": "$25,000 grand + secondary Circle K prizes (pool TBD)",
@@ -6585,7 +6585,7 @@
   {
     "id": "c-inv-feb78bb9ec",
     "slug": "gleam-win-a-ps5-gta-6-ultimate-edition-contestcanada",
-    "name": "Gleam — Win a PS5 + GTA 6 Ultimate Edition (ContestCanada)",
+    "name": "Gleam, Win a PS5 + GTA 6 Ultimate Edition (ContestCanada)",
     "url": "https://gleam.io/kRzkq/win-a-ps5-gta-6-ultimate-edition",
     "rules_url": "https://gleam.io/kRzkq/win-a-ps5-gta-6-ultimate-edition",
     "prize_text": "Sony PS5 (~$750) + GTA 6 Ultimate",
@@ -6617,7 +6617,7 @@
     "soft_field": false,
     "source": "handoff_inventory",
     "new_live": true,
-    "eligibility_summary": "CA_ELIGIBLE_US — verify Gleam geo; ContestCanada listed Sep 13",
+    "eligibility_summary": "CA_ELIGIBLE_US, verify Gleam geo; ContestCanada listed Sep 13",
     "exclusive": false
   },
   {
@@ -6656,7 +6656,7 @@
   {
     "id": "c-inv-43da61cbf1",
     "slug": "hamilton-beach-digital-air-fryer-cfs-refresh",
-    "name": "Hamilton Beach — Digital Air Fryer (CFS refresh)",
+    "name": "Hamilton Beach, Digital Air Fryer (CFS refresh)",
     "url": "https://www.canadianfreestuff.com/hamilton-beach-canada-contest/",
     "rules_url": "https://www.canadianfreestuff.com/hamilton-beach-canada-contest/",
     "prize_text": "Hamilton Beach Digital Air Fryer",
@@ -6694,7 +6694,7 @@
   {
     "id": "c-inv-a08c58d888",
     "slug": "haribo-canada-apple-ipad-prize-pack-ig",
-    "name": "Haribo Canada — Apple iPad & Prize Pack (IG)",
+    "name": "Haribo Canada, Apple iPad & Prize Pack (IG)",
     "url": "https://www.instagram.com/haribocanada/reel/Dct__KHy12T/",
     "rules_url": "https://www.instagram.com/haribocanada/reel/Dct__KHy12T/",
     "prize_text": "Apple iPad & Haribo prize pack (~$890)",
@@ -6922,7 +6922,7 @@
   {
     "id": "c-inv-1a763637af",
     "slug": "linen-chest-harmony-3-piece-salad-set-149",
-    "name": "Linen Chest — Harmony 3-Piece Salad Set ($149)",
+    "name": "Linen Chest, Harmony 3-Piece Salad Set ($149)",
     "url": "https://www.canadianfreestuff.com/linen-chest-canada-contest/",
     "rules_url": "https://www.canadianfreestuff.com/linen-chest-canada-contest/",
     "prize_text": "Harmony 3-Piece Salad Set (~$149)",
@@ -7038,7 +7038,7 @@
   {
     "id": "c-inv-f3432dd2cd",
     "slug": "mommy-connections-pampers-swaddlers-6-month-supply",
-    "name": "Mommy Connections — Pampers Swaddlers 6-Month Supply",
+    "name": "Mommy Connections, Pampers Swaddlers 6-Month Supply",
     "url": "https://www.canadiansavers.ca/contests-canada/pampers-canada/",
     "rules_url": "https://www.canadiansavers.ca/contests-canada/pampers-canada/",
     "prize_text": "6-month Pampers Swaddlers supply (~$600); winner picks size",
@@ -7344,7 +7344,7 @@
   {
     "id": "c-inv-b710cb1351",
     "slug": "playojo-canada-60-amazon-voucher",
-    "name": "PlayOJO Canada — $60 Amazon Voucher",
+    "name": "PlayOJO Canada, $60 Amazon Voucher",
     "url": "https://www.contestscoop.com/playojocanada-contest/",
     "rules_url": "https://www.contestscoop.com/playojocanada-contest/",
     "prize_text": "$60 Amazon voucher",
@@ -7377,13 +7377,13 @@
     "soft_field": false,
     "source": "handoff_inventory",
     "new_live": true,
-    "eligibility_summary": "Canada (gambling-site promo — 19+/21+ likely; confirm rules)",
+    "eligibility_summary": "Canada (gambling-site promo, 19+/21+ likely; confirm rules)",
     "exclusive": false
   },
   {
     "id": "c-inv-54bd0052d2",
     "slug": "princess-auto-200-gc-collector-hat-cfs-refresh",
-    "name": "Princess Auto — $200 GC & Collector Hat (CFS refresh)",
+    "name": "Princess Auto, $200 GC & Collector Hat (CFS refresh)",
     "url": "https://www.canadianfreestuff.com/princess-auto-canada-contest/",
     "rules_url": "https://www.canadianfreestuff.com/princess-auto-canada-contest/",
     "prize_text": "$200 Princess Auto gift card + collector hat",
@@ -7492,7 +7492,7 @@
   {
     "id": "c-inv-2756787f59",
     "slug": "sobeys-mysobeys-customer-survey-500-gc",
-    "name": "Sobeys — MySobeys Customer Survey $500 GC",
+    "name": "Sobeys, MySobeys Customer Survey $500 GC",
     "url": "http://sobeys.com/MySobeys",
     "rules_url": "http://sobeys.com/MySobeys",
     "prize_text": "$500 Sobeys gift card",
@@ -7531,7 +7531,7 @@
   {
     "id": "c-inv-47a72d60c4",
     "slug": "staples-canada-remarkable-paper-pro-tablet-bundle-ig",
-    "name": "Staples Canada — reMarkable Paper Pro Tablet Bundle (IG)",
+    "name": "Staples Canada, reMarkable Paper Pro Tablet Bundle (IG)",
     "url": "https://www.canadianfreestuff.com/staples-canada-contest/",
     "rules_url": "https://www.canadianfreestuff.com/staples-canada-contest/",
     "prize_text": "reMarkable Paper Pro Tablet Bundle (~$1,099.99)",
@@ -7609,7 +7609,7 @@
   {
     "id": "c-inv-7ca6f43aff",
     "slug": "telus-grey-cup-113-trip-sports-contests-hub",
-    "name": "TELUS — Grey Cup 113 Trip / Sports Contests Hub",
+    "name": "TELUS, Grey Cup 113 Trip / Sports Contests Hub",
     "url": "https://www.telus.com/en/social-impact/sports-sponsorships/greycup",
     "rules_url": "https://www.telus.com/en/social-impact/sports-sponsorships/greycup",
     "prize_text": "Grey Cup trip and/or related sports prizes",
@@ -7647,7 +7647,7 @@
   {
     "id": "c-inv-ea25d98a35",
     "slug": "take-me-outside-student-banff-video-contest",
-    "name": "Take Me Outside — Student Banff Video Contest",
+    "name": "Take Me Outside, Student Banff Video Contest",
     "url": "https://takemeoutside.ca/student-video-contest/?tab=submit-your-video",
     "rules_url": "https://takemeoutside.ca/student-video-contest/?tab=submit-your-video",
     "prize_text": "2-night Banff trip w/ flights & accommodations (~$3,000)",
@@ -7673,13 +7673,13 @@
     "soft_field": false,
     "source": "handoff_inventory",
     "new_live": true,
-    "eligibility_summary": "Canada students (video contest — confirm age/school rules)",
+    "eligibility_summary": "Canada students (video contest, confirm age/school rules)",
     "exclusive": false
   },
   {
     "id": "c-inv-334fccc1c6",
     "slug": "the-brick-shaquille-o-neal-home-sofa-sectional-3-winners",
-    "name": "The Brick — Shaquille O'Neal Home Sofa/Sectional (3 winners)",
+    "name": "The Brick, Shaquille O'Neal Home Sofa/Sectional (3 winners)",
     "url": "https://www.canadiansavers.ca/contests-canada/the-brick-warehouse/",
     "rules_url": "https://www.canadiansavers.ca/contests-canada/the-brick-warehouse/",
     "prize_text": "3 × Shaq Home sofa/sectional ($2,399.95–$6,599.97 each)",
@@ -7750,7 +7750,7 @@
   {
     "id": "c-inv-b83bda9c17",
     "slug": "van-houtte-npn-essay-path-text-claim",
-    "name": "Van Houtte NPN Essay Path — text-claim",
+    "name": "Van Houtte NPN Essay Path, text-claim",
     "url": "https://www.vanhouttecontests.ca/text-claim?lang=en",
     "rules_url": "https://www.vanhouttecontests.ca/text-claim?lang=en",
     "prize_text": "Shares $10k + 10× coffee-year pool",
@@ -7791,7 +7791,7 @@
   {
     "id": "c-inv-d8e5a4d531",
     "slug": "van-houtte-national-10-000-or-free-coffee-for-a-year",
-    "name": "Van Houtte National — $10,000 or Free Coffee for a Year",
+    "name": "Van Houtte National, $10,000 or Free Coffee for a Year",
     "url": "https://www.vanhouttecontests.ca/?lang=en",
     "rules_url": "https://www.vanhouttecontests.ca/?lang=en",
     "prize_text": "1×$10,000 cash + 10× 1-year Van Houtte K-Cup (~$200+ each)",
@@ -7872,7 +7872,7 @@
   {
     "id": "c-inv-907f2c1771",
     "slug": "win-a-trip-to-chile-7-day-vacation-for-two-scoop-hub",
-    "name": "Win a Trip to Chile — 7-Day Vacation for Two (Scoop hub)",
+    "name": "Win a Trip to Chile, 7-Day Vacation for Two (Scoop hub)",
     "url": "https://www.contestscoop.com/win-a-trip-to-chile/",
     "rules_url": "https://www.contestscoop.com/win-a-trip-to-chile/",
     "prize_text": "7-day Chile vacation for 2",
@@ -7951,7 +7951,7 @@
   {
     "id": "c-inv-3b1a3a7f0e",
     "slug": "102-1-the-edge-name-the-narrator-with-audible",
-    "name": "102.1 the Edge — Name the Narrator with Audible",
+    "name": "102.1 the Edge, Name the Narrator with Audible",
     "url": "https://edge.ca/contest/133876/name-the-narrator-with-audible/",
     "rules_url": "https://edge.ca/contest/133876/name-the-narrator-with-audible/",
     "prize_text": "Audible / Edge prize pack (ARV not extracted)",
@@ -7989,7 +7989,7 @@
   {
     "id": "c-inv-e3c8eefc64",
     "slug": "102-7-the-peak-bahamas-tickets-commodore",
-    "name": "102.7 The Peak — Bahamas Tickets (Commodore)",
+    "name": "102.7 The Peak, Bahamas Tickets (Commodore)",
     "url": "https://www.thepeak.fm/contest/59573",
     "rules_url": "https://www.thepeak.fm/contest/59573",
     "prize_text": "Pair of Bahamas tickets (venue/date on page)",
@@ -8178,7 +8178,7 @@
   {
     "id": "c-inv-562c4b4dd7",
     "slug": "cfox-name-the-narrator-with-audible-jeremy-baker",
-    "name": "CFOX — Name the Narrator with Audible (Jeremy Baker)",
+    "name": "CFOX, Name the Narrator with Audible (Jeremy Baker)",
     "url": "https://cfox.com/contest/35893/name-the-narrator-with-audible-on-the-jeremy-baker-experience/",
     "rules_url": "https://cfox.com/contest/35893/name-the-narrator-with-audible-on-the-jeremy-baker-experience/",
     "prize_text": "Audible / CFOX prize pack",
@@ -8637,7 +8637,7 @@
   {
     "id": "c-inv-1a15c464ff",
     "slug": "edmonton-s-best-hotels-canadian-finals-rodeo-tickets-enrich",
-    "name": "Edmonton's Best Hotels — Canadian Finals Rodeo Tickets Enrich",
+    "name": "Edmonton's Best Hotels, Canadian Finals Rodeo Tickets Enrich",
     "url": "https://www.contestscoop.com/edmontonsbesthotels-contest/",
     "rules_url": "https://www.contestscoop.com/edmontonsbesthotels-contest/",
     "prize_text": "Tickets to Canadian Finals Rodeo",
@@ -9172,7 +9172,7 @@
     "name": "Honda $10K Your Way Store Credit",
     "url": "https://hondapromotions.ca/TT",
     "rules_url": "https://hondapromotions.ca/TT",
-    "prize_text": "$10,000 CAD Honda dealer store credit (power equipment/marine/moto — not automotive)",
+    "prize_text": "$10,000 CAD Honda dealer store credit (power equipment/marine/moto, not automotive)",
     "prize_tiers": [
       {
         "n": 1,
@@ -9361,7 +9361,7 @@
   {
     "id": "c-inv-8ba42b69f2",
     "slug": "q107-toronto-name-the-narrator-with-fearless-fred",
-    "name": "Q107 Toronto — Name the Narrator with Fearless Fred",
+    "name": "Q107 Toronto, Name the Narrator with Fearless Fred",
     "url": "https://q107.com/contest/37075/name-the-narrator-with-fearless-fred/",
     "rules_url": "https://q107.com/contest/37075/name-the-narrator-with-fearless-fred/",
     "prize_text": "Narrator contest prize pack (ARV not extracted)",
@@ -9477,7 +9477,7 @@
   {
     "id": "c-inv-00dc5878b7",
     "slug": "the-bear-rocks-theory-of-a-deadman-tickets",
-    "name": "The Bear Rocks — Theory of a Deadman Tickets",
+    "name": "The Bear Rocks, Theory of a Deadman Tickets",
     "url": "https://www.thebearrocks.com/contests/win-tickets-to-theory-of-a-deadman/",
     "rules_url": "https://www.thebearrocks.com/contests/win-tickets-to-theory-of-a-deadman/",
     "prize_text": "Theory of a Deadman tickets",
@@ -9592,7 +9592,7 @@
   {
     "id": "c-inv-a4394388b3",
     "slug": "102-1-the-edge-25-000-upgrade",
-    "name": "102.1 the Edge — $25,000 Upgrade",
+    "name": "102.1 the Edge, $25,000 Upgrade",
     "url": "https://edge.ca/contest/133712/the-edges-25000-upgrade-2/",
     "rules_url": "https://edge.ca/contest/133712/the-edges-25000-upgrade-2/",
     "prize_text": "$25,000 cash upgrade",
@@ -9668,7 +9668,7 @@
   {
     "id": "c-inv-20bc285fdd",
     "slug": "98-1-chfi-100-olg-free-play",
-    "name": "98.1 CHFI — $100 OLG Free Play",
+    "name": "98.1 CHFI, $100 OLG Free Play",
     "url": "https://www.chfi.com/contests/win-olg",
     "rules_url": "https://www.chfi.com/contests/win-olg",
     "prize_text": "$100 OLG Free Play (count unknown)",
@@ -9706,7 +9706,7 @@
   {
     "id": "c-inv-d11e0334a6",
     "slug": "98-1-chfi-can-t-beat-gurdeep-100",
-    "name": "98.1 CHFI — Can't Beat Gurdeep ($100)",
+    "name": "98.1 CHFI, Can't Beat Gurdeep ($100)",
     "url": "https://www.seekyoursounds.com/contests/win-100-of-gurdeeps-money/",
     "rules_url": "https://www.seekyoursounds.com/contests/win-100-of-gurdeeps-money/",
     "prize_text": "$100 cash weekday (count unknown)",
@@ -9783,7 +9783,7 @@
   {
     "id": "c-inv-da829a82d0",
     "slug": "99-9-virgin-radio-toronto-100-olg-voucher",
-    "name": "99.9 Virgin Radio Toronto — $100 OLG Voucher",
+    "name": "99.9 Virgin Radio Toronto, $100 OLG Voucher",
     "url": "https://www.virginradio.ca/toronto/contests/100-olg-voucher/",
     "rules_url": "https://www.virginradio.ca/toronto/contests/100-olg-voucher/",
     "prize_text": "$100 OLG voucher (count unknown)",
@@ -9821,7 +9821,7 @@
   {
     "id": "c-inv-c1cb0ea2d0",
     "slug": "99-9-virgin-radio-toronto-2k-daily-hookup",
-    "name": "99.9 Virgin Radio Toronto — 2K Daily Hookup",
+    "name": "99.9 Virgin Radio Toronto, 2K Daily Hookup",
     "url": "https://www.virginradio.ca/toronto/contests/999-virgin-radios-2k-daily-hookup/",
     "rules_url": "https://www.virginradio.ca/toronto/contests/999-virgin-radios-2k-daily-hookup/",
     "prize_text": "$2,000 Daily Hookup (remaining prize count unknown)",
@@ -9853,7 +9853,7 @@
   {
     "id": "c-inv-1a3a2008d8",
     "slug": "99-9-virgin-radio-toronto-canada-s-wonderland-halloween-haunt",
-    "name": "99.9 Virgin Radio Toronto — Canada's Wonderland Halloween Haunt",
+    "name": "99.9 Virgin Radio Toronto, Canada's Wonderland Halloween Haunt",
     "url": "https://www.virginradio.ca/toronto/contests/canadas-wonderland-halloween-haunt/",
     "rules_url": "https://www.virginradio.ca/toronto/contests/canadas-wonderland-halloween-haunt/",
     "prize_text": "Halloween Haunt admission prize(s) ~$200 ARV each (count unknown)",
@@ -9891,7 +9891,7 @@
   {
     "id": "c-inv-e62a539426",
     "slug": "99-9-virgin-radio-toronto-charli-xcx-tickets",
-    "name": "99.9 Virgin Radio Toronto — Charli XCX Tickets",
+    "name": "99.9 Virgin Radio Toronto, Charli XCX Tickets",
     "url": "https://www.virginradio.ca/toronto/contests/charlie-xcx-tickets/",
     "rules_url": "https://www.virginradio.ca/toronto/contests/charlie-xcx-tickets/",
     "prize_text": "Charli XCX tickets (ARV/count not extracted)",
@@ -9929,7 +9929,7 @@
   {
     "id": "c-inv-ff1ccd530b",
     "slug": "99-9-virgin-radio-toronto-harry-styles-tickets",
-    "name": "99.9 Virgin Radio Toronto — Harry Styles Tickets",
+    "name": "99.9 Virgin Radio Toronto, Harry Styles Tickets",
     "url": "https://www.virginradio.ca/toronto/contests/harry-styles-tickets/",
     "rules_url": "https://www.virginradio.ca/toronto/contests/harry-styles-tickets/",
     "prize_text": "Harry Styles tickets (ARV/count not extracted)",
@@ -9967,10 +9967,10 @@
   {
     "id": "c-inv-6af9f36067",
     "slug": "99-9-virgin-radio-toronto-pick-the-hits",
-    "name": "99.9 Virgin Radio Toronto — Pick The Hits",
+    "name": "99.9 Virgin Radio Toronto, Pick The Hits",
     "url": "https://www.virginradio.ca/toronto/contests/virgin-radios-pick-the-hits-2/",
     "rules_url": "https://www.virginradio.ca/toronto/contests/virgin-radios-pick-the-hits-2/",
-    "prize_text": "Pick The Hits prize (not extracted — unknown)",
+    "prize_text": "Pick The Hits prize (not extracted, unknown)",
     "prize_tiers": [
       {
         "n": 1,
@@ -10043,7 +10043,7 @@
   {
     "id": "c-inv-09e95a57e8",
     "slug": "cfox-vancouver-25-000-upgrade",
-    "name": "CFOX Vancouver — $25,000 Upgrade",
+    "name": "CFOX Vancouver, $25,000 Upgrade",
     "url": "https://www.contestscoop.com/cfox-contests/",
     "rules_url": "https://www.contestscoop.com/cfox-contests/",
     "prize_text": "$25,000 Upgrade",
@@ -10121,7 +10121,7 @@
   {
     "id": "c-inv-c4ff0a007f",
     "slug": "castanet-kamloops-1-000-september-classifieds-giveaway",
-    "name": "Castanet Kamloops — $1,000 September Classifieds Giveaway",
+    "name": "Castanet Kamloops, $1,000 September Classifieds Giveaway",
     "url": "https://www.castanetkamloops.net/news/Kamloops/628650/Castanet-Kamloops-launches-1000-September-give",
     "rules_url": "https://www.castanetkamloops.net/news/Kamloops/628650/Castanet-Kamloops-launches-1000-September-give",
     "prize_text": "$1,000 cash to Castanet Classifieds user",
@@ -10274,7 +10274,7 @@
     "name": "Indie88 Toronto Daily Deposit $1,000",
     "url": "https://www.indie88.com/2026/09/13/indie88s-daily-deposit/",
     "rules_url": "https://www.indie88.com/2026/09/13/indie88s-daily-deposit/",
-    "prize_text": "$1,000 cash per day (remaining prize count unknown — do not invent)",
+    "prize_text": "$1,000 cash per day (remaining prize count unknown, do not invent)",
     "prize_tiers": [],
     "prize_pool_cad": 0.0,
     "region": "other",
@@ -10303,7 +10303,7 @@
   {
     "id": "c-inv-c3a4a52fc2",
     "slug": "indie88-harry-styles-tickets-carlin-jackie-adam",
-    "name": "Indie88 — Harry Styles Tickets (Carlin & Jackie / Adam)",
+    "name": "Indie88, Harry Styles Tickets (Carlin & Jackie / Adam)",
     "url": "https://www.indie88.com/2026/09/13/win-tickets-to-harry-styles-with-carlin-jackie-and-adam",
     "rules_url": "https://www.indie88.com/2026/09/13/win-tickets-to-harry-styles-with-carlin-jackie-and-adam",
     "prize_text": "Harry Styles ticket pair (ARV EST ~$400)",
@@ -10382,7 +10382,7 @@
   {
     "id": "c-inv-9f8f6788a3",
     "slug": "jean-coutu-nhl-p-g-all-star-trip-qc-moi-members",
-    "name": "Jean Coutu — NHL P&G All-Star Trip (QC Moi members)",
+    "name": "Jean Coutu, NHL P&G All-Star Trip (QC Moi members)",
     "url": "https://www.jeancoutu.com/en/shop/contest/nhl-pg",
     "rules_url": "https://www.jeancoutu.com/en/shop/contest/nhl-pg",
     "prize_text": "NHL All-Star Weekend trip for 2 (~$16,821)",
@@ -10422,7 +10422,7 @@
   {
     "id": "c-inv-dc607eeae3",
     "slug": "kiss-91-7-edmonton-contestscoop-hub-enrich",
-    "name": "KiSS 91.7 Edmonton — ContestScoop Hub Enrich",
+    "name": "KiSS 91.7 Edmonton, ContestScoop Hub Enrich",
     "url": "https://www.contestscoop.com/kiss-91-7-edmonton-radio-contests/",
     "rules_url": "https://www.contestscoop.com/kiss-91-7-edmonton-radio-contests/",
     "prize_text": "KiSS Edmonton radio prizes (varies)",
@@ -10460,7 +10460,7 @@
   {
     "id": "c-inv-36a483309b",
     "slug": "move-ottawa-olg-lotto-max-giveaways",
-    "name": "MOVE Ottawa — OLG LOTTO Max Giveaways",
+    "name": "MOVE Ottawa, OLG LOTTO Max Giveaways",
     "url": "https://www.moveradio.ca/ottawa/contests/olg-lotto-max-giveaways/",
     "rules_url": "https://www.moveradio.ca/ottawa/contests/olg-lotto-max-giveaways/",
     "prize_text": "OLG LOTTO Max related prizes (ARV varies)",
@@ -10498,7 +10498,7 @@
   {
     "id": "c-inv-c9244f2d5f",
     "slug": "move-ottawa-sophie-jeff-1-000-minute-office-takeover",
-    "name": "MOVE Ottawa — Sophie & Jeff $1,000 Minute Office Takeover",
+    "name": "MOVE Ottawa, Sophie & Jeff $1,000 Minute Office Takeover",
     "url": "https://www.moveradio.ca/ottawa/contests/sophie-jeffs-1000-minute-office-takeover/",
     "rules_url": "https://www.moveradio.ca/ottawa/contests/sophie-jeffs-1000-minute-office-takeover/",
     "prize_text": "$1,000 Minute Office Takeover (count/close unknown)",
@@ -10609,7 +10609,7 @@
   {
     "id": "c-inv-7d71385125",
     "slug": "pure-country-regina-hit-makers-contest",
-    "name": "Pure Country Regina — Hit Makers Contest",
+    "name": "Pure Country Regina, Hit Makers Contest",
     "url": "https://www.purecountry.ca/regina/contests/pure-country-hit-makers",
     "rules_url": "https://www.purecountry.ca/regina/contests/pure-country-hit-makers",
     "prize_text": "Hit Makers prize (ARV not extracted)",
@@ -10685,7 +10685,7 @@
   {
     "id": "c-inv-5839f90b03",
     "slug": "rock-101-vancouver-25-000-cash-upgrade",
-    "name": "Rock 101 Vancouver — $25,000 Cash Upgrade",
+    "name": "Rock 101 Vancouver, $25,000 Cash Upgrade",
     "url": "https://www.contestscoop.com/rock101-com-contests-vancouver/",
     "rules_url": "https://www.contestscoop.com/rock101-com-contests-vancouver/",
     "prize_text": "$25,000 cash upgrade",
@@ -10723,7 +10723,7 @@
   {
     "id": "c-inv-bd4ef41ac9",
     "slug": "rock-95-100-000-cash-prizes-pool",
-    "name": "Rock 95 — $100,000 Cash Prizes Pool",
+    "name": "Rock 95, $100,000 Cash Prizes Pool",
     "url": "https://www.contestscoop.com/rock-95-contests/",
     "rules_url": "https://www.contestscoop.com/rock-95-contests/",
     "prize_text": "Up to $100,000 cash prize pool (radio)",
@@ -10761,7 +10761,7 @@
   {
     "id": "c-inv-1590d80eaf",
     "slug": "sonic-102-9-40-000-mystery-word",
-    "name": "SONiC 102.9 — $40,000 Mystery Word",
+    "name": "SONiC 102.9, $40,000 Mystery Word",
     "url": "https://www.contestscoop.com/sonic-102-9-edmonton-radio-contests/",
     "rules_url": "https://www.contestscoop.com/sonic-102-9-edmonton-radio-contests/",
     "prize_text": "$40,000 Mystery Word",
@@ -10879,7 +10879,7 @@
     "name": "Softsoap Escapes Hawaii (NPN PIN form)",
     "url": "https://softsoapcontest.ca/npn-entry",
     "rules_url": "https://softsoapcontest.ca/npn-entry",
-    "prize_text": "Hawaii trip for 2 (~$10,000 CAD) — flights + 5 nights + spending money",
+    "prize_text": "Hawaii trip for 2 (~$10,000 CAD), flights + 5 nights + spending money",
     "prize_tiers": [
       {
         "n": 1,
@@ -10917,10 +10917,10 @@
   {
     "id": "c-inv-840e18be90",
     "slug": "twisted-tea-super-sagamie-twist-ton-match-nfl-2027-qc",
-    "name": "Twisted Tea Super Sagamie — Twist ton match NFL 2027 (QC)",
+    "name": "Twisted Tea Super Sagamie, Twist ton match NFL 2027 (QC)",
     "url": "https://supersagamie.com/wp-content/uploads/2026/09/Reglements-TWIST-TON-MATCH-AVEC-TWISTED-TEA.pdf",
     "rules_url": "https://supersagamie.com/wp-content/uploads/2026/09/Reglements-TWIST-TON-MATCH-AVEC-TWISTED-TEA.pdf",
-    "prize_text": "Trip to winner's choice 2027 NFL game — flights, hotel, tickets (~$10,000)",
+    "prize_text": "Trip to winner's choice 2027 NFL game, flights, hotel, tickets (~$10,000)",
     "prize_tiers": [
       {
         "n": 1,
@@ -10994,7 +10994,7 @@
   {
     "id": "c-inv-b63ebd5d0f",
     "slug": "virgin-radio-calgary-20-000-lifemaxx-contest",
-    "name": "Virgin Radio Calgary — $20,000 LifeMaxx Contest",
+    "name": "Virgin Radio Calgary, $20,000 LifeMaxx Contest",
     "url": "https://www.virginradio.ca/calgary/contests/20000-lifemaxx-contest/",
     "rules_url": "https://www.virginradio.ca/calgary/contests/20000-lifemaxx-contest/",
     "prize_text": "$20,000 LifeMaxx cash",
@@ -11673,7 +11673,7 @@
     "soft_field": false,
     "source": "handoff_inventory",
     "new_live": false,
-    "eligibility_summary": "Canada (weekly; 123Form — box IP may be geo-blocked)",
+    "eligibility_summary": "Canada (weekly; 123Form, box IP may be geo-blocked)",
     "exclusive": false
   },
   {
@@ -11904,7 +11904,7 @@
     "soft_field": false,
     "source": "handoff_inventory",
     "new_live": false,
-    "eligibility_summary": "Canada (weekly; 123Form — box IP may be geo-blocked)",
+    "eligibility_summary": "Canada (weekly; 123Form, box IP may be geo-blocked)",
     "exclusive": false
   },
   {
@@ -12057,7 +12057,7 @@
   {
     "id": "c-inv-03daba0ebb",
     "slug": "flyers-online-active-grocery-gc-contests-hub",
-    "name": "Flyers-Online — Active Grocery GC Contests Hub",
+    "name": "Flyers-Online, Active Grocery GC Contests Hub",
     "url": "https://www.flyers-on-line.com/web-contests/",
     "rules_url": "https://www.flyers-on-line.com/web-contests/",
     "prize_text": "Grocery gift cards (ended batch)",
@@ -12173,10 +12173,10 @@
   {
     "id": "c-inv-da755de8fb",
     "slug": "kitkat-nhl-heritage-classic-sms-2fa-required-at-registration-excluded",
-    "name": "KitKat NHL Heritage Classic** |  | **SMS 2FA required** at registration — excluded.",
+    "name": "KitKat NHL Heritage Classic** |  | **SMS 2FA required** at registration, excluded.",
     "url": "https://breaklikeachampen.snipp.us/",
     "rules_url": "https://breaklikeachampen.snipp.us/",
-    "prize_text": "KitKat NHL Heritage Classic** |  | **SMS 2FA required** at registration — excluded.",
+    "prize_text": "KitKat NHL Heritage Classic** |  | **SMS 2FA required** at registration, excluded.",
     "prize_tiers": [
       {
         "n": 1,
@@ -12210,7 +12210,7 @@
   {
     "id": "c-inv-5aeab22cbb",
     "slug": "kitchen-stuff-plus-300-gift-card-social-contest",
-    "name": "Kitchen Stuff Plus — $300 Gift Card (Social Contest)",
+    "name": "Kitchen Stuff Plus, $300 Gift Card (Social Contest)",
     "url": "https://www.kitchenstuffplus.com/enter-to-win-social-contest",
     "rules_url": "https://www.kitchenstuffplus.com/enter-to-win-social-contest",
     "prize_text": "$300 Kitchen Stuff Plus gift card",
@@ -12437,7 +12437,7 @@
   {
     "id": "c-inv-2ff06ca446",
     "slug": "reitmans-mccord-c-line-in-dior-contest-hub",
-    "name": "Reitmans × McCord — Céline in Dior Contest (hub)",
+    "name": "Reitmans × McCord, Céline in Dior Contest (hub)",
     "url": "https://www.musee-mccord-stewart.ca/en/contest-celine-in-dior-reitmans/",
     "rules_url": "https://www.musee-mccord-stewart.ca/en/contest-celine-in-dior-reitmans/",
     "prize_text": "Reitmans / Céline in Dior prize",

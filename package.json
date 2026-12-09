@@ -13,6 +13,7 @@
     "worker:dry": "DRY_RUN=1 node scripts/fulfill-worker.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.8.2",
     "express": "^5.2.1",
     "lucide-react": "^1.84.0",

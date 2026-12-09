@@ -49,15 +49,15 @@ export function ShareButton({
       </button>
       {hint && !status ? (
         <span className="max-w-xs text-[11px] leading-snug text-slate-500">
-          Free contests · optional assist · peer link only — no cash rewards that break the rules.
+          Free contests · optional assist · peer link only, no cash rewards that break the rules.
         </span>
       ) : null}
       {status === 'copied' ? (
-        <span className="text-xs text-teal-700">Link copied — send it to a friend</span>
+        <span className="text-xs text-teal-700">Link copied, send it to a friend</span>
       ) : status === 'shared' ? (
-        <span className="text-xs text-teal-700">Thanks — you just shortened someone else’s form queue</span>
+        <span className="text-xs text-teal-700">Thanks, you just shortened someone else’s form queue</span>
       ) : status === 'failed' ? (
-        <span className="text-xs text-slate-500">Couldn’t share — copy from the address bar</span>
+        <span className="text-xs text-slate-500">Couldn’t share, copy from the address bar</span>
       ) : null}
     </span>
   )

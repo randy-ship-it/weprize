@@ -10,10 +10,13 @@ const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.P
 const Waitlist = lazy(() => import('./pages/Waitlist').then((m) => ({ default: m.Waitlist })))
 const Submit = lazy(() => import('./pages/Submit').then((m) => ({ default: m.Submit })))
 const Methodology = lazy(() => import('./pages/Methodology').then((m) => ({ default: m.Methodology })))
-const Advertise = lazy(() => import('./pages/Advertise').then((m) => ({ default: m.Advertise })))
-const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })))
-const Privacy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Privacy })))
-const Disclaimer = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Disclaimer })))
+const Terms = lazy(() => import('./pages/LegalDocs').then((m) => ({ default: m.Terms })))
+const Privacy = lazy(() => import('./pages/LegalDocs').then((m) => ({ default: m.Privacy })))
+const Disclaimer = lazy(() => import('./pages/LegalDocs').then((m) => ({ default: m.Disclaimer })))
+const Rules = lazy(() => import('./pages/LegalDocs').then((m) => ({ default: m.Rules })))
+const Business = lazy(() => import('./pages/Business').then((m) => ({ default: m.Business })))
+const Partner = lazy(() => import('./pages/Partner').then((m) => ({ default: m.Partner })))
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 const Profiles = lazy(() => import('./pages/Profiles').then((m) => ({ default: m.Profiles })))
 const Agents = lazy(() => import('./pages/Agents').then((m) => ({ default: m.Agents })))
 const Success = lazy(() => import('./pages/Success').then((m) => ({ default: m.Success })))
@@ -31,6 +34,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="fd" element={<Partner variant="fd" />} />
+        <Route path="embed" element={<Partner variant="embed" />} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="contests" element={<Contests />} />
@@ -47,7 +52,9 @@ export default function App() {
           <Route path="waitlist" element={<Waitlist />} />
           <Route path="submit" element={<Submit />} />
           <Route path="methodology" element={<Methodology />} />
-          <Route path="advertise" element={<Advertise />} />
+          <Route path="advertise" element={<Navigate to="/business" replace />} />
+          <Route path="business" element={<Business />} />
+          <Route path="rules" element={<Rules />} />
           <Route path="terms" element={<Terms />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="disclaimer" element={<Disclaimer />} />
@@ -62,7 +69,7 @@ export default function App() {
           <Route path="jackpot" element={<Jackpot />} />
           <Route path="partners" element={<Partners />} />
           <Route path="featured/:slug" element={<Featured />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

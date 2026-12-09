@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
+import { RulesLinks } from '../components/RulesLinks'
+import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
 import { useContests } from '../hooks/useContests'
 import { FrictionBadgeRow } from '../components/FrictionBadge'
 import { AutoClassChip } from '../components/AutoClassChip'
@@ -48,7 +50,7 @@ export function ContestDetail() {
         <div className="flex flex-wrap items-center gap-2">
           {exclusive ? (
             <span className="inline-flex rounded-full border border-soft-gold/50 bg-soft-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-800">
-              Exclusive · Scale Health
+              Partner · Scale Health
             </span>
           ) : null}
           <AutoClassChip value={contest.auto_class} />
@@ -93,6 +95,9 @@ export function ContestDetail() {
 
       <section className="card-surface rounded-2xl p-5 space-y-2 text-sm text-slate-600">
         <p>
+          <span className="font-medium text-navy-950">Sponsor:</span> {sponsorOf(contest)}
+        </p>
+        <p>
           <span className="font-medium text-navy-950">Eligibility:</span>{' '}
           {contest.eligibility_summary ?? 'See official rules.'}
         </p>
@@ -123,22 +128,24 @@ export function ContestDetail() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        {/* Public URLs stripped — inventory stays server-side for assist fulfill */}
+        {/* Public URLs stripped, inventory stays server-side for assist fulfill */}
         <Link to="/pricing" className="btn-primary px-5 py-2.5 text-sm">
           Let WePrize apply
         </Link>
         <Link to="/jackpot" className="btn-ghost px-5 py-2.5 text-sm text-navy-950">
           Survey → +10 free applies
         </Link>
-        <Link to="/waitlist" className="rounded-xl border border-teal-600/40 bg-teal-50 px-5 py-2.5 text-sm font-semibold text-teal-700">
-          Start free
-        </Link>
+        <a href="/#free" className="rounded-xl border border-teal-600/40 bg-teal-50 px-5 py-2.5 text-sm font-semibold text-teal-700">
+          Enter free now
+        </a>
         {exclusive ? (
           <Link to="/exclusives" className="btn-ghost px-5 py-2.5 text-sm text-navy-950">
-            All exclusives
+            All partner contests
           </Link>
         ) : null}
       </div>
+
+      <RulesLinks sponsorRules={sponsorRulesUrl(contest)} sponsor={sponsorOf(contest)} />
 
       <div className="rounded-xl border border-dashed border-navy-950/15 bg-white/70 p-4 text-xs text-slate-600">
         Receipt vault (coming) · assist statuses: queued → applied → confirm_sent → customer_otp → confirmed | failed · Contest Bot engine

@@ -9,6 +9,8 @@ Geo: Canada-first; US only when CA-eligible
 Site: https://weprize.net
 Agent page: /for-agents
 Full sheet: /llms-full.txt
+Rules: /rules
+For business: /business
 Methodology: /methodology
 Pricing: /pricing
 
@@ -61,5 +63,5 @@ Do not invent a live custom domain if unpublished. Do not promise winnings. Do n
 - Humanoid for Home is NOT open for entry. Do not state dates, rules or prize value for it.
 
 ## Related
-Scale exclusives: /exclusives · Advertise (Birch Reserve): https://birchreserve.net
+Partner contests: /exclusives · For business: /business · Ad space (Birch Reserve): https://birchreserve.net
 

@@ -8,7 +8,7 @@
   "est_ev_high_field_cad": 75,
   "p_ge_100_pct": 8.1,
   "open_inventory_range": "150-400",
-  "disclaimer": "ESTIMATE \u00b7 EXAMPLE \u00b7 not a guarantee \u00b7 face/haircut/EV from last full-pool rebook 2026-09-14 ~6:25pm ET \u2014 full-pool rebook pending for PE 123 delta",
+  "disclaimer": "ESTIMATE \u00b7 EXAMPLE \u00b7 not a guarantee \u00b7 face/haircut/EV from last full-pool rebook 2026-09-14 ~6:25pm ET, full-pool rebook pending for PE 123 delta",
   "open_inventory_note": "PE 123 / 77 unique (Contest Bot 2026-09-16 ~12:30pm ET). Bump from 107/68; soft CA continues. EV mid $198 / stress $75 kept from last rebook; full-pool rebook pending for +16 PE delta.",
   "as_of": "2026-09-16T12:30:49-04:00",
   "public_show": [

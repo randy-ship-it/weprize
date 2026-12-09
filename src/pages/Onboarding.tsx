@@ -58,7 +58,7 @@ function validate(f: FormState): FieldErrors {
   if (!/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(postal)) e.postal = 'Use a Canadian postal code (e.g. M5V 2T6).'
   if (f.phone.trim()) {
     const digits = f.phone.replace(/\D/g, '')
-    if (digits.length < 10) e.phone = 'Phone looks short — include area code, or leave blank.'
+    if (digits.length < 10) e.phone = 'Phone looks short, include area code, or leave blank.'
   }
   if (f.dob.trim()) {
     const d = new Date(f.dob)
@@ -154,7 +154,7 @@ export function Onboarding() {
           Whose identity should be on the queue?
         </h1>
         <p className="text-sm text-slate-600 leading-relaxed">
-          One personal profile for you — a real legal adult. Queuing for a friend? Use <em>their</em> consent and identity, not a fake email.
+          One personal profile for you, a real legal adult. Queuing for a friend? Use <em>their</em> consent and identity, not a fake email.
           Saving identity queues open AUTO_OK contests. It does not submit them. You tap a code only after a brand asks.
           Max 10 purchases per buyer (not a bulk business tool).
         </p>
@@ -311,7 +311,7 @@ export function Onboarding() {
 
         <div className="rounded-xl bg-ice-50 border border-navy-950/8 px-3.5 py-3 text-xs text-slate-600 leading-relaxed">
           <strong className="text-navy-950">No ROI promises.</strong> Fee = research + time on free eligible entries.
-          Book value is an estimate from entries we submit — not a guarantee. Guardrails: 1 personal profile; friends =
+          Book value is an estimate from entries we submit, not a guarantee. Guardrails: 1 personal profile; friends =
           apply-on-behalf with consent; max 10 purchases per buyer email. Household rules: one identity per person;
           we refuse a second apply when rules say one-per-household.
         </div>

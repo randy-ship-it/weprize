@@ -12,7 +12,7 @@ export const STRIPE_LINKS = {
  * via GET /api/orders/by-session/:id. Without it, buyers land with only ?pack=
  * and need recover-by-email or the post-pay Resend order link.
  *
- * Templates (hardcoded — copy into Dashboard exactly):
+ * Templates (hardcoded, copy into Dashboard exactly):
  *   https://weprize.net/success?pack=once&session_id={CHECKOUT_SESSION_ID}
  *   https://weprize.net/success?pack=triple&session_id={CHECKOUT_SESSION_ID}
  *   https://weprize.net/success?pack=year_round&session_id={CHECKOUT_SESSION_ID}

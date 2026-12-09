@@ -12,7 +12,7 @@ const VARIANT: Record<SlotId, { title: string; height: string }> = {
   feed_between_cards: { title: 'Between cards', height: 'min-h-[128px]' },
   detail_mid: { title: 'Detail mid', height: 'min-h-[96px]' },
   pricing_footer: { title: 'Pricing footer', height: 'min-h-[110px]' },
-  exclusives_footer: { title: 'Exclusives footer', height: 'min-h-[110px]' },
+  exclusives_footer: { title: 'Partner contests footer', height: 'min-h-[110px]' },
 }
 
 export function BirchAdSlot({ slotId, className = '' }: { slotId: SlotId; className?: string }) {

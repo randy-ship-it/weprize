@@ -14,7 +14,7 @@ function PrizeGalleryCard({ contest }: { contest: Contest }) {
         <HealthPill contest={contest} />
         {contest.exclusive || contest.source === 'scale_health' ? (
           <span className="inline-flex rounded-full border border-soft-gold/50 bg-soft-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-800">
-            Exclusive
+            Partner
           </span>
         ) : null}
       </div>
@@ -63,11 +63,11 @@ export function Prizes() {
           What you could win
         </h1>
         <p className="text-slate-600 text-sm leading-relaxed">
-          Real contests from the WePrize board — prize text straight from the listing. Tap a card for
+          Real contests from the WePrize board, prize text straight from the listing. Tap a card for
           details, or open the official brand page to enter.
         </p>
         <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
-          Competition Act note: prize amounts and descriptions are estimates from public listings —
+          Competition Act note: prize amounts and descriptions are estimates from public listings, 
           not odds, not guarantees, and not WePrize inventing winners.
         </p>
       </header>
@@ -77,7 +77,7 @@ export function Prizes() {
           Browse full contest board
         </Link>
         <Link to="/exclusives" className="btn-ghost px-5 py-2.5 text-sm text-navy-950">
-          WePrize exclusives
+          WePrize partner contests
         </Link>
       </div>
 

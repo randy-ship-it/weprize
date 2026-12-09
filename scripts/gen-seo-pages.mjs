@@ -261,6 +261,7 @@ function render(p) {
     ['/contests', 'Contest feed'],
     ['/methodology', 'Methodology'],
     ...GUIDES,
+    ['/rules', 'Rules'],
     ['/terms', 'Terms'],
     ['/privacy', 'Privacy'],
     ['/disclaimer', 'Disclaimer'],
@@ -315,7 +316,7 @@ ${faqHtml}
 </main>
 <footer><div class="in"><nav aria-label="Footer">
 ${foot}
-</nav><p>${NPN} WePrize, Canada.</p></div></footer>
+</nav><p>${NPN}</p><p>WePrize, a Silver Birch Growth Inc. brand, Unit 777, 2255B Queen St E, Toronto ON M4E 1G3</p></div></footer>
 </body>
 </html>
 `

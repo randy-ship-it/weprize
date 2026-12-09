@@ -180,7 +180,7 @@ export function Order() {
         <p className="section-kicker">Your assist</p>
         <h1 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">{order.pack_label}</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-          {order.message} Contests stay free on brand sites. Your fee is for research and time — not odds, not
+          {order.message} Contests stay free on brand sites. Your fee is for research and time, not odds, not
           influence. Queued is not a submission.
         </p>
       </header>

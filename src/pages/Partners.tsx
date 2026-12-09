@@ -46,7 +46,7 @@ function ContestPartners() {
         <p className="section-kicker mb-2">Partners</p>
         <h2 className="text-xl font-bold text-navy-950 mb-2">Run or feature a contest with WePrize</h2>
         <p className="text-slate-600 text-sm">
-          We can host your contest, or give you a featured landing inside WePrize you can market — without dumping our
+          We can host your contest, or give you a featured landing inside WePrize you can market, without dumping our
           public inventory book.
         </p>
       </div>
@@ -75,7 +75,7 @@ function ContestPartners() {
           title="Partnership submission"
           onSubmit={async (f) => {
             await post('/api/partners/submit', { ...f, kind: 'partnership' })
-            setMsg('Thanks — we got your brief.')
+            setMsg('Thanks, we got your brief.')
           }}
         />
       )}
@@ -93,7 +93,7 @@ function ContestPartners() {
         <FeaturedForm
           onSubmit={async (f) => {
             await post('/api/partners/featured', f)
-            setMsg('Featured landing submitted — pending admin approve before public.')
+            setMsg('Featured landing submitted, pending admin approve before public.')
           }}
         />
       )}
