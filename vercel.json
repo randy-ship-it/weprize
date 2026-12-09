@@ -79,7 +79,7 @@
       ]
     },
     {
-      "source": "/((?!embed($|/)|fd($|/)|spamfun).*)",
+      "source": "/((?!embed|fd|spamfun).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
