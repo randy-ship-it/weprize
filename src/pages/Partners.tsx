@@ -12,6 +12,9 @@ export function Partners() {
             Charities, addiction and gambling-support organizations, sponsors and others: tell us how we can work together.
           </p>
         </div>
+        <p className="rounded-xl border border-[#E6E9EE] bg-white px-4 py-3 text-sm text-slate-600" data-testid="partner-pricing">
+          <span className="font-semibold text-navy-950">Partner pricing:</span> Inquire within
+        </p>
         <PartnerInquiryForm />
       </section>
       <details className="rounded-2xl border border-[#E6E9EE] p-5">
@@ -100,10 +103,6 @@ function ContestPartners() {
 
       {msg && <p className="text-teal-700 text-sm font-medium">{msg}</p>}
       {err && <p className="text-red-600 text-sm">{err}</p>}
-      <section aria-labelledby="p-pricing" className="rounded-2xl border border-[#E6E9EE] bg-white p-4" data-testid="partner-pricing">
-        <h2 id="p-pricing" className="text-sm font-semibold text-navy-950">Partner pricing</h2>
-        <p className="mt-1 text-base font-semibold text-navy-950">Inquire within</p>
-      </section>
       <p className="text-xs text-slate-500">
         Distributors: <Link to="/qr" className="underline text-teal-700">DIY QR stickers</Link> ·{' '}
         <Link to="/qr/b2b" className="underline text-teal-700">B2B reps</Link>
