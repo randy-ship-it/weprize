@@ -28,7 +28,7 @@ export const FREE_ENTRY_CONSENT_TEXT =
   'I agree that WePrize may use my email to enter me in this free contest and email me about my entry. I can withdraw at any time at hello@weprize.net or with the unsubscribe link in any email.'
 export const SURVEY_SHARE_CONSENT_TEXT =
   'I agree that WePrize may share my survey answers and email with sponsors and advertisers in these categories: consumer brands, retail, travel, financial services and health and wellness. I can withdraw this at any time at hello@weprize.net.'
-export const CONSENT_VERSION = 'v1-2026-12-09-draft'
+export const CONSENT_VERSION = 'v2-2026-12-09'
 
 const clean = (v, max = 120) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max)
 const token = (v, max = 80) => String(v ?? '').replace(/[^\w.\-+:~ ]/g, '').trim().slice(0, max)

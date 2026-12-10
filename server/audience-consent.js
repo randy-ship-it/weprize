@@ -10,7 +10,7 @@ export const WAITLIST_CONSENT_TEXT =
 
 export function waitlistConsentVersion() {
   const h = createHash('sha256').update(WAITLIST_CONSENT_TEXT).digest('hex')
-  return `waitlist_v1-text-sha256:${h}`
+  return `waitlist_v2-2026-12-09-text-sha256:${h}`
 }
 
 export function newSessionHash(email) {

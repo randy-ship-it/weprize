@@ -2,26 +2,23 @@ import { Link } from 'react-router-dom'
 
 import { ADDRESS, ELIGIBILITY } from '../lib/org'
 
-function Shell({ title, draft, children }: { title: string; draft: string; children: React.ReactNode }) {
+const UPDATED = 'Last updated December 9, 2026.'
+
+function Shell({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
     <div className="max-w-2xl space-y-4">
       <h1 className="text-2xl font-bold text-navy-950">{title}</h1>
-      <p className="rounded-xl border border-amber-500/40 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900" role="note">
-        {draft}
-      </p>
+      {note ? <p className="text-xs text-slate-500">{note}</p> : null}
       <div className="card-surface space-y-3 rounded-2xl p-5 text-sm leading-relaxed text-slate-600">{children}</div>
       <Link to="/" className="text-sm text-teal-600 hover:underline">Home</Link>
     </div>
   )
 }
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="pt-2 text-base font-semibold text-navy-950">{children}</h2>
-const Slot = ({ children }: { children: React.ReactNode }) => (
-  <span className="rounded bg-amber-100 px-1 font-semibold text-amber-900">[{children}]</span>
-)
 
 export function Rules() {
   return (
-    <Shell title="WePrize rules" draft="DRAFT. Placeholder text pending counsel review. Not final.">
+    <Shell title="WePrize rules" note={UPDATED}>
       <H>Who we are</H>
       <p>
         WePrize is a brand of Silver Birch Growth Inc., {ADDRESS}. Contact: hello@weprize.net.
@@ -34,9 +31,10 @@ export function Rules() {
       </p>
       <H>No purchase necessary</H>
       <p>
-        No purchase is necessary to enter any contest, and no purchase improves your chances. Free entry through WePrize is always available
-        from the home page. You can also skip WePrize and enter free on the sponsor&apos;s own page, using the rules link shown beside each
-        entry button. Paid plans pay for our time and effort, never for better odds.
+        No purchase is necessary to enter any contest, and no purchase improves your chances. A free way to enter is always available: free
+        entry through WePrize from the home page, and the free alternate method of entry in each sponsor&apos;s official rules, which you can
+        use directly on the sponsor&apos;s own page through the rules link shown beside each entry button. Paid plans, when offered, pay for
+        our time and effort, never for better odds.
       </p>
       <H>Who can enter</H>
       <p>
@@ -48,11 +46,15 @@ export function Rules() {
       </p>
       <H>Contests run by WePrize</H>
       <p>
-        If WePrize ever runs its own contest, separate official rules will be posted with it. Under Canadian law a selected entrant may
-        have to correctly answer a skill-testing question before a prize is awarded. <Slot>skill-testing question wording</Slot>
+        If WePrize runs its own contest, official rules for that contest will be posted with it, including the prizes, the entry period,
+        how winners are selected and how the odds are determined. Before being declared a winner of any contest run by WePrize, a selected
+        entrant must first correctly answer, without assistance of any kind, a time-limited mathematical skill-testing question. A
+        selected entrant who does not answer it correctly will not be awarded a prize.
       </p>
       <H>Estimates</H>
       <p>Any odds or value figures we show are estimates, not guarantees.</p>
+      <H>Contact</H>
+      <p>hello@weprize.net. WePrize, a Silver Birch Growth Inc. brand, {ADDRESS}.</p>
       <p>
         See also our <Link to="/terms" className="text-teal-600 hover:underline">Terms</Link> and{' '}
         <Link to="/privacy" className="text-teal-600 hover:underline">Privacy</Link>.
@@ -63,7 +65,7 @@ export function Rules() {
 
 export function Terms() {
   return (
-    <Shell title="Terms" draft="DRAFT pending approval. Not final legal text.">
+    <Shell title="Terms" note={UPDATED}>
       <p>
         WePrize is a brand of Silver Birch Growth Inc., {ADDRESS}. By using weprize.net you agree to these terms and to our{' '}
         <Link to="/rules" className="text-teal-600 hover:underline">rules</Link> and{' '}
@@ -94,7 +96,7 @@ export function Terms() {
 
 export function Privacy() {
   return (
-    <Shell title="Privacy" draft="DRAFT pending approval. Not final legal text.">
+    <Shell title="Privacy" note={UPDATED}>
       <p>
         This policy covers weprize.net. WePrize is a brand of Silver Birch Growth Inc., {ADDRESS}. Contact for any privacy request:
         hello@weprize.net.
@@ -133,7 +135,8 @@ export function Privacy() {
       </p>
       <H>Retention</H>
       <p>
-        <Slot>retention period: proposed 24 months after your last activity, then delete or anonymize. Pending approval</Slot>
+        We keep personal information only as long as we need it for the purposes above or as the law requires. After that we delete it or
+        make it anonymous. If you ask us to delete your data, we do so unless the law requires us to keep it.
       </p>
       <H>Email (CASL)</H>
       <p>
@@ -146,7 +149,7 @@ export function Privacy() {
 
 export function Disclaimer() {
   return (
-    <Shell title="Disclaimer" draft="Estimates only.">
+    <Shell title="Disclaimer" note="Estimates only.">
       <p>All expected-value figures are ESTIMATES. They are not a customer outcome promise and not a guarantee.</p>
       <p>
         We do not claim guaranteed returns, or that we enter everything. Dead links drop from the estimates. Contests are free; any fee is for

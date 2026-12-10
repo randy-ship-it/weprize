@@ -2,18 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { getAttribution, track } from '../lib/track'
 
-const BUDGETS: [string, string][] = [
-  ['under-5k', 'Under $5k'],
-  ['5k-25k', '$5k to $25k'],
-  ['25k-100k', '$25k to $100k'],
-  ['100k+', '$100k or more'],
-  ['not-sure', 'Not sure yet'],
-]
 const input = 'mt-1 w-full rounded-xl border border-navy-950/15 bg-white px-3 py-3 text-base outline-none focus:border-teal-600'
 
 /** WePrize for business: consented customer data and private ad channels. No prices on the page. */
 export function Business() {
-  const [f, setF] = useState({ company: '', role: '', email: '', budget_band: '', goal: '', hp: '' })
+  const [f, setF] = useState({ company: '', role: '', email: '', goal: '', hp: '' })
   const [consent, setConsent] = useState(false)
   const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')
   const [err, setErr] = useState<string | null>(null)
@@ -73,6 +66,12 @@ export function Business() {
         </a>
       </section>
 
+      <section aria-labelledby="b-pricing" className="space-y-2" data-testid="business-pricing">
+        <h2 id="b-pricing" className="text-lg font-semibold text-navy-950">Pricing</h2>
+        <p className="text-base font-semibold text-navy-950">Inquire within</p>
+        <p className="text-sm text-slate-600">Tell us what you need below and we will reply by email.</p>
+      </section>
+
       <section aria-labelledby="b-form" className="rounded-2xl border border-[#E6E9EE] bg-white p-5">
         <h2 id="b-form" className="text-lg font-semibold text-navy-950">Tell us what you need</h2>
         {state === 'done' ? (
@@ -83,13 +82,6 @@ export function Business() {
               <label className="block text-sm font-medium text-slate-700">Company<input value={f.company} onChange={(e) => set('company', e.target.value)} autoComplete="organization" className={input} /></label>
               <label className="block text-sm font-medium text-slate-700">Your role<input value={f.role} onChange={(e) => set('role', e.target.value)} autoComplete="organization-title" className={input} /></label>
               <label className="block text-sm font-medium text-slate-700">Work email<input type="email" inputMode="email" value={f.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" className={input} /></label>
-              <label className="block text-sm font-medium text-slate-700">
-                Budget band
-                <select value={f.budget_band} onChange={(e) => set('budget_band', e.target.value)} className={input}>
-                  <option value="">Select</option>
-                  {BUDGETS.map(([v, l]) => (<option key={v} value={v}>{l}</option>))}
-                </select>
-              </label>
             </div>
             <label className="block text-sm font-medium text-slate-700">Goal<textarea rows={3} value={f.goal} onChange={(e) => set('goal', e.target.value)} className={input} /></label>
             <input type="text" name="website2" tabIndex={-1} autoComplete="off" value={f.hp} onChange={(e) => set('hp', e.target.value)} className="hidden" aria-hidden="true" />
