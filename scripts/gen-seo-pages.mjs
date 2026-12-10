@@ -161,7 +161,7 @@ ${statsTable}
 </table>
 
 <h2>How to enter</h2>
-<p>Entry is not open yet. When it opens, this page will show the official rules and the free way to enter, and the contest will appear on the <a href="${SITE}/exclusives">WePrize exclusives page</a>.</p>
+<p>Entry is not open yet. When it opens, this page will show the official rules and the free way to enter, and the contest will appear on the <a href="${SITE}/exclusives">WePrize partner contests page</a>.</p>
 
 <h2>About the odds</h2>
 <p>We have not set the number of prizes or published the rules, so we cannot give odds. Odds will depend on how many people enter. Any estimate we show elsewhere on WePrize for this contest is a placeholder, not a promise. We cannot influence who wins.</p>
