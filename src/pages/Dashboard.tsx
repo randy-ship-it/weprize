@@ -85,7 +85,7 @@ export function Dashboard() {
 
   if (loading) {
     return (
-      <div className="max-w-3xl mx-auto space-y-4 animate-pulse">
+      <div className="max-w-3xl mx-auto space-y-4 animate-pulse min-h-[70vh]">
         <div className="h-8 w-48 rounded-lg bg-slate-200/80" />
         <div className="h-28 rounded-2xl bg-slate-200/60" />
         <div className="h-40 rounded-2xl bg-slate-200/50" />
