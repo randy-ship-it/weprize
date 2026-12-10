@@ -156,7 +156,7 @@ export function paidCheckoutOpen(env = process.env) {
 
 const AGE_BANDS = ['18-24', '25-34', '35-44', '45-54', '55-64', '65+']
 const BUDGET_BANDS = ['under-5k', '5k-25k', '25k-100k', '100k+', 'not-sure']
-const REGIONS = new Set(['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT', 'US', 'OTHER'])
+const REGIONS = new Set(['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'SK', 'YT', 'US', 'OTHER'])
 
 export function createLaunchRouter() {
   const r = Router()

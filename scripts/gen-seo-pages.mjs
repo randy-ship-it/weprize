@@ -93,7 +93,7 @@ ${statsTable}
       ['Is there a free contest entry service in Canada?', `Yes. WePrize is free to browse, and the first round of 12 matched contest entries is free. The optional All in plan is $8 a month billed $96 a year. ${NPN}`],
       ['Do I have to pay to enter the contests?', 'No. Every contest we list is free to enter. We skip contests that require a purchase. Any plan fee pays for our time, not for the entry.'],
       ['Does paying WePrize improve my odds?', 'No. Odds depend on the contest: how many prizes there are and how many people enter. Paying for All in does not change them. We cannot influence who wins.'],
-      ['Which provinces does it cover?', 'WePrize is Canada-first. Each contest has its own eligibility, and some exclude Quebec or other provinces. We match you to contests you are eligible for.'],
+      ['Which provinces does it cover?', 'WePrize is open to residents of Canada (excluding Quebec) and the US. Each contest also has its own eligibility, and some exclude other provinces or states. We match you to contests you are eligible for.'],
       ['Does WePrize solve captchas for me?', 'No. When a contest needs a captcha or a code, we flag it and you complete that step.'],
       ['Can I win a prize?', `Someone wins every contest, but we cannot promise you will. The numbers above show how many entries we have filed, not how many prizes you will win. ${NPN}`],
     ],
@@ -316,7 +316,7 @@ ${faqHtml}
 </main>
 <footer><div class="in"><nav aria-label="Footer">
 ${foot}
-</nav><p>${NPN}</p><p>WePrize, a Silver Birch Growth Inc. brand, Unit 777, 2255B Queen St E, Toronto ON M4E 1G3</p></div></footer>
+</nav><p>${NPN}</p><p>WePrize is open to residents of Canada (excluding Quebec) and the US.</p><p>WePrize, a Silver Birch Growth Inc. brand, Unit 777, 2255B Queen St E, Toronto ON M4E 1G3</p></div></footer>
 </body>
 </html>
 `

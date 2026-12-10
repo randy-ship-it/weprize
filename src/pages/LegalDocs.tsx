@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-import { ADDRESS } from '../lib/org'
+import { ADDRESS, ELIGIBILITY } from '../lib/org'
 
 function Shell({ title, draft, children }: { title: string; draft: string; children: React.ReactNode }) {
   return (
@@ -40,11 +40,12 @@ export function Rules() {
       </p>
       <H>Who can enter</H>
       <p>
-        You must be at least the age of majority in your province, territory or state of residence, and live in Canada or the United States.
-        Each contest sets its own eligibility, and some exclude residents of certain places. Check the sponsor&apos;s rules.
+        <strong className="text-navy-950">{ELIGIBILITY}</strong> Residents of Quebec cannot use WePrize for now.
       </p>
-      <H>Quebec</H>
-      <p><Slot>Quebec statement: pending approval</Slot></p>
+      <p>
+        You must be at least the age of majority in your province, territory or state of residence. Each contest also sets its own
+        eligibility, and some exclude residents of certain places. Check the sponsor&apos;s rules.
+      </p>
       <H>Contests run by WePrize</H>
       <p>
         If WePrize ever runs its own contest, separate official rules will be posted with it. Under Canadian law a selected entrant may
@@ -70,8 +71,8 @@ export function Terms() {
       </p>
       <H>What WePrize is</H>
       <p>
-        A Canada and US free-contest board and an optional paid time-saving service that enters free contests for you. Contests stay free to
-        enter. Any fee is for our time, not for better odds, and we cannot influence who wins. Sponsor rules always govern.
+        A Canada and US free-contest board and an optional paid time-saving service that enters free contests for you. WePrize is open to
+        residents of Canada (excluding Quebec) and the US. Contests stay free to enter. Any fee is for our time, not for better odds, and we cannot influence who wins. Sponsor rules always govern.
       </p>
       <H>Personal use</H>
       <p>
@@ -109,14 +110,20 @@ export function Privacy() {
       </ul>
       <H>Consent and sharing</H>
       <p>
-        We ask for your consent with an unticked box before we use your email to enter you or email you. Sharing survey answers and your
-        email with sponsors and advertisers is a separate, optional consent. If you give it, we may share with these categories: consumer
-        brands, retail, travel, financial services, and health and wellness. We store the exact consent text, the time and the version you
-        agreed to. We do not sell personal information, and we do not share it without that separate consent.
+        <strong className="text-navy-950">
+          We share your personal information only with your explicit opt-in consent. We never sell your personal information without your
+          consent.
+        </strong>
       </p>
       <p>
-        We also use service providers to run the site: hosting, database, email delivery and payments. They process data for us and may not
-        use it for their own purposes. If we run a partner link (for example from a partner app), we may tell that partner that a signup, entry,
+        We ask for your consent with an unticked box before we use your email to enter you or email you. Sharing survey answers and your
+        email with sponsors and advertisers is a separate, optional opt-in that is never ticked for you. If you opt in, we may share with
+        these categories: consumer brands, retail, travel, financial services, and health and wellness. We store the exact consent text, the
+        time and the version you agreed to. If you do not opt in, we do not share your personal information with sponsors or advertisers.
+      </p>
+      <p>
+        We also use service providers to run the site: hosting, database, email delivery and payments. They process data only on our behalf, under
+        contract, and may not use it for their own purposes. If we run a partner link (for example from a partner app), we may tell that partner that a signup, entry,
         survey opt-in or purchase happened, using an anonymous partner id and campaign id, not your email.
       </p>
       <H>Withdrawing consent</H>

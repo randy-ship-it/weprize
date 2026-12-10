@@ -176,7 +176,7 @@ app.post('/api/audience/consent', async (req, res) => {
     })
     const evAttr = req.body?.attr
     if (!result.existing) void recordEvent('signup', evAttr, { source }, '/api/audience/consent', req)
-    if (planInterest === 'all_in_waitlist') void recordEvent('paid_tier_waitlist', evAttr, {}, '/pricing', req)
+    if (planInterest === 'founding_member_waitlist' || planInterest === 'all_in_waitlist') void recordEvent('paid_tier_waitlist', evAttr, {}, '/pricing', req)
     res.json({
       ok: true,
       existing: Boolean(result.existing),

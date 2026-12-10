@@ -8,6 +8,7 @@ import { daysLeft } from '../lib/filters'
 import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
 import { getAttribution, track } from '../lib/track'
 import { RulesLinks } from './RulesLinks'
+import { ELIGIBILITY } from '../lib/org'
 import { SurveyPrompt } from './SurveyPrompt'
 
 export const FREE_ENTRY_CONSENT_TEXT =
@@ -98,6 +99,7 @@ export function FreeEntryFlow({ id = 'free', heading = 'Enter free now' }: { id?
         <div className="max-w-xl">
           <h2 id={`${id}-h`} className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">{heading}</h2>
           <p className="mt-2 text-base text-slate-600">Pick a free contest. No account. No card. No purchase necessary.</p>
+          <p className="mt-1 text-sm text-slate-500" data-testid="eligibility">{ELIGIBILITY}</p>
 
           {step === 'email' ? (
             <form onSubmit={toPick} className="mt-6 space-y-3" noValidate>

@@ -4,7 +4,6 @@ import { HeroReel } from '../components/HeroReel'
 import { PrizeMosaic } from '../components/PrizeMosaic'
 import { ExplainerVideo } from '../components/ExplainerVideo'
 import { PaidTier } from '../components/PaidTier'
-import { RulesLinks } from '../components/RulesLinks'
 import { PartnerBand } from '../components/PartnerBand'
 import { moneyBig, openCards, PACKS } from '../lib/ev'
 
@@ -43,7 +42,6 @@ export function Home() {
             </Link>
           </div>
           <p className="mt-3 text-sm text-slate-500">No purchase necessary. Paid plans pay for our time, never for better odds.</p>
-          <RulesLinks className="mt-1" />
           <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-[#E6E9EE] pt-6 sm:max-w-xl">
             {headlineStats().map(([v, k]) => (
               <div key={k} className="min-w-0">

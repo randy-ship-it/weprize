@@ -6,6 +6,7 @@ import { AutoClassChip } from './AutoClassChip'
 import { HealthPill } from './HealthPill'
 import { EvBand } from './EvBand'
 import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
+import { ELIGIBILITY } from '../lib/org'
 
 export function ContestCard({ contest }: { contest: Contest }) {
   const navigate = useNavigate()
@@ -63,6 +64,7 @@ export function ContestCard({ contest }: { contest: Contest }) {
           Official rules
         </a>
       </p>
+      <p className="text-[11px] text-slate-500 mb-3" data-testid="eligibility">{ELIGIBILITY} Sponsor rules may be narrower.</p>
 
       <div className="flex flex-wrap gap-1.5 text-[11px] mb-3">
         <span className="rounded-full bg-navy-950/5 text-navy-800 px-2 py-0.5 font-medium">

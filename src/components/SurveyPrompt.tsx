@@ -6,7 +6,7 @@ export const SURVEY_SHARE_CONSENT_TEXT =
   'I agree that WePrize may share my survey answers and email with sponsors and advertisers in these categories: consumer brands, retail, travel, financial services and health and wellness. I can withdraw this at any time at hello@weprize.net.'
 
 const INTERESTS = ['Travel', 'Tech and gadgets', 'Home and garden', 'Food and drink', 'Fitness and wellness', 'Cars', 'Cash and gift cards']
-const REGIONS = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT', 'US', 'OTHER']
+const REGIONS = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'SK', 'YT', 'US', 'OTHER']
 const AGES = ['18-24', '25-34', '35-44', '45-54', '55-64', '65+']
 const field = 'mt-1 w-full rounded-xl border border-navy-950/15 bg-white px-3 py-2.5 text-base outline-none focus:border-teal-600'
 

@@ -5,11 +5,10 @@
 Product: WePrize
 Engine: Contest Bot
 Status: Live at weprize.net
-Geo: Canada-first; US only when CA-eligible
+Eligibility: Open to residents of Canada (excluding Quebec) and the US.
 Site: https://weprize.net
 Agent page: /for-agents
 Full sheet: /llms-full.txt
-Rules: /rules
 For business: /business
 Methodology: /methodology
 Pricing: /pricing

@@ -6,11 +6,12 @@ import { loadPrepayIdentity } from '../lib/prepayIdentity'
 import { PAID_PLANS } from '../data/plans'
 import { getAttribution, loadConfig, track } from '../lib/track'
 import { RulesLinks } from './RulesLinks'
+import { ELIGIBILITY } from '../lib/org'
 
 export const WAITLIST_CONSENT_TEXT =
   'I agree to receive WePrize emails about free Canada contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
 
-/** Paid tier. Flag off (default): "Join the All in waitlist", email plus unticked consent, no card. Flag on: the existing All in checkout. */
+/** Paid tier. Flag off (default): free founding-member waitlist, email plus unticked consent, no card. Flag on (WEPRIZE_PAID_CHECKOUT=1): the existing All in checkout. */
 export function PaidTier({ id = 'plans' }: { id?: string }) {
   const [open, setOpen] = useState<boolean | null>(null)
   useEffect(() => {
@@ -25,16 +26,33 @@ export function PaidTier({ id = 'plans' }: { id?: string }) {
     <section id={id} className="scroll-mt-16 border-t border-[#E6E9EE] bg-[#F8FAFB] py-12 sm:py-16" aria-labelledby={`${id}-h`}>
       <div className="mx-auto max-w-[1100px] px-4">
         <div className="mx-auto max-w-lg rounded-2xl border border-[#E6E9EE] bg-white p-5 sm:p-6">
-          <p className="text-sm font-semibold text-teal-600">Paid plan</p>
-          <h2 id={`${id}-h`} className="mt-1 text-3xl font-extrabold tracking-tight text-navy-950">{plan.name}</h2>
-          <p className="mt-2 text-base text-slate-600">
-            We enter the free contests we can file for you automatically, about 6 to 15 a month. {plan.monthly}/mo, {plan.billed}.
-          </p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
-            <li>You pay for our time. It does not buy better odds.</li>
-            <li>Cancel any time.</li>
-            <li>Every contest stays free to enter yourself. No purchase necessary.</li>
-          </ul>
+          {open === false ? (
+            <>
+              <p className="text-sm font-semibold text-teal-600">Free to join</p>
+              <h2 id={`${id}-h`} className="mt-1 text-3xl font-extrabold tracking-tight text-navy-950">Founding-member waitlist</h2>
+              <p className="mt-2 text-base text-slate-600">
+                Paid plans are not open yet. Join the founding-member waitlist for free and we will email you before they open.
+              </p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
+                <li>Free. No card, no charge.</li>
+                <li>Every contest stays free to enter yourself. No purchase necessary.</li>
+                <li>{ELIGIBILITY}</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p className="text-sm font-semibold text-teal-600">Paid plan</p>
+              <h2 id={`${id}-h`} className="mt-1 text-3xl font-extrabold tracking-tight text-navy-950">{plan.name}</h2>
+              <p className="mt-2 text-base text-slate-600">
+                We enter the free contests we can file for you automatically, about 6 to 15 a month. {plan.monthly}/mo, {plan.billed}.
+              </p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
+                <li>You pay for our time. It does not buy better odds.</li>
+                <li>Cancel any time.</li>
+                <li>Every contest stays free to enter yourself. No purchase necessary.</li>
+              </ul>
+            </>
+          )}
           {open === null ? <div className="mt-5 min-h-[120px]" aria-hidden="true" /> : open ? <Checkout /> : <Waitlist />}
           <RulesLinks className="mt-4" />
         </div>
@@ -52,14 +70,14 @@ function Waitlist() {
     e.preventDefault()
     setErr(null)
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setErr('That email looks off.')
-    if (!agree) return setErr('Tick the box to join the waitlist.')
+    if (!agree) return setErr('Tick the box to join the founding-member waitlist.')
     setState('busy')
     track('paid_tier_waitlist')
     try {
       const res = await fetch('/api/audience/consent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim().toLowerCase(), consent: true, source: 'pricing', plan_interest: 'all_in_waitlist', attr: getAttribution() }),
+        body: JSON.stringify({ email: email.trim().toLowerCase(), consent: true, source: 'pricing', plan_interest: 'founding_member_waitlist', attr: getAttribution() }),
       })
       if (!res.ok) throw new Error('save')
       setState('done')
@@ -71,7 +89,7 @@ function Waitlist() {
   if (state === 'done')
     return (
       <p className="mt-5 rounded-xl bg-[#F3F5F8] px-4 py-3 text-sm text-navy-950" role="status">
-        You are on the All in waitlist. We will email you before anything is charged. Nothing was charged.
+        You are on the founding-member waitlist. It is free and nothing was charged. We will email you before paid plans open.
       </p>
     )
   return (
@@ -88,7 +106,7 @@ function Waitlist() {
       </label>
       {err ? <p className="text-sm text-rose-600" role="alert">{err}</p> : null}
       <button type="submit" disabled={state === 'busy'} className="btn-primary w-full px-6 py-3.5 text-base disabled:opacity-60" data-testid="plan-waitlist">
-        {state === 'busy' ? 'Saving…' : 'Join the All in waitlist'}
+        {state === 'busy' ? 'Saving…' : 'Join the founding-member waitlist'}
       </button>
       <p className="text-xs text-slate-500">No card. No charge.</p>
     </form>

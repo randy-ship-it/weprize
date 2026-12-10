@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { RulesLinks } from '../components/RulesLinks'
+import { ELIGIBILITY } from '../lib/org'
 import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
 import { useContests } from '../hooks/useContests'
 import { FrictionBadgeRow } from '../components/FrictionBadge'
@@ -97,14 +98,16 @@ export function ContestDetail() {
         <p>
           <span className="font-medium text-navy-950">Sponsor:</span> {sponsorOf(contest)}
         </p>
+        <p data-testid="eligibility">
+          <span className="font-medium text-navy-950">WePrize:</span> {ELIGIBILITY}
+        </p>
         <p>
-          <span className="font-medium text-navy-950">Eligibility:</span>{' '}
+          <span className="font-medium text-navy-950">Sponsor eligibility:</span>{' '}
           {contest.eligibility_summary ?? 'See official rules.'}
         </p>
         <p>
           <span className="font-medium text-navy-950">Provinces:</span>{' '}
-          {contest.provinces?.join(', ') ?? 'See rules'} · QC ok:{' '}
-          {contest.qc_ok == null ? 'unknown' : contest.qc_ok ? 'yes' : 'no'}
+          {contest.provinces?.join(', ') ?? 'See rules'}
         </p>
         <p>
           <span className="font-medium text-navy-950">Household rule:</span>{' '}
