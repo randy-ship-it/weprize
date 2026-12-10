@@ -37,7 +37,7 @@ export function Layout() {
         </div>
       </header>
       <main className={home ? 'flex-1 w-full' : 'flex-1 mx-auto w-full max-w-[1200px] px-4 py-8'}>
-        <Suspense fallback={<div className="min-h-[50vh]" />}>
+        <Suspense fallback={<div className="min-h-screen" />}>
           <Outlet />
         </Suspense>
       </main>

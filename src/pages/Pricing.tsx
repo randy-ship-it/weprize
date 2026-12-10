@@ -1,15 +1,17 @@
-import { useMemo } from 'react'
-import { useContests } from '../hooks/useContests'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { PaidTier } from '../components/PaidTier'
-import { PrizeTease } from '../components/PrizeTease'
 import { BirchAdSlot } from '../components/BirchAdSlot'
 import { DisclaimerStrip } from '../components/DisclaimerStrip'
-import { selectPrizeExamples } from '../lib/prizeTease'
+
+const PrizeTeaseData = lazy(() => import('../components/PrizeTeaseData').then((m) => ({ default: m.PrizeTeaseData })))
 
 export function Pricing() {
-  const { contests } = useContests()
-  const examples = useMemo(() => selectPrizeExamples(contests), [contests])
-
+  // The 300 kB contest data is not needed to read the plan: load it after the page is interactive.
+  const [more, setMore] = useState(false)
+  useEffect(() => {
+    const t = window.setTimeout(() => setMore(true), 2500)
+    return () => window.clearTimeout(t)
+  }, [])
   return (
     <div className="space-y-8">
       <header className="max-w-3xl">
@@ -27,9 +29,15 @@ export function Pricing() {
         </p>
       </header>
 
-      <PrizeTease examples={examples} />
-
       <PaidTier id="plan" />
+
+      {more ? (
+        <Suspense fallback={<div className="min-h-[200px]" />}>
+          <PrizeTeaseData />
+        </Suspense>
+      ) : null}
+
+
 
       <div className="rounded-2xl border border-navy-950/10 bg-white p-4 space-y-2 text-sm text-slate-600 leading-relaxed">
         <p className="font-semibold text-navy-950 text-xs uppercase tracking-wide">Personal use</p>
