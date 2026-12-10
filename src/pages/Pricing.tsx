@@ -66,10 +66,12 @@ export function Pricing() {
           <li>
             <strong className="text-navy-950">Friends OK</strong> only with their consent and their real identity.
           </li>
-          <li>
-            <strong className="text-navy-950">Max 10 purchases per person.</strong> WePrize is personal contest assist,
-            not a wholesale entry service.
-          </li>
+          {paid ? (
+            <li>
+              <strong className="text-navy-950">Max 10 purchases per person.</strong> WePrize is personal contest assist,
+              not a wholesale entry service.
+            </li>
+          ) : null}
         </ul>
       </div>
 

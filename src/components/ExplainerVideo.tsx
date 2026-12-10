@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { usePaidCheckout } from '../lib/track'
 
 const PAID_STEPS: [string, string][] = [
@@ -40,7 +41,7 @@ export function ExplainerVideo({ id = 'how', heading = 'How it works' }: { id?: 
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [reduce])
+  }, [reduce, paid])
 
   function toggle() {
     const v = vid.current
@@ -67,38 +68,74 @@ export function ExplainerVideo({ id = 'how', heading = 'How it works' }: { id?: 
           </ol>
           <p className="mt-5 text-xs text-slate-500">No purchase necessary. Estimates, not guarantees.</p>
         </div>
-        <figure ref={box} className="relative mx-auto w-[min(62vw,240px)] shrink-0 md:w-[260px]" data-testid="explainer-video">
-          <div className="aspect-[9/16] overflow-hidden rounded-[28px] border border-[#E6E9EE] bg-white">
-            {load ? (
-              <video
-                ref={vid}
-                className="block h-full w-full object-cover"
-                poster="/explainer/how-it-works-poster.jpg"
-                muted
-                loop
-                autoPlay
-                playsInline
-                preload="metadata"
-                aria-label={paid ? 'How WePrize works: enter your basics once, pick All in, we enter every curated contest we can file for you' : 'How WePrize works'}
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-              >
-                <source src="/explainer/how-it-works.mp4" type="video/mp4" />
-              </video>
-            ) : (
-              <img src="/explainer/how-it-works-poster.jpg" alt="How WePrize works" width={540} height={960} loading="lazy" decoding="async" className="block h-full w-full object-cover" />
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? 'Pause video' : 'Play video'}
-            className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-navy-950 shadow-sm ring-1 ring-[#E6E9EE]"
-          >
-            {playing ? <Pause className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> : <Play className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
-          </button>
-        </figure>
+        {paid ? (
+          <figure ref={box} className="relative mx-auto w-[min(62vw,240px)] shrink-0 md:w-[260px]" data-testid="explainer-video">
+            <div className="aspect-[9/16] overflow-hidden rounded-[28px] border border-[#E6E9EE] bg-white">
+              {load ? (
+                <video
+                  ref={vid}
+                  className="block h-full w-full object-cover"
+                  poster="/explainer/how-it-works-poster.jpg"
+                  muted
+                  loop
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  aria-label={paid ? 'How WePrize works: enter your basics once, pick All in, we enter every curated contest we can file for you' : 'How WePrize works'}
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                >
+                  <source src="/explainer/how-it-works.mp4" type="video/mp4" />
+                </video>
+              ) : (
+                <img src="/explainer/how-it-works-poster.jpg" alt="How WePrize works" width={540} height={960} loading="lazy" decoding="async" className="block h-full w-full object-cover" />
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? 'Pause video' : 'Play video'}
+              className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-navy-950 shadow-sm ring-1 ring-[#E6E9EE]"
+            >
+              {playing ? <Pause className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> : <Play className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+            </button>
+          </figure>
+        ) : (
+          <WaitlistGraphic />
+        )}
       </div>
     </section>
+  )
+}
+
+/** Shown instead of the explainer video while paid checkout is off. Pure CSS, no photos, no figures. */
+function WaitlistGraphic() {
+  return (
+    <figure
+      className="relative mx-auto w-[min(62vw,240px)] shrink-0 md:w-[260px]"
+      data-testid="waitlist-graphic"
+      aria-label="Founding-member waitlist: free, no card"
+    >
+      <div className="flex aspect-[9/16] flex-col justify-between overflow-hidden rounded-[28px] border border-[#E6E9EE] bg-gradient-to-b from-teal-50 via-white to-[#F3F5F8] p-5">
+        <div>
+          <span className="inline-flex rounded-full bg-teal-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Free to join</span>
+          <p className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-navy-950">Founding-member waitlist</p>
+          <p className="mt-2 text-sm text-slate-600">Paid plans are not open yet. Get on the list and we will email you before they open.</p>
+        </div>
+        <ul className="space-y-2 text-sm font-semibold text-navy-950">
+          {['No card', 'No charge', 'Contests stay free'].map((t) => (
+            <li key={t} className="flex items-center gap-2">
+              <span className="grid h-5 w-5 place-items-center rounded-full bg-teal-600 text-[11px] text-white" aria-hidden="true">
+                ✓
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <Link to="/pricing#plan" className="btn-primary block px-4 py-3 text-center text-sm">
+          Join the waitlist
+        </Link>
+      </div>
+    </figure>
   )
 }

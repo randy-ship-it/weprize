@@ -38,7 +38,11 @@
     },
     {
       "source": "/contests/:slug",
-      "destination": "/index.html"
+      "destination": "/contests/:slug/index.html"
+    },
+    {
+      "source": "/contests/:slug/",
+      "destination": "/contests/:slug/index.html"
     },
     {
       "source": "/order/:token",

@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { RulesLinks } from '../components/RulesLinks'
+import { NotFound } from './NotFound'
 import { ELIGIBILITY } from '../lib/org'
 import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
 import { useContests } from '../hooks/useContests'
@@ -16,17 +17,7 @@ export function ContestDetail() {
   const { getBySlug, contests } = useContests()
   const contest = slug ? getBySlug(slug) : undefined
 
-  if (!contest) {
-    return (
-      <div className="rounded-2xl border border-dashed border-navy-950/20 bg-white p-10 text-center">
-        <p className="text-navy-950 font-semibold mb-2">Contest not found</p>
-        <p className="text-sm text-slate-600 mb-4">That slug is not in the draft seed.</p>
-        <Link to="/contests" className="text-teal-600 hover:underline text-sm">
-          Back to feed
-        </Link>
-      </div>
-    )
-  }
+  if (!contest) return <NotFound />
 
   const left = contest.days_left ?? daysLeft(contest.close_at_et)
   const exclusive = contest.exclusive || contest.source === 'scale_health'
