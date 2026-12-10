@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 /**
  * First-party attribution + conversion events.
  * src / pid / cid are persisted on first landing (localStorage + cookie, first touch wins).
@@ -118,4 +119,17 @@ export function loadConfig(): Promise<{ paid_checkout: boolean }> {
       .catch(() => ({ paid_checkout: false }))
   }
   return cfg
+}
+
+/** React hook: null while loading, then whether paid checkout (WEPRIZE_PAID_CHECKOUT=1) is open. */
+export function usePaidCheckout(): boolean | null {
+  const [open, setOpen] = useState<boolean | null>(null)
+  useEffect(() => {
+    let live = true
+    void loadConfig().then((c) => live && setOpen(Boolean(c.paid_checkout)))
+    return () => {
+      live = false
+    }
+  }, [])
+  return open
 }

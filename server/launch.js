@@ -7,6 +7,7 @@ import { Router } from 'express'
 import { createHash, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { normalizeConsentEmail, newSessionHash } from './audience-consent.js'
+import { QUEBEC_MSG, isQuebec } from './geo.js'
 
 export const EVENT_NAMES = new Set([
   'page_view',
@@ -222,6 +223,7 @@ export function createLaunchRouter() {
       if (!email) return res.status(400).json({ error: 'invalid_email', message: 'Enter a valid email.' })
       const region = clean(b.region, 8).toUpperCase()
       const age = clean(b.age_band, 8)
+      if (isQuebec(region)) return res.status(400).json({ error: 'not_available_in_quebec', message: QUEBEC_MSG })
       if (region && !REGIONS.has(region)) return res.status(400).json({ error: 'invalid_region' })
       if (age && !AGE_BANDS.includes(age)) return res.status(400).json({ error: 'invalid_age_band' })
       const share = b.share_consent === true

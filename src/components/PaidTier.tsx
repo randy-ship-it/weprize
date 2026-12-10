@@ -9,7 +9,7 @@ import { RulesLinks } from './RulesLinks'
 import { ELIGIBILITY } from '../lib/org'
 
 export const WAITLIST_CONSENT_TEXT =
-  'I agree to receive WePrize emails about free Canada contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
+  'I agree to receive WePrize emails about free Canada (excluding Quebec) and US contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
 
 /** Paid tier. Flag off (default): free founding-member waitlist, email plus unticked consent, no card. Flag on (WEPRIZE_PAID_CHECKOUT=1): the existing All in checkout. */
 export function PaidTier({ id = 'plans' }: { id?: string }) {

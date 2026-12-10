@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
+import { usePaidCheckout } from '../lib/track'
 
-const STEPS: [string, string][] = [
+const PAID_STEPS: [string, string][] = [
   ['Enter your basics once', 'Name, email, province. That is it.'],
   ['Pick All in', '$8/mo, billed $96 a year.'],
   ['We enter for you', 'Every curated contest we can file automatically, and new ones as they open.'],
   ['The price pays for our work', 'It covers the computing time (tokens) to enter every contest in the background. It does not buy better odds.'],
+]
+
+/** Shown while paid checkout is off (WEPRIZE_PAID_CHECKOUT not 1): free entry plus the free founding-member waitlist. */
+const FREE_STEPS: [string, string][] = [
+  ['Enter your basics once', 'Your email, then pick a free contest. No account, no card.'],
+  ['Join the founding-member waitlist', 'Free, no card, no charge. Paid plans are not open yet, and we will email you before they open.'],
+  ['We enter for you', 'Your free entry is filed for you, and you get a confirmation.'],
+  ['Free means free', 'No purchase necessary. Paying never buys better odds, and we cannot influence who wins.'],
 ]
 
 /** 9:16 explainer clip. Poster first; the file loads near the viewport, muted, inline, captions are in the video. */
@@ -14,6 +23,8 @@ export function ExplainerVideo({ id = 'how', heading = 'How it works' }: { id?: 
   const vid = useRef<HTMLVideoElement>(null)
   const [load, setLoad] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const paid = usePaidCheckout()
+  const STEPS = paid ? PAID_STEPS : FREE_STEPS
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => {
@@ -68,7 +79,7 @@ export function ExplainerVideo({ id = 'how', heading = 'How it works' }: { id?: 
                 autoPlay
                 playsInline
                 preload="metadata"
-                aria-label="How WePrize works: enter your basics once, pick All in, we enter every curated contest we can file for you"
+                aria-label={paid ? 'How WePrize works: enter your basics once, pick All in, we enter every curated contest we can file for you' : 'How WePrize works'}
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
               >

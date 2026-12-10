@@ -29,7 +29,35 @@
       "destination": "/spamfun/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/:page(contests|exclusives|how-it-works|pricing|success|onboarding|dashboard|waitlist|submit|methodology|advertise|business|rules|terms|privacy|disclaimer|profiles|for-agents|filters|qr|stickers|jackpot|partners|prizes|what-you-could-win|fd|embed)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:page(contests|exclusives|how-it-works|pricing|success|onboarding|dashboard|waitlist|submit|methodology|advertise|business|rules|terms|privacy|disclaimer|profiles|for-agents|filters|qr|stickers|jackpot|partners|prizes|what-you-could-win|fd|embed)/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contests/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/order/:token",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/c/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/qr/b2b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/r/:code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/featured/:slug",
       "destination": "/index.html"
     }
   ],

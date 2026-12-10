@@ -4,22 +4,9 @@ import { DisclaimerStrip } from '../components/DisclaimerStrip'
 import { createOrder, fetchIdentity, postIdentity } from '../lib/api'
 import { isPackId, PACK_LABELS, type PackId } from '../types/assist'
 import { useContests } from '../hooks/useContests'
+import { ProvinceSelect } from '../components/ProvinceSelect'
+import { PROVINCES, QUEBEC_MSG, isQuebec } from '../lib/geo'
 
-const PROVINCES = [
-  'AB',
-  'BC',
-  'MB',
-  'NB',
-  'NL',
-  'NS',
-  'NT',
-  'NU',
-  'ON',
-  'PE',
-  'QC',
-  'SK',
-  'YT',
-] as const
 
 type FormState = {
   fullName: string
@@ -53,7 +40,8 @@ function validate(f: FormState): FieldErrors {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Enter a real email you can check for codes.'
   if (!f.addressLine1.trim()) e.addressLine1 = 'Mailing address is required for prize shipping.'
   if (!f.city.trim()) e.city = 'City is required.'
-  if (!PROVINCES.includes(f.province as (typeof PROVINCES)[number])) e.province = 'Pick a province or territory.'
+  if (isQuebec(f.province)) e.province = QUEBEC_MSG
+  else if (!PROVINCES.includes(f.province as (typeof PROVINCES)[number])) e.province = 'Pick a province or territory.'
   const postal = f.postal.replace(/\s+/g, '').toUpperCase()
   if (!/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(postal)) e.postal = 'Use a Canadian postal code (e.g. M5V 2T6).'
   if (f.phone.trim()) {
@@ -280,19 +268,13 @@ export function Onboarding() {
           </label>
           <label className="block text-sm font-medium text-navy-950">
             Province
-            <select
-              autoComplete="address-level1"
+            <ProvinceSelect
               value={form.province}
-              onChange={(e) => set('province', e.target.value)}
+              onChange={(v) => set('province', v)}
               onBlur={() => setTouched((t) => ({ ...t, province: true }))}
-              className={fieldClass(show('province'))}
-            >
-              {PROVINCES.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
+              className={fieldClass(isQuebec(form.province) ? QUEBEC_MSG : show('province'))}
+            />
+            {show('province') && !isQuebec(form.province) ? <p className="mt-1 text-xs text-rose-600">{errors.province}</p> : null}
           </label>
           <label className="block text-sm font-medium text-navy-950">
             Postal

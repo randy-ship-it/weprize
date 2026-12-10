@@ -5,6 +5,7 @@
 import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
 import { nowIso } from '../ids.js'
+import { QUEBEC_MSG, isQuebec } from '../geo.js'
 
 export function createConsumersPartnersRouter({ getStore }) {
   const router = Router()
@@ -29,6 +30,7 @@ export function createConsumersPartnersRouter({ getStore }) {
       if (!email) return res.status(400).json({ error: 'invalid_email' })
       const name = String(req.body?.name || '').trim().slice(0, 120)
       if (!name) return res.status(400).json({ error: 'name_required' })
+      if (isQuebec(req.body?.province)) return res.status(400).json({ error: 'not_available_in_quebec', message: QUEBEC_MSG })
 
       const profile = {
         email,
