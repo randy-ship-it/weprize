@@ -30,6 +30,7 @@ import {
   waitlistConsentVersion,
 } from './audience-consent.js'
 import { isCustomerActionReason, isStoreOutage } from './fulfillment.js'
+import { createLaunchRouter, paidCheckoutOpen, recordEvent, cleanAttr } from './launch.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = join(__dirname, '..')
@@ -81,6 +82,8 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object
       await fulfillCheckoutSession(store, session)
+      const m = session.metadata || {}
+      void recordEvent('paid', { src: m.wp_src, pid: m.wp_pid, cid: m.wp_cid }, { pack: m.pack }, '/api/stripe/webhook')
     } else if (event.type === 'invoice.paid') {
       await handleInvoicePaid(store, event.data.object)
     } else if (event.type === 'invoice.payment_failed') {
@@ -111,6 +114,7 @@ app.use('/api/fsc', fscRouter)
 app.use('/api/sr', srRouter)
 
 app.use('/api/qr', createQrRouter({ getStore, stripe }))
+app.use('/api', createLaunchRouter())
 app.use('/api', createPartnerInquiriesRouter({ getStore }))
 app.use('/api', createConsumersPartnersRouter({ getStore }))
 
@@ -170,6 +174,9 @@ app.post('/api/audience/consent', async (req, res) => {
       consentVersion: waitlistConsentVersion(),
       sessionHash: newSessionHash(email),
     })
+    const evAttr = req.body?.attr
+    if (!result.existing) void recordEvent('signup', evAttr, { source }, '/api/audience/consent', req)
+    if (planInterest === 'founding_member_waitlist' || planInterest === 'all_in_waitlist') void recordEvent('paid_tier_waitlist', evAttr, {}, '/pricing', req)
     res.json({
       ok: true,
       existing: Boolean(result.existing),
@@ -207,9 +214,8 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
  */
 app.post('/api/checkout', async (req, res) => {
   try {
-    // Checkout is ON for All in (owner go, Dec 1). Kill switch: set WEPRIZE_PAID_CHECKOUT=0 to close it again.
-    // Does not cancel anyone who already paid.
-    if (process.env.WEPRIZE_PAID_CHECKOUT === '0') {
+    // Paid checkout is OFF unless WEPRIZE_PAID_CHECKOUT=1 (launch flag, default off). Does not cancel anyone who already paid.
+    if (!paidCheckoutOpen()) {
       return res.status(503).json({
         error: 'paid_not_open',
         message: 'Paid plans are not open right now. Nothing was charged.',
@@ -242,6 +248,8 @@ app.post('/api/checkout', async (req, res) => {
       // Only when Stripe Tax is configured and registrations are verified: STRIPE_AUTOMATIC_TAX=1
       automaticTax: process.env.STRIPE_AUTOMATIC_TAX === '1',
     })
+    const attr = cleanAttr(req.body?.attr)
+    for (const k of ['src', 'pid', 'cid']) if (attr[k]) sessionParams.metadata[`wp_${k}`] = attr[k]
     const session = await stripe.checkout.sessions.create(sessionParams)
     if (!session?.url) {
       return res.status(502).json({

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 
-/** Gamified prize-category spinner — NO contest URLs, NO entry mechanics. */
+/** Gamified prize-category spinner, NO contest URLs, NO entry mechanics. */
 const REELS = [
   ['Recovery gear', 'Sleep upgrades', 'Nutrition kits', 'Fitness prizes', 'Wellness weekends'],
   ['Vitamins & more', 'Massage gear', 'Hydration kits', 'Yoga escapes', 'Skincare hauls'],
-  ['Canada pool', 'Brand drops', 'Seasonal heat', 'Local exclusives', 'Mystery stack'],
+  ['Canada pool', 'Brand drops', 'Seasonal heat', 'Local partners', 'Mystery stack'],
 ]
 
 type Props = { liveCount: number }
@@ -55,7 +55,7 @@ export function PrizeSpinner({ liveCount }: Props) {
       <h2 className="text-xl font-bold text-navy-950 mb-1">What could drop this week?</h2>
       <p className="text-sm text-slate-600 mb-4">
         <span className="tabular font-semibold text-teal-700">{liveCount}</span> live contests in the Canada-first pool.
-        Spin for vibes — details stay inside WePrize assist.
+        Spin for vibes, details stay inside WePrize assist.
       </p>
       <div className="grid grid-cols-3 gap-2 mb-4">
         {REELS.map((reel, i) => (
@@ -83,7 +83,7 @@ export function PrizeSpinner({ liveCount }: Props) {
         </p>
       )}
       <p className="mt-3 text-[11px] text-slate-500 text-center">
-        Estimates aren&apos;t a guarantee. Contests stay free on brand sites — we don&apos;t publish the book.
+        Estimates aren&apos;t a guarantee. Contests stay free on brand sites, we don&apos;t publish the book.
       </p>
     </div>
   )

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { closesLabel, moneyWhole, oneIn, openCards, type EvCard } from '../lib/ev'
+import { ELIGIBILITY } from '../lib/org'
 
 function Row({ c }: { c: EvCard }) {
   return (
@@ -7,10 +8,11 @@ function Row({ c }: { c: EvCard }) {
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold text-navy-950">{c.l}</p>
         {c.soon ? <p className="text-[11px] font-semibold text-slate-500">Coming soon · not open for entry</p> : null}
+        <p className="text-[11px] text-slate-500" data-testid="eligibility">{ELIGIBILITY}</p>
       </div>
       <p className="tabular shrink-0 text-right text-sm font-extrabold text-navy-950 sm:text-left">{moneyWhole(c.v)}{c.soon ? '+' : ''}</p>
       <p className="col-span-2 flex flex-wrap gap-x-3 text-xs text-slate-500 sm:col-span-2 sm:contents">
-        <span className="sm:text-sm">{c.soon ? '—' : c.close ? `Closes ${closesLabel(c.close)}` : 'Open'}</span>
+        <span className="sm:text-sm">{c.soon ? '-' : c.close ? `Closes ${closesLabel(c.close)}` : 'Open'}</span>
         <span className="tabular sm:text-sm">{c.soon ? 'Odds pending' : oneIn(c.odds)}</span>
       </p>
     </li>

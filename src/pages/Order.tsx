@@ -10,8 +10,9 @@ import {
   type ServerOrder,
 } from '../lib/api'
 import { APPLY_STATUS_LABELS, type ApplyStatus } from '../types/assist'
+import { ProvinceSelect } from '../components/ProvinceSelect'
+import { QUEBEC_MSG, isQuebec } from '../lib/geo'
 
-const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'] as const
 
 type FormState = {
   legal_name: string
@@ -114,6 +115,11 @@ export function Order() {
       phone: form.phone.trim() || undefined,
       dob: form.dob.trim() || undefined,
     }
+    if (isQuebec(body.province)) {
+      setFormError(QUEBEC_MSG)
+      setSaving(false)
+      return
+    }
     if (!body.legal_name || !body.email || !body.address1 || !body.city || !body.province || !body.postal) {
       setFormError('Please fill every required field. We only use what you provide.')
       setSaving(false)
@@ -180,7 +186,7 @@ export function Order() {
         <p className="section-kicker">Your assist</p>
         <h1 className="text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">{order.pack_label}</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
-          {order.message} Contests stay free on brand sites. Your fee is for research and time — not odds, not
+          {order.message} Contests stay free on brand sites. Your fee is for research and time, not odds, not
           influence. Queued is not a submission.
         </p>
       </header>
@@ -234,18 +240,12 @@ export function Order() {
             ))}
             <label className="block text-sm">
               <span className="font-medium text-navy-950">Province</span>
-              <select
+              <ProvinceSelect
                 required
                 value={form.province}
-                onChange={(e) => setForm((prev) => ({ ...prev, province: e.target.value }))}
+                onChange={(v) => setForm((prev) => ({ ...prev, province: v }))}
                 className="mt-1.5 w-full rounded-xl border border-navy-950/10 bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-teal-600/30"
-              >
-                {PROVINCES.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </select>
+              />
             </label>
             <label className="block text-sm">
               <span className="font-medium text-navy-950">Country</span>

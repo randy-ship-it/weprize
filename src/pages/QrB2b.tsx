@@ -14,7 +14,7 @@ export function QrB2b() {
   const [busy, setBusy] = useState(false)
 
   const terms =
-    'As a WePrize B2B rep, you earn a share of WePrize’s cut from purchases attributed to businesses you recruit (starts at 35% of WePrize’s share). Rep earnings last 24 months per business you bring in — after that, your share on that business stops unless you buy a Trailer at 3× trailing revenue, which locks 15% forever on that account. WePrize can change rates anytime. No spam, no fake signups, no fraud.'
+    'As a WePrize B2B rep, you earn a share of WePrize’s cut from purchases attributed to businesses you recruit (starts at 35% of WePrize’s share). Rep earnings last 24 months per business you bring in, after that, your share on that business stops unless you buy a Trailer at 3× trailing revenue, which locks 15% forever on that account. WePrize can change rates anytime. No spam, no fake signups, no fraud.'
 
   async function claim(e: React.FormEvent) {
     e.preventDefault()
@@ -83,7 +83,7 @@ export function QrB2b() {
         <p className="section-kicker mb-2">B2B recruitment</p>
         <h1 className="text-3xl font-bold text-navy-950 mb-2">Get stores signed up. Keep a cut.</h1>
         <p className="text-slate-600">
-          Get convenience stores signed up. They get a big commission. You get 35% of WePrize&apos;s cut for 24 months —
+          Get convenience stores signed up. They get a big commission. You get 35% of WePrize&apos;s cut for 24 months, 
           then buy a Trailer to keep 15% forever.
         </p>
       </section>
@@ -143,7 +143,7 @@ export function QrB2b() {
                         className="mt-2 btn-primary text-xs px-3 py-1.5"
                         onClick={() => buyTrailer(String(b.business_code))}
                       >
-                        Buy trailer — keep 15% forever ($
+                        Buy trailer, keep 15% forever ($
                         {((((b.trailer_price_cents as number) || 0) / 100)).toFixed(0)})
                       </button>
                     ) : null}

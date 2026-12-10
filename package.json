@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/b64-assets.mjs && tsc -b && vite build",
+    "build": "node scripts/b64-assets.mjs && tsc -b && vite build && node scripts/copy-404.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "start": "bash scripts/start-autoscale.sh",
@@ -13,6 +13,7 @@
     "worker:dry": "DRY_RUN=1 node scripts/fulfill-worker.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.8.2",
     "express": "^5.2.1",
     "lucide-react": "^1.84.0",

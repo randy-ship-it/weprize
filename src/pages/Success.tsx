@@ -39,7 +39,7 @@ export function Success() {
         if (!cancelled) {
           setLiveOrder(null)
           setLiveError(
-            'Payment received. We are still confirming your order — refresh in a few seconds, or recover with the email you used at checkout.',
+            'Payment received. We are still confirming your order, refresh in a few seconds, or recover with the email you used at checkout.',
           )
         }
       })
@@ -57,7 +57,7 @@ export function Success() {
       {
         n: '2',
         title: 'Share your identity',
-        body: 'Legal name, email, and mailing address you own — required before any contest can be queued.',
+        body: 'Legal name, email, and mailing address you own, required before any contest can be queued.',
       },
       {
         n: '3',
@@ -119,7 +119,7 @@ export function Success() {
               <span className="font-semibold text-navy-950">{meta.name}</span>
               {' · '}
               <span className="tabular-nums">{meta.price}</span>
-              {' — '}
+              {', '}
               {meta.blurb}
             </>
           ) : liveOrder ? (
@@ -150,14 +150,14 @@ export function Success() {
           <p className="text-sm font-semibold text-navy-950">Link your payment → identity form</p>
           <p className="text-xs leading-relaxed text-slate-600">
             Your success page is missing <code className="font-mono text-[11px]">session_id</code> (Stripe Dashboard
-            redirect not set yet). Payment can still be live — recover with the <strong>exact email</strong> from
+            redirect not set yet). Payment can still be live, recover with the <strong>exact email</strong> from
             checkout, or open the order link we email when Resend is configured. Then share legal identity on your order
             page so we can apply.
           </p>
           <ol className="list-decimal space-y-1 pl-4 text-xs text-slate-600">
             <li>Recover order (email below) or use the emailed /order link</li>
             <li>Submit legal name, email, address, city, province, postal (phone/DOB optional)</li>
-            <li>We queue AUTO_OK applies — you tap codes when brands ask</li>
+            <li>We queue AUTO_OK applies, you tap codes when brands ask</li>
           </ol>
         </div>
       ) : null}
@@ -180,13 +180,13 @@ export function Success() {
 
         {continueTo ? (
           <Link to={continueTo} className="btn-primary inline-flex w-full justify-center px-6 py-3 text-sm sm:w-auto">
-            Open your order — share identity
+            Open your order, share identity
           </Link>
         ) : (
           <div className="space-y-3 rounded-xl bg-slate-50 ring-1 ring-slate-200/80 px-3.5 py-3">
             <p className="text-xs font-semibold text-navy-950">Recover my order</p>
             <p className="text-[11px] leading-relaxed text-slate-500">
-              Use the exact email from Stripe checkout. We return your latest paid order only — no other accounts.
+              Use the exact email from Stripe checkout. We return your latest paid order only, no other accounts.
             </p>
             <form onSubmit={onRecover} className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <label className="sr-only" htmlFor="recover-email">
@@ -217,9 +217,9 @@ export function Success() {
         <div className="space-y-1.5 rounded-xl bg-teal-50/70 ring-1 ring-teal-200/60 px-3.5 py-3">
           <p className="text-xs font-semibold text-teal-900">Know someone who wastes hours on contest forms?</p>
           <p className="text-[11px] leading-relaxed text-teal-800/90">
-            Send your peer link. Free contests stay free — optional assist if they want it. No cash referral rewards.
+            Send your peer link. Free contests stay free, optional assist if they want it. No cash referral rewards.
           </p>
-          <ShareButton label="Pass your link — help a friend skip the busywork" variant="next" />
+          <ShareButton label="Pass your link, help a friend skip the busywork" variant="next" />
         </div>
       </div>
 
@@ -228,7 +228,7 @@ export function Success() {
         <p className="text-xs leading-relaxed text-slate-600">
           Contests are free. Your fee is for research and time on eligible AUTO_OK entries. Estimates are not a
           guarantee. We cannot influence who wins. One personal profile for you; friends = apply-on-behalf with their
-          consent and identity. Max 10 purchases per buyer — not a bulk business tool. We never invent emails or phones.
+          consent and identity. Max 10 purchases per buyer, not a bulk business tool. We never invent emails or phones.
         </p>
         <DisclaimerStrip />
       </div>

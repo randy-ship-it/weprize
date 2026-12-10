@@ -1,4 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
+import { RulesLinks } from '../components/RulesLinks'
+import { NotFound } from './NotFound'
+import { ELIGIBILITY } from '../lib/org'
+import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
 import { useContests } from '../hooks/useContests'
 import { FrictionBadgeRow } from '../components/FrictionBadge'
 import { AutoClassChip } from '../components/AutoClassChip'
@@ -13,17 +17,7 @@ export function ContestDetail() {
   const { getBySlug, contests } = useContests()
   const contest = slug ? getBySlug(slug) : undefined
 
-  if (!contest) {
-    return (
-      <div className="rounded-2xl border border-dashed border-navy-950/20 bg-white p-10 text-center">
-        <p className="text-navy-950 font-semibold mb-2">Contest not found</p>
-        <p className="text-sm text-slate-600 mb-4">That slug is not in the draft seed.</p>
-        <Link to="/contests" className="text-teal-600 hover:underline text-sm">
-          Back to feed
-        </Link>
-      </div>
-    )
-  }
+  if (!contest) return <NotFound />
 
   const left = contest.days_left ?? daysLeft(contest.close_at_et)
   const exclusive = contest.exclusive || contest.source === 'scale_health'
@@ -48,7 +42,7 @@ export function ContestDetail() {
         <div className="flex flex-wrap items-center gap-2">
           {exclusive ? (
             <span className="inline-flex rounded-full border border-soft-gold/50 bg-soft-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-800">
-              Exclusive · Scale Health
+              Partner · Scale Health
             </span>
           ) : null}
           <AutoClassChip value={contest.auto_class} />
@@ -93,13 +87,18 @@ export function ContestDetail() {
 
       <section className="card-surface rounded-2xl p-5 space-y-2 text-sm text-slate-600">
         <p>
-          <span className="font-medium text-navy-950">Eligibility:</span>{' '}
+          <span className="font-medium text-navy-950">Sponsor:</span> {sponsorOf(contest)}
+        </p>
+        <p data-testid="eligibility">
+          <span className="font-medium text-navy-950">WePrize:</span> {ELIGIBILITY}
+        </p>
+        <p>
+          <span className="font-medium text-navy-950">Sponsor eligibility:</span>{' '}
           {contest.eligibility_summary ?? 'See official rules.'}
         </p>
         <p>
           <span className="font-medium text-navy-950">Provinces:</span>{' '}
-          {contest.provinces?.join(', ') ?? 'See rules'} · QC ok:{' '}
-          {contest.qc_ok == null ? 'unknown' : contest.qc_ok ? 'yes' : 'no'}
+          {contest.provinces?.join(', ') ?? 'See rules'}
         </p>
         <p>
           <span className="font-medium text-navy-950">Household rule:</span>{' '}
@@ -123,22 +122,24 @@ export function ContestDetail() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        {/* Public URLs stripped — inventory stays server-side for assist fulfill */}
+        {/* Public URLs stripped, inventory stays server-side for assist fulfill */}
         <Link to="/pricing" className="btn-primary px-5 py-2.5 text-sm">
           Let WePrize apply
         </Link>
         <Link to="/jackpot" className="btn-ghost px-5 py-2.5 text-sm text-navy-950">
           Survey → +10 free applies
         </Link>
-        <Link to="/waitlist" className="rounded-xl border border-teal-600/40 bg-teal-50 px-5 py-2.5 text-sm font-semibold text-teal-700">
-          Start free
-        </Link>
+        <a href="/#free" className="rounded-xl border border-teal-600/40 bg-teal-50 px-5 py-2.5 text-sm font-semibold text-teal-700">
+          Enter free now
+        </a>
         {exclusive ? (
           <Link to="/exclusives" className="btn-ghost px-5 py-2.5 text-sm text-navy-950">
-            All exclusives
+            All partner contests
           </Link>
         ) : null}
       </div>
+
+      <RulesLinks sponsorRules={sponsorRulesUrl(contest)} sponsor={sponsorOf(contest)} />
 
       <div className="rounded-xl border border-dashed border-navy-950/15 bg-white/70 p-4 text-xs text-slate-600">
         Receipt vault (coming) · assist statuses: queued → applied → confirm_sent → customer_otp → confirmed | failed · Contest Bot engine

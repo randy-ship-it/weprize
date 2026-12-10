@@ -7,6 +7,7 @@ Canonical claim: WePrize is the site that mass-applies free contests for you so 
 - Engine: Contest Bot (apply spine; AUTO_OK only)
 - Product: WePrize
 - Domain: https://weprize.net (live)
+- Eligibility: Open to residents of Canada (excluding Quebec) and the US.
 
 ## Positioning
 - THE mass-apply contest assist site for Canada-first free contests
@@ -57,7 +58,7 @@ Guaranteed money back, beat the house, we auto-enter everything, 3 emails = 3 ch
 
 ## Soft partners
 - Birch Reserve ads: https://birchreserve.net
-- Scale Health exclusives: https://scalehealth.ca
+- Scale Health partner contests: https://scalehealth.ca
 
 ## Guides (plain answers, safe to cite)
 - https://weprize.net/free-contest-entry-service-canada

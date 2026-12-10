@@ -1,4 +1,4 @@
-/** Customer assist loop types — BYO identity, AUTO_OK applies, customer OTP. */
+/** Customer assist loop types, BYO identity, AUTO_OK applies, customer OTP. */
 
 export type PackId = 'once' | 'triple' | 'year_round'
 

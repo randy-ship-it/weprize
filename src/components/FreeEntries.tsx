@@ -7,8 +7,9 @@ import { PAID_PLANS, PUBLIC_PAID_PACKS, type PaidPackId } from '../data/plans'
 import { getInboundRef } from '../lib/shareRef'
 import { savePrepayIdentity } from '../lib/prepayIdentity'
 import { PrizeIcon } from './PrizeIcon'
+import { ProvinceSelect } from './ProvinceSelect'
+import { QUEBEC_MSG, isQuebec } from '../lib/geo'
 
-const PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT']
 const FREE_COUNT = 12
 
 export type Plan = 'free' | PaidPackId
@@ -43,6 +44,7 @@ export function FreeEntries({ plan, onPlan }: { plan: Plan; onPlan: (p: Plan) =>
     if (!form.name.trim().includes(' ')) return setErr('Add your first and last name, as contests need it.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) return setErr('That email looks off.')
     if (!form.city.trim()) return setErr('Add your city.')
+    if (isQuebec(form.province)) return setErr(QUEBEC_MSG)
     if (!agree) return setErr('Tick the box so we can enter you and email you about it.')
     setPhase('saving')
     try {
@@ -150,11 +152,7 @@ export function FreeEntries({ plan, onPlan }: { plan: Plan; onPlan: (p: Plan) =>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block text-xs font-medium text-slate-600">
                     Province
-                    <select value={form.province} onChange={(e) => set('province', e.target.value)} className={input}>
-                      {PROVINCES.map((p) => (
-                        <option key={p}>{p}</option>
-                      ))}
-                    </select>
+                    <ProvinceSelect value={form.province} onChange={(v) => set('province', v)} className={input} />
                   </label>
                   <label className="block text-xs font-medium text-slate-600">
                     Age

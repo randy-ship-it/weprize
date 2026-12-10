@@ -1,6 +1,8 @@
 import { Suspense, useEffect } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { captureInboundRef } from '../lib/shareRef'
+import { captureAttribution, track } from '../lib/track'
+import { FOOTER_LINE } from '../lib/org'
 import { DisclaimerStrip } from './DisclaimerStrip'
 
 export function Layout() {
@@ -9,6 +11,10 @@ export function Layout() {
   useEffect(() => {
     captureInboundRef()
   }, [])
+  useEffect(() => {
+    captureAttribution()
+    track('page_view')
+  }, [path])
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <header className="sticky top-0 z-30 border-b border-[#E6E9EE] bg-white/95 backdrop-blur-sm">
@@ -31,7 +37,7 @@ export function Layout() {
         </div>
       </header>
       <main className={home ? 'flex-1 w-full' : 'flex-1 mx-auto w-full max-w-[1200px] px-4 py-8'}>
-        <Suspense fallback={<div className="min-h-[50vh]" />}>
+        <Suspense fallback={<div className="min-h-screen" />}>
           <Outlet />
         </Suspense>
       </main>
@@ -71,8 +77,8 @@ export function Layout() {
             title="Partners"
             links={[
               ['/partners', 'Partner with us'],
-              ['/advertise', 'Advertise'],
-              ['/exclusives', 'Exclusives'],
+              ['/business', 'For business'],
+              ['/exclusives', 'Partner contests'],
               ['/qr', 'QR stickers'],
               ['/for-agents', 'For agents'],
             ]}
@@ -85,6 +91,7 @@ export function Layout() {
           <FooterCol
             title="Legal"
             links={[
+              ['/rules', 'Rules'],
               ['/methodology', 'Methodology'],
               ['/disclaimer', 'Disclaimer'],
               ['/terms', 'Terms'],
@@ -101,9 +108,10 @@ export function Layout() {
             <a href="https://connexontario.ca/our-services/gambling-treatment/" target="_blank" rel="noopener noreferrer" className="underline hover:text-navy-950">Problem Gambling Helpline: 1-866-531-2600</a>
           </p>
         </div>
-        <div className="mx-auto max-w-[1100px] px-4 pb-8">
+        <div className="mx-auto max-w-[1100px] px-4 pb-4">
           <DisclaimerStrip />
         </div>
+        <p className="mx-auto max-w-[1100px] px-4 pb-8 text-xs text-slate-500" data-testid="footer-address">{FOOTER_LINE}</p>
       </footer>
     </div>
   )

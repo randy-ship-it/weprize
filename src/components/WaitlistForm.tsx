@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { addWaitlistEmail, getWaitlistEmails } from '../lib/waitlist'
 
 const CONSENT_TEXT =
-  'I agree to receive WePrize emails about free Canada contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
+  'I agree to receive WePrize emails about free Canada (excluding Quebec) and US contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
 
 type Props = {
   source?: 'waitlist' | 'pricing' | 'home'

@@ -85,7 +85,7 @@ export function Dashboard() {
 
   if (loading) {
     return (
-      <div className="max-w-3xl mx-auto space-y-4 animate-pulse">
+      <div className="max-w-3xl mx-auto space-y-4 animate-pulse min-h-[70vh]">
         <div className="h-8 w-48 rounded-lg bg-slate-200/80" />
         <div className="h-28 rounded-2xl bg-slate-200/60" />
         <div className="h-40 rounded-2xl bg-slate-200/50" />
@@ -102,7 +102,7 @@ export function Dashboard() {
         <h1 className="text-2xl sm:text-3xl font-bold text-navy-950 tracking-tight">No pack yet</h1>
         <p className="text-sm text-slate-600 leading-relaxed">
           Unlock All in assist, then we’ll guide you through identity and your apply queue.
-          Live queues live on your order link — recover with the exact checkout email below.
+          Live queues live on your order link, recover with the exact checkout email below.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/pricing" className="btn-primary px-5 py-2.5 text-sm">
@@ -115,7 +115,7 @@ export function Dashboard() {
         <div className="card-surface space-y-3 rounded-2xl p-4 text-left">
           <p className="text-xs font-semibold text-navy-950">Recover my paid order</p>
           <p className="text-[11px] leading-relaxed text-slate-500">
-            Use the exact email from Stripe checkout. We return your latest paid order only — then open
+            Use the exact email from Stripe checkout. We return your latest paid order only, then open
             /order/… for identity and applies.
           </p>
           <form onSubmit={onRecover} className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -174,7 +174,7 @@ export function Dashboard() {
           <p className="section-kicker mb-1.5">Your assist</p>
           <h1 className="text-2xl sm:text-3xl font-bold text-navy-950 tracking-tight">Dashboard</h1>
           <p className="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-xl">
-            This demo shows queue states. A contest is submitted only when a receipt exists. Nudge cards appear when a brand needs a code or confirm — estimates only, never
+            This demo shows queue states. A contest is submitted only when a receipt exists. Nudge cards appear when a brand needs a code or confirm, estimates only, never
             a guarantee.
           </p>
         </div>
@@ -273,7 +273,7 @@ export function Dashboard() {
             {rest.map((a) => (
               <ApplyRow key={a.id} apply={a} />
             ))}
-            {/* keep needs_you also listed? They're in Needs you section — rest excludes them. Good. */}
+            {/* keep needs_you also listed? They're in Needs you section, rest excludes them. Good. */}
           </ul>
         )}
       </section>

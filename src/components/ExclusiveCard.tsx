@@ -21,7 +21,7 @@ export function ExclusiveCard({
   const [count, setCount] = useState(getExclusivesWaitlist().length)
 
   function notify() {
-    const email = window.prompt('Email for exclusives notify (stored locally only)')
+    const email = window.prompt('Email for partner contests notify (stored locally only)')
     if (!email) return
     const res = addExclusivesWaitlistEmail(email)
     setMsg(res.message)
@@ -36,7 +36,7 @@ export function ExclusiveCard({
     >
       <div className="flex flex-wrap items-center gap-2 mb-3">
         <span className="inline-flex rounded-full border border-soft-gold/50 bg-soft-gold/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-800">
-          Exclusive · Scale Health
+          Partner · Scale Health
         </span>
         <span className="rounded-full bg-navy-950/5 px-2 py-0.5 text-[10px] font-semibold uppercase text-navy-800">
           {STATUS[exclusive.status]}
@@ -62,7 +62,7 @@ export function ExclusiveCard({
       <div className="flex flex-wrap gap-2 items-center">
         {exclusive.contest_slug ? (
           <Link to={`/contests/${exclusive.contest_slug}`} className="btn-primary px-4 py-2 text-sm">
-            {exclusive.cta_label || 'Open exclusive'}
+            {exclusive.cta_label || 'Open partner contest'}
           </Link>
         ) : (
           <button type="button" onClick={notify} className="btn-primary px-4 py-2 text-sm">

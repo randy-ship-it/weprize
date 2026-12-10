@@ -17,7 +17,7 @@ export function PrizeTease({ examples }: { examples: PrizeExample[] }) {
             Grand prizes on the board right now
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-            Dollar amounts are estimated ARV from public listings — examples of prizes in the book, not prizes you are
+            Dollar amounts are estimated ARV from public listings, examples of prizes in the book, not prizes you are
             guaranteed, and not odds. Paying does not change who wins.
           </p>
         </div>

@@ -4,22 +4,9 @@ import { DisclaimerStrip } from '../components/DisclaimerStrip'
 import { createOrder, fetchIdentity, postIdentity } from '../lib/api'
 import { isPackId, PACK_LABELS, type PackId } from '../types/assist'
 import { useContests } from '../hooks/useContests'
+import { ProvinceSelect } from '../components/ProvinceSelect'
+import { PROVINCES, QUEBEC_MSG, isQuebec } from '../lib/geo'
 
-const PROVINCES = [
-  'AB',
-  'BC',
-  'MB',
-  'NB',
-  'NL',
-  'NS',
-  'NT',
-  'NU',
-  'ON',
-  'PE',
-  'QC',
-  'SK',
-  'YT',
-] as const
 
 type FormState = {
   fullName: string
@@ -53,12 +40,13 @@ function validate(f: FormState): FieldErrors {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = 'Enter a real email you can check for codes.'
   if (!f.addressLine1.trim()) e.addressLine1 = 'Mailing address is required for prize shipping.'
   if (!f.city.trim()) e.city = 'City is required.'
-  if (!PROVINCES.includes(f.province as (typeof PROVINCES)[number])) e.province = 'Pick a province or territory.'
+  if (isQuebec(f.province)) e.province = QUEBEC_MSG
+  else if (!PROVINCES.includes(f.province as (typeof PROVINCES)[number])) e.province = 'Pick a province or territory.'
   const postal = f.postal.replace(/\s+/g, '').toUpperCase()
   if (!/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(postal)) e.postal = 'Use a Canadian postal code (e.g. M5V 2T6).'
   if (f.phone.trim()) {
     const digits = f.phone.replace(/\D/g, '')
-    if (digits.length < 10) e.phone = 'Phone looks short — include area code, or leave blank.'
+    if (digits.length < 10) e.phone = 'Phone looks short, include area code, or leave blank.'
   }
   if (f.dob.trim()) {
     const d = new Date(f.dob)
@@ -154,7 +142,7 @@ export function Onboarding() {
           Whose identity should be on the queue?
         </h1>
         <p className="text-sm text-slate-600 leading-relaxed">
-          One personal profile for you — a real legal adult. Queuing for a friend? Use <em>their</em> consent and identity, not a fake email.
+          One personal profile for you, a real legal adult. Queuing for a friend? Use <em>their</em> consent and identity, not a fake email.
           Saving identity queues open AUTO_OK contests. It does not submit them. You tap a code only after a brand asks.
           Max 10 purchases per buyer (not a bulk business tool).
         </p>
@@ -280,19 +268,13 @@ export function Onboarding() {
           </label>
           <label className="block text-sm font-medium text-navy-950">
             Province
-            <select
-              autoComplete="address-level1"
+            <ProvinceSelect
               value={form.province}
-              onChange={(e) => set('province', e.target.value)}
+              onChange={(v) => set('province', v)}
               onBlur={() => setTouched((t) => ({ ...t, province: true }))}
-              className={fieldClass(show('province'))}
-            >
-              {PROVINCES.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
+              className={fieldClass(isQuebec(form.province) ? QUEBEC_MSG : show('province'))}
+            />
+            {show('province') && !isQuebec(form.province) ? <p className="mt-1 text-xs text-rose-600">{errors.province}</p> : null}
           </label>
           <label className="block text-sm font-medium text-navy-950">
             Postal
@@ -311,7 +293,7 @@ export function Onboarding() {
 
         <div className="rounded-xl bg-ice-50 border border-navy-950/8 px-3.5 py-3 text-xs text-slate-600 leading-relaxed">
           <strong className="text-navy-950">No ROI promises.</strong> Fee = research + time on free eligible entries.
-          Book value is an estimate from entries we submit — not a guarantee. Guardrails: 1 personal profile; friends =
+          Book value is an estimate from entries we submit, not a guarantee. Guardrails: 1 personal profile; friends =
           apply-on-behalf with consent; max 10 purchases per buyer email. Household rules: one identity per person;
           we refuse a second apply when rules say one-per-household.
         </div>

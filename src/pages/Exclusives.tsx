@@ -14,23 +14,23 @@ export function Exclusives() {
   return (
     <div className="space-y-8">
       <header className="max-w-3xl">
-        <p className="section-kicker mb-2">Exclusive · Scale Health</p>
+        <p className="section-kicker mb-2">Partner · Scale Health</p>
         <h1 className="text-3xl font-bold text-navy-950 tracking-tight mb-3">
-          WePrize exclusives · powered with Scale Health
+          WePrize partner contests · powered with Scale Health
         </h1>
         <p className="text-slate-600 text-sm leading-relaxed">
-          First-party exclusives on our rails with{' '}
+          First-party partner contests on our rails with{' '}
           <a href="https://scalehealth.ca" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
             Scale Health
           </a>
-          . Cool supply brands on industry insider hubs — example store: DR-HO. Win store credit you can use on any participating hub. Free entry when open. Estimates only — not a win guarantee. Not medical advice.
+          . Cool supply brands on industry insider hubs, example store: DR-HO. Win store credit you can use on any participating hub. Free entry when open. Estimates only, not a win guarantee. Not medical advice.
         </p>
       </header>
 
       {flagship ? <ExclusiveCard exclusive={flagship} featured /> : null}
 
       <section>
-        <h2 className="text-lg font-semibold text-navy-950 mb-3">Future exclusives lane</h2>
+        <h2 className="text-lg font-semibold text-navy-950 mb-3">Future partner contests</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {rest.map((e) => (
             <ExclusiveCard key={e.id} exclusive={e} />

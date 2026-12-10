@@ -6,11 +6,11 @@ import { createHash, randomBytes } from 'node:crypto'
 
 /** Customer-facing opt-in text. Change = new consent_version hash. No em dashes. */
 export const WAITLIST_CONSENT_TEXT =
-  'I agree to receive WePrize emails about free Canada contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
+  'I agree to receive WePrize emails about free Canada (excluding Quebec) and US contests and optional assist packs. Contests stay free. Optional packs buy research and time only, not better odds. We cannot influence who wins. Unsubscribe anytime.'
 
 export function waitlistConsentVersion() {
   const h = createHash('sha256').update(WAITLIST_CONSENT_TEXT).digest('hex')
-  return `waitlist_v1-text-sha256:${h}`
+  return `waitlist_v2-2026-12-09-text-sha256:${h}`
 }
 
 export function newSessionHash(email) {
@@ -29,4 +29,4 @@ export function normalizeConsentEmail(raw) {
   return email
 }
 
-export const ALLOWED_SOURCES = new Set(['waitlist', 'pricing', 'home', 'qr', 'popup'])
+export const ALLOWED_SOURCES = new Set(['waitlist', 'pricing', 'home', 'qr', 'popup', 'free_entry', 'fd', 'embed'])

@@ -3,6 +3,8 @@
  * Accepts spec names (legal_name, address1) and Emma UI aliases (fullName, addressLine1).
  */
 
+import { QUEBEC_MSG, isQuebec } from './geo.js'
+
 const REQUIRED = ['legal_name', 'email', 'address1', 'city', 'province', 'postal']
 
 export function normalizeIdentity(body) {
@@ -25,6 +27,13 @@ export function normalizeIdentity(body) {
     err.status = 400
     err.code = 'identity_incomplete'
     err.missing = missing
+    throw err
+  }
+
+  if (isQuebec(mapped.province)) {
+    const err = new Error(QUEBEC_MSG)
+    err.status = 400
+    err.code = 'not_available_in_quebec'
     throw err
   }
 

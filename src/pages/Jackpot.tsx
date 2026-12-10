@@ -128,7 +128,7 @@ export function Jackpot() {
             />
             <span>
               I consent to WePrize licensing anonymized / consented profile data via Birch Reserve for partner
-              marketing. Optional — you still get +10 applies either way.
+              marketing. Optional, you still get +10 applies either way.
             </span>
           </label>
           {err && <p className="text-red-600 text-sm">{err}</p>}

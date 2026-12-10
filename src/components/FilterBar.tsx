@@ -50,7 +50,7 @@ export function FilterBar({ filters, setFilters, resultCount }: Props) {
         <Chip label="New-live" checked={filters.newLive} onChange={(v) => setFilters({ ...filters, newLive: v })} />
         <Chip label="AUTO_OK only" checked={filters.autoOkOnly} onChange={(v) => setFilters({ ...filters, autoOkOnly: v })} />
         <Chip label="Soft-field" checked={filters.softFieldOnly} onChange={(v) => setFilters({ ...filters, softFieldOnly: v })} />
-        <Chip label="Exclusive · Scale Health" checked={filters.scaleExclusiveOnly} onChange={(v) => setFilters({ ...filters, scaleExclusiveOnly: v })} />
+        <Chip label="Partner · Scale Health" checked={filters.scaleExclusiveOnly} onChange={(v) => setFilters({ ...filters, scaleExclusiveOnly: v })} />
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <label className="text-xs text-slate-600 flex items-center gap-2">

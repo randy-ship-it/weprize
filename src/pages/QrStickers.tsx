@@ -245,7 +245,7 @@ export function QrStickers() {
             />
           </label>
           <label className="block text-sm">
-            Logo URL (optional — https image)
+            Logo URL (optional, https image)
             <input
               className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
               value={logoUrl}
@@ -254,7 +254,7 @@ export function QrStickers() {
             />
           </label>
           <label className="block text-sm">
-            Recruited by (B2B rep code — optional)
+            Recruited by (B2B rep code, optional)
             <input
               className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
               value={recruitedBy}
@@ -273,7 +273,7 @@ export function QrStickers() {
               checked={agree}
               onChange={(e) => setAgree(e.target.checked)}
             />
-            <span>I agree — activate my distributor code</span>
+            <span>I agree, activate my distributor code</span>
           </label>
           {err && <p className="text-sm text-red-600">{err}</p>}
           <button type="submit" disabled={busy || !agree} className="btn-primary px-5 py-2.5 text-sm disabled:opacity-50">
@@ -331,7 +331,7 @@ export function QrStickers() {
             </a>
           </div>
           <div className="border-t border-slate-100 pt-4 space-y-2">
-            <p className="text-sm font-medium">Hard stickers shipped — ${((meta.sticker_sku.amount_cents || 2400) / 100).toFixed(0)} CAD</p>
+            <p className="text-sm font-medium">Hard stickers shipped, ${((meta.sticker_sku.amount_cents || 2400) / 100).toFixed(0)} CAD</p>
             <p className="text-xs text-slate-500">{meta.sticker_sku.cogs_note || 'Manual fulfill morning-after. Money first.'}</p>
             <button type="button" className="btn-ghost text-sm px-4 py-2" onClick={buyHardStickers} disabled={busy}>
               Order 50 hard stickers
@@ -339,7 +339,7 @@ export function QrStickers() {
           </div>
           <div className="border-t border-slate-100 pt-4">
             <p className="text-sm font-medium mb-1">Payouts to your bank (Stripe Connect)</p>
-            <p className="text-xs text-slate-500 mb-2">Optional — DIY + PDF work without Connect.</p>
+            <p className="text-xs text-slate-500 mb-2">Optional, DIY + PDF work without Connect.</p>
             <button type="button" className="btn-ghost text-sm px-4 py-2" onClick={connectPayouts} disabled={busy}>
               Connect bank for payouts
             </button>
@@ -359,7 +359,7 @@ export function QrStickers() {
       <section className="rounded-2xl bg-navy-950 text-slate-200 p-5">
         <p className="text-teal-400 text-xs font-semibold mb-1">Coming next</p>
         <p className="font-semibold text-white mb-1">QR tees · merch · homeless outreach</p>
-        <p className="text-sm text-slate-400">Stub only tonight — Printful tees not built. {/* BIRCH_RESERVE_AD_HOOK */}</p>
+        <p className="text-sm text-slate-400">Stub only tonight, Printful tees not built. {/* BIRCH_RESERVE_AD_HOOK */}</p>
         <p className="mt-3 text-sm">
           Recruit stores for WePrize?{' '}
           <Link to="/qr/b2b" className="text-teal-400 underline">

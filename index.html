@@ -8,10 +8,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WePrize: free contests, priced. Be the house.</title>
+    <title>WePrize: real people, really entered.</title>
     <meta
       name="description"
-      content="Free contests, entered for you, with the odds and expected value of every one. No purchase necessary. Estimates, not guarantees."
+      content="Free contests, entered for you, with the odds and expected value of every one. Open to residents of Canada (excluding Quebec) and the US. No purchase necessary. Estimates, not guarantees."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://weprize.net/" />
@@ -60,7 +60,20 @@
           "@type": "Organization",
           "@id": "https://weprize.net/#org",
           "name": "WePrize",
-          "url": "https://weprize.net/"
+          "url": "https://weprize.net/",
+          "email": "hello@weprize.net",
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "Silver Birch Growth Inc.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Unit 777, 2255B Queen St E",
+              "addressLocality": "Toronto",
+              "addressRegion": "ON",
+              "postalCode": "M4E 1G3",
+              "addressCountry": "CA"
+            }
+          }
         },
         {
           "@type": "SoftwareApplication",
@@ -81,7 +94,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body>
     <div id="root"></div>

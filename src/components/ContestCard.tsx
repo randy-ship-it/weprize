@@ -5,6 +5,8 @@ import { FrictionBadgeRow } from './FrictionBadge'
 import { AutoClassChip } from './AutoClassChip'
 import { HealthPill } from './HealthPill'
 import { EvBand } from './EvBand'
+import { sponsorOf, sponsorRulesUrl } from '../lib/contestMeta'
+import { ELIGIBILITY } from '../lib/org'
 
 export function ContestCard({ contest }: { contest: Contest }) {
   const navigate = useNavigate()
@@ -47,14 +49,22 @@ export function ContestCard({ contest }: { contest: Contest }) {
         <div className="flex flex-wrap gap-1.5">
           {exclusive ? (
             <span className="inline-flex rounded-full border border-soft-gold/50 bg-soft-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-800">
-              Exclusive · Scale Health
+              Partner · Scale Health
             </span>
           ) : null}
           <AutoClassChip value={contest.auto_class} />
         </div>
       </div>
 
-      <p className="text-sm text-slate-600 mb-3 leading-relaxed">{contest.prize_text}</p>
+      <p className="text-sm text-slate-600 mb-1 leading-relaxed">{contest.prize_text}</p>
+      <p className="text-xs text-slate-500 mb-3">
+        Sponsor: <span className="font-semibold text-navy-950">{sponsorOf(contest)}</span>
+        {' · '}
+        <a href={sponsorRulesUrl(contest)} target="_blank" rel="noopener noreferrer" className="underline hover:text-navy-950" onClick={(e) => e.stopPropagation()}>
+          Official rules
+        </a>
+      </p>
+      <p className="text-[11px] text-slate-500 mb-3" data-testid="eligibility">{ELIGIBILITY} Sponsor rules may be narrower.</p>
 
       <div className="flex flex-wrap gap-1.5 text-[11px] mb-3">
         <span className="rounded-full bg-navy-950/5 text-navy-800 px-2 py-0.5 font-medium">
